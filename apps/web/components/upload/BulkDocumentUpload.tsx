@@ -28,12 +28,13 @@ const STATUS_TONE: Record<JobStatus, "neutral" | "warn" | "ok" | "bad"> = {
   failed: "bad",
 };
 
-const POLL_MS = 2000;
+const MAX_FILES = 50;
 
-/** Multiple PDFs/images at once, queued over RabbitMQ and processed in the
- * background by ocr-service — each lands in the Review Queue (extracted +
- * validated, whether or not it's clean) since nobody's watching this tab to
- * click "create" the way the single-document flow works. */
+/** Multiple PDFs/images at once. Each file is uploaded and processed in its
+ * own request, one after another (no background queue — every request
+ * finishes well inside the serverless time limit), and lands in the Review
+ * Queue (extracted + validated, whether or not it's clean) since nobody's
+ * watching this tab to click "create" the way the single-document flow works. */
 export function BulkDocumentUpload() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -44,48 +45,56 @@ export function BulkDocumentUpload() {
     inputRef.current?.click();
   }
 
-  async function onFilesChosen(files: FileList | null) {
-    if (!files || files.length === 0) return;
-    setErr(null);
-    setBusy(true);
+  const update = (id: string, patch: Partial<Job>) =>
+    setJobs((prev) => prev.map((j) => (j.job_id === id ? { ...j, ...patch } : j)));
+
+  async function processOne(job: Job, file: File) {
+    update(job.job_id, { status: "processing" });
     try {
       const fd = new FormData();
-      for (const f of Array.from(files)) fd.append("files", f);
+      fd.append("files", file);
       const resp = await fetch("/api/bulk-upload", { method: "POST", body: fd });
-      const body = await resp.json();
-      if (!resp.ok) {
-        setErr(body?.error ?? `Upload failed (${resp.status}).`);
+      const body = await resp.json().catch(() => null);
+      if (!resp.ok || !body?.jobs?.[0]) {
+        const msg = body?.error ?? `Upload failed (${resp.status}).`;
+        update(job.job_id, { status: "failed", result: { valid: false, issues: [msg], review_queue_id: null } });
         return;
       }
-      const newJobs: Job[] = body.jobs;
-      setJobs((prev) => [...newJobs, ...prev]);
-      poll(newJobs.map((j) => j.job_id));
+      const done: Job = body.jobs[0];
+      update(job.job_id, { status: done.status, result: done.result });
     } catch {
-      setErr("Could not reach the server.");
-    } finally {
-      setBusy(false);
-      if (inputRef.current) inputRef.current.value = "";
+      update(job.job_id, {
+        status: "failed",
+        result: { valid: false, issues: ["Could not reach the server."], review_queue_id: null },
+      });
     }
   }
 
-  function poll(ids: string[]) {
-    const tick = async () => {
-      let body: { jobs?: Job[] } | null = null;
-      try {
-        const resp = await fetch(`/api/bulk-upload?ids=${ids.join(",")}`);
-        body = await resp.json();
-      } catch {
-        return; // transient — next tick tries again
-      }
-      const fresh = body?.jobs ?? [];
-      setJobs((prev) => prev.map((j) => fresh.find((f) => f.job_id === j.job_id) ?? j));
-      const pending = ids.filter((id) => {
-        const j = fresh.find((f) => f.job_id === id);
-        return !j || j.status === "queued" || j.status === "processing";
-      });
-      if (pending.length > 0) setTimeout(() => poll(pending), POLL_MS);
-    };
-    setTimeout(tick, POLL_MS);
+  async function onFilesChosen(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    if (inputRef.current) inputRef.current.value = "";
+    if (list.length > MAX_FILES) {
+      setErr(`Too many files — max ${MAX_FILES} per batch.`);
+      return;
+    }
+    const tooBig = list.find((f) => f.size > 20 * 1024 * 1024);
+    if (tooBig) {
+      setErr(`"${tooBig.name}" is larger than 20 MB.`);
+      return;
+    }
+    setErr(null);
+    setBusy(true);
+    const batch = list.map((f, i) => ({
+      file: f,
+      job: { job_id: `${Date.now()}-${i}`, filename: f.name, status: "queued" as JobStatus, result: null },
+    }));
+    setJobs((prev) => [...batch.map((b) => b.job), ...prev]);
+    try {
+      for (const { job, file } of batch) await processOne(job, file);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -98,7 +107,7 @@ export function BulkDocumentUpload() {
           <IconUpload className="h-6 w-6 text-ink-muted" />
           <div className="text-sm text-ink">Click to choose multiple PDFs / images</div>
           <div className="text-2xs text-ink-muted">
-            Each is queued and processed in the background, then lands in the Review Queue.
+            Each is read in turn (keep this tab open), then lands in the Review Queue.
           </div>
           <input
             ref={inputRef}
@@ -109,7 +118,7 @@ export function BulkDocumentUpload() {
             onChange={(e) => onFilesChosen(e.target.files)}
           />
           <Button type="button" disabled={busy} onClick={(e) => { e.stopPropagation(); pickFiles(); }}>
-            {busy ? "Queuing…" : "Choose files"}
+            {busy ? "Processing…" : "Choose files"}
           </Button>
         </div>
         {err && <Callout tone="bad" className="mt-3 text-xs">{err}</Callout>}

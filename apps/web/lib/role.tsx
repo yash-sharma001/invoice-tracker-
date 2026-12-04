@@ -11,10 +11,9 @@ import {
 } from "react";
 
 /**
- * Session + role. Sign-in itself now goes through Keycloak (see ../auth.ts,
- * ../app/login/page.tsx) — this hook only reads the resulting session back
- * via /api/session, which still reads the same httpOnly it_session cookie it
- * always has; page JS never sees the token itself, only {user, role, exp}.
+ * Session + role. Sign-in posts username/password to /api/login, which sets
+ * the httpOnly it_session cookie; this hook reads the session back via
+ * /api/session — page JS never sees the token itself, only {user, role, exp}.
  * `setRole` still lets you preview another role within the session without
  * re-authenticating.
  */
@@ -81,6 +80,7 @@ interface RoleContextValue {
   /** Where this role should land after login (approver has no dashboard). */
   landingPath: string;
   setRole: (r: Role) => void;
+  login: (username: string, password: string) => Promise<{ ok: true } | { ok: false; error: string }>;
   register: (
     companyName: string,
     username: string,
@@ -114,6 +114,23 @@ export function RoleProvider({ children }: { children: ReactNode }) {
       }
       setReady(true);
     })();
+  }, []);
+
+  const login = useCallback<RoleContextValue["login"]>(async (username, password) => {
+    let res: Response;
+    try {
+      res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+    } catch {
+      return { ok: false, error: "Can't reach the server — check your connection." };
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, error: data.error ?? `Sign-in failed (${res.status})` };
+    setSession({ user: data.user, role: data.role as Role, exp: data.exp });
+    return { ok: true };
   }, []);
 
   const register = useCallback<RoleContextValue["register"]>(async (companyName, username, email, password) => {
@@ -156,19 +173,9 @@ export function RoleProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setSession(null);
-    // Full navigation, not fire-and-forget: ending Keycloak's own SSO
-    // session requires the browser to actually visit Keycloak's logout
-    // endpoint (it clears Keycloak's cookie, then bounces back to /login).
-    // Without this, the next "log in" click silently re-authenticates
-    // whoever Keycloak still remembers instead of prompting fresh.
-    fetch("/api/logout", { method: "POST" })
-      .then((res) => res.json())
-      .then((data) => {
-        window.location.href = data.keycloakLogoutUrl ?? "/login";
-      })
-      .catch(() => {
-        window.location.href = "/login";
-      });
+    fetch("/api/logout", { method: "POST" }).finally(() => {
+      window.location.href = "/login";
+    });
   }, []);
 
   // Silent refresh: swap in a fresh cookie ~5 min before the current one expires.
@@ -210,11 +217,12 @@ export function RoleProvider({ children }: { children: ReactNode }) {
             ? "/dashboard"
             : "/invoices",
       setRole: (r) => session && setSession({ ...session, role: r }),
+      login,
       register,
       acceptInvite,
       logout,
     }),
-    [ready, session, register, acceptInvite, logout],
+    [ready, session, login, register, acceptInvite, logout],
   );
 
   return <RoleContext.Provider value={value}>{children}</RoleContext.Provider>;

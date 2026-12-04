@@ -1,41 +1,26 @@
-import { cookies, headers } from "next/headers";
-import { verifyHS256, type Claims } from "@/server/jwt";
-import { SESSION_COOKIE } from "@/server/auth";
-import { hasura } from "@/server/hasura";
+import { headers } from "next/headers";
+import { sql } from "@/server/db";
+import { readClaims } from "@/server/session";
 import { logSecurityEvent } from "@/server/audit";
 
 /**
- * BFF: creates a Razorpay Payment Link for an approved, unpaid payable —
- * amount, vendor name/email and invoice number are all pulled server-side
- * from the invoice, never re-typed. Finance completes payment on Razorpay's
- * checkout; /api/payments/webhook marks the invoice paid once Razorpay
- * confirms it.
+ * Creates a Razorpay Payment Link for an approved, unpaid payable — amount,
+ * vendor name/email and invoice number are all pulled server-side from the
+ * invoice, never re-typed. Finance completes payment on Razorpay's checkout;
+ * /api/payments/webhook marks the invoice paid once Razorpay confirms it.
  */
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const JWT_SECRET = process.env.HASURA_GRAPHQL_JWT_SECRET ?? "";
-const REQUIRE_AUTH = /^(1|true|yes)$/i.test(process.env.REQUIRE_AUTH ?? "");
 const KEY_ID = process.env.RAZORPAY_KEY_ID ?? "";
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET ?? "";
 
 const fail = (status: number, message: string) => Response.json({ error: message }, { status });
 
 export async function POST(req: Request) {
-  let claims: Claims | null = null;
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (token) {
-    claims = verifyHS256(token, JWT_SECRET);
-    if (!claims) {
-      logSecurityEvent("invalid_session", { reason: "bad_or_expired_token", route: "payments/create-link" });
-      return fail(401, "Your session has expired — sign in again.");
-    }
-  }
-  if (REQUIRE_AUTH && !claims) {
-    logSecurityEvent("auth_required_rejected", { route: "payments/create-link" });
-    return fail(401, "Sign in to continue.");
-  }
-  if (claims && !["finance_user", "admin"].includes(claims.role)) {
+  const claims = await readClaims();
+  if (!claims) return fail(401, "Sign in to continue.");
+  if (!["finance_user", "admin"].includes(claims.role)) {
     logSecurityEvent(
       "forbidden_role",
       { user: claims.user, role: claims.role, requiredRoles: ["finance_user", "admin"], route: "payments/create-link" },
@@ -52,36 +37,17 @@ export async function POST(req: Request) {
   const invoiceId = body?.invoiceId;
   if (!invoiceId) return fail(400, "invoiceId is required.");
 
-  let data: {
-    invoices_by_pk: {
-      invoice_number: string;
-      amount: string;
-      tax_amount: string;
-      approval_status: string;
-      payment_status: string;
-      direction: string;
-      vendor: { name: string; email: string | null } | null;
-    } | null;
-  };
+  let inv: any;
   try {
-    data = await hasura(
-      `query PayLinkGate($id: uuid!) {
-         invoices_by_pk(id: $id) {
-           invoice_number amount tax_amount approval_status payment_status direction
-           vendor { name email }
-         }
-       }`,
-      { id: invoiceId },
-      { claims: claims ?? undefined },
-    );
+    [inv] = await sql`
+      SELECT i.invoice_number, i.amount, i.tax_amount, i.approval_status, i.payment_status, i.direction,
+             v.name AS vendor_name, v.email AS vendor_email
+      FROM invoices i LEFT JOIN vendors v ON v.id = i.vendor_id
+      WHERE i.id = ${invoiceId} AND i.company_id = ${claims.companyId}`;
   } catch (e) {
     console.error("payments/create-link invoice lookup failed:", e);
     return fail(502, "Couldn't load this invoice — please try again.");
   }
-  // Hasura's own select permission (filtered by the caller's company) is what
-  // actually enforces tenant scoping here now — a cross-tenant id just comes
-  // back null, same as "not found".
-  const inv = data.invoices_by_pk;
   if (!inv) return fail(404, "Invoice not found.");
   if (inv.direction === "receivable") {
     return fail(400, "This is a receivable — nothing to pay out. Record the receipt instead.");
@@ -107,8 +73,8 @@ export async function POST(req: Request) {
         currency: "INR",
         accept_partial: false,
         description: `Invoice ${inv.invoice_number}`,
-        customer: { name: inv.vendor?.name ?? "Vendor", email: inv.vendor?.email || undefined },
-        notify: { email: Boolean(inv.vendor?.email), sms: false },
+        customer: { name: inv.vendor_name ?? "Vendor", email: inv.vendor_email || undefined },
+        notify: { email: Boolean(inv.vendor_email), sms: false },
         // Razorpay requires reference_id to be unique per account (not just per
         // open link, so a retry after an abandoned checkout would otherwise
         // collide) and caps it at 40 chars — invoiceId (a UUID) is already 36,

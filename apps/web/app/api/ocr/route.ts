@@ -1,44 +1,37 @@
 import { cookies } from "next/headers";
 import { verifyHS256, type Claims } from "@/server/jwt";
+import { sessionSecret } from "@/server/session";
 import { SESSION_COOKIE } from "@/server/auth";
-import { internalServiceHeaders } from "@/server/hasura";
 import { logSecurityEvent } from "@/server/audit";
+import { extractDocument } from "@/server/ocr";
 
 /**
- * BFF: proxies a document upload (PDF / image) to ocr-service /extract. Keeps
- * ocr-service off the public network and enforces the session + role the same
- * way /api/graphql does. Returns ocr-service's JSON verbatim
- * ({extracted_fields, source_map, valid, issues, review_queue_id}).
+ * Single-document upload (PDF / image) -> extracted invoice draft. Runs the
+ * OCR/extraction pipeline in-process (server/ocr) — no separate service.
+ * Enforces the session + role the same way /api/graphql does. Returns
+ * {extracted_fields, source_map, full_text, possible_duplicate, direction,
+ *  counterparty_name, direction_detected, valid, issues, review_queue_id}.
  */
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-const JWT_SECRET = process.env.HASURA_GRAPHQL_JWT_SECRET ?? "";
-const REQUIRE_AUTH = /^(1|true|yes)$/i.test(process.env.REQUIRE_AUTH ?? "");
-const OCR_URL = process.env.OCR_SERVICE_URL ?? "http://localhost:8096";
 const MAX_BYTES = 20 * 1024 * 1024;
-// Demo/offline mode (no session, REQUIRE_AUTH off) has no real tenant — falls
-// back to the seeded demo company so uploads still work, same as the rest of
-// the app's demo-mode behavior.
-const DEMO_COMPANY_ID = "00000000-0000-0000-0000-000000000001";
 
 const fail = (status: number, message: string) => Response.json({ error: message }, { status });
 
 export async function POST(req: Request) {
-  let claims: Claims | null = null;
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (token) {
-    claims = verifyHS256(token, JWT_SECRET);
-    if (!claims) {
-      logSecurityEvent("invalid_session", { reason: "bad_or_expired_token", route: "ocr" });
-      return fail(401, "Your session has expired — sign in again.");
-    }
-  }
-  if (REQUIRE_AUTH && !claims) {
+  if (!token) {
     logSecurityEvent("auth_required_rejected", { route: "ocr" });
     return fail(401, "Sign in to continue.");
   }
-  if (claims && !["finance_user", "admin"].includes(claims.role)) {
+  const claims: Claims | null = verifyHS256(token, sessionSecret());
+  if (!claims) {
+    logSecurityEvent("invalid_session", { reason: "bad_or_expired_token", route: "ocr" });
+    return fail(401, "Your session has expired — sign in again.");
+  }
+  if (!["finance_user", "admin"].includes(claims.role)) {
     logSecurityEvent(
       "forbidden_role",
       { user: claims.user, role: claims.role, requiredRoles: ["finance_user", "admin"], route: "ocr" },
@@ -46,6 +39,7 @@ export async function POST(req: Request) {
     );
     return fail(403, `Adding invoices needs role finance_user or admin (you are ${claims.role}).`);
   }
+  if (!claims.companyId) return fail(401, "No company on this session — sign in again.");
 
   let form: FormData;
   try {
@@ -57,17 +51,14 @@ export async function POST(req: Request) {
   if (!(file instanceof File) || file.size === 0) return fail(400, "No file uploaded.");
   if (file.size > MAX_BYTES) return fail(413, "File is larger than 20 MB.");
 
-  const out = new FormData();
-  out.append("file", file, file.name);
-  out.append("company_id", claims?.companyId || DEMO_COMPANY_ID);
-
-  let resp: Response;
   try {
-    resp = await fetch(`${OCR_URL}/extract`, { method: "POST", headers: internalServiceHeaders(), body: out });
-  } catch {
-    return fail(502, "ocr-service is unreachable — is the stack up?");
+    const result = await extractDocument(
+      { filename: file.name, contentType: file.type || null, bytes: new Uint8Array(await file.arrayBuffer()) },
+      claims.companyId,
+    );
+    return Response.json(result);
+  } catch (e) {
+    console.error("ocr: extraction failed", e);
+    return fail(500, "Could not process this document.");
   }
-  const body = await resp.json().catch(() => null);
-  if (!resp.ok || !body) return fail(502, `ocr-service error (${resp.status}).`);
-  return Response.json(body);
 }

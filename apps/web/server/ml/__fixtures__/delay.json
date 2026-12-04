@@ -1,0 +1,8414 @@
+{
+ "company": "00000000-0000-0000-0000-00000000c0de",
+ "cases": [
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001000",
+    "amount": "0.00",
+    "tax_amount": null,
+    "department": "Marketing",
+    "invoice_date": "2026-02-21",
+    "po_id": "00000000-0000-4000-8000-000000009000",
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-01-11",
+     "paid_at": "2026-02-18T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-03",
+     "paid_at": "2026-03-25T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-28",
+     "paid_at": "2026-08-25T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-17",
+     "paid_at": "2026-10-28T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-24",
+     "paid_at": "2026-01-26T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-22",
+     "paid_at": "2026-11-30T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-24",
+     "paid_at": "2026-04-23T01:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-19",
+     "paid_at": "2026-09-06T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-07",
+     "paid_at": "2026-09-04T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-03",
+     "paid_at": "2026-04-15T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-04",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-02-20",
+     "paid_at": "2026-02-10T19:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.45454545454545453,
+    0.0,
+    0.0,
+    21.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.47854721546173096,
+   "reg": 10.204608917236328,
+   "shap": [
+    0.2443924844264984,
+    -0.6622746586799622,
+    0.0002228503581136465,
+    -0.2276046872138977,
+    -0.14957554638385773,
+    -0.09816326946020126,
+    -0.06283991783857346,
+    0.005164232570677996,
+    0.0024956795386970043,
+    0.0016411792021244764,
+    0.00812247022986412,
+    0.0006488911458291113,
+    -0.007999183610081673
+   ],
+   "python": {
+    "delay_probability": 0.4785,
+    "predicted_delay_days": 10,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 0.0,
+      "contribution": -0.6623,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.4545,
+      "contribution": 0.2444,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 21.0,
+      "contribution": -0.2276,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.1496,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.0982,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001001",
+    "amount": "12664.76",
+    "tax_amount": "3546.13",
+    "department": "Marketing",
+    "invoice_date": "2026-10-13",
+    "po_id": "00000000-0000-4000-8000-000000009001",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-07-31",
+     "paid_at": "2026-08-27T08:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    9.44665756853115,
+    0.0,
+    13.0,
+    0.27999977891408917,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.572541356086731,
+   "reg": 14.655031204223633,
+   "shap": [
+    0.35234788060188293,
+    -0.38511064648628235,
+    0.0006484694313257933,
+    -0.13065773248672485,
+    -0.4599190950393677,
+    -0.11241757124662399,
+    0.14515472948551178,
+    0.013329407200217247,
+    -0.00808444432914257,
+    0.0015772145707160234,
+    0.022962382063269615,
+    -0.0005427642608992755,
+    -0.006966089829802513
+   ],
+   "python": {
+    "delay_probability": 0.5725,
+    "predicted_delay_days": 15,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.4599,
+      "direction": "decreases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 9.4467,
+      "contribution": -0.3851,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.3523,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1452,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 13.0,
+      "contribution": -0.1307,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001002",
+    "amount": "528.24",
+    "tax_amount": "147.91",
+    "department": "HR",
+    "invoice_date": "2026-07-16",
+    "po_id": "00000000-0000-4000-8000-000000009002",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-02-08",
+     "paid_at": "2026-03-07T12:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-03",
+     "paid_at": "2026-07-31T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-29",
+     "paid_at": "2026-06-22T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-17",
+     "paid_at": "2026-06-18T10:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-02",
+     "paid_at": "2026-02-17T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-27",
+     "paid_at": "2026-03-19T06:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.3333333333333333,
+    6.27144201517421,
+    0.0,
+    16.0,
+    0.2800053006209299,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6027811765670776,
+   "reg": 13.300301551818848,
+   "shap": [
+    0.42657774686813354,
+    -0.3944898843765259,
+    0.0006484694313257933,
+    -0.10200696438550949,
+    -0.4249572455883026,
+    -0.1183185875415802,
+    0.14515472948551178,
+    0.010519844479858875,
+    -0.00808444432914257,
+    0.0015772145707160234,
+    -0.008083452470600605,
+    -0.0005427642608992755,
+    0.029166748747229576
+   ],
+   "python": {
+    "delay_probability": 0.6028,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.3333,
+      "contribution": 0.4266,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.425,
+      "direction": "decreases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.2714,
+      "contribution": -0.3945,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1452,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1183,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001003",
+    "amount": "1019.61",
+    "tax_amount": "183.53",
+    "department": "Procurement",
+    "invoice_date": "2026-06-25",
+    "po_id": "00000000-0000-4000-8000-000000009003",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-23",
+     "paid_at": "2026-03-20T13:15:00.000Z"
+    }
+   ],
+   "features": [
+    1.0,
+    6.928155766739816,
+    0.0,
+    25.0,
+    0.1800001961534312,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7122135162353516,
+   "reg": 11.31543254852295,
+   "shap": [
+    -0.21700270473957062,
+    -0.42949652671813965,
+    0.004878436215221882,
+    0.629499614238739,
+    -0.008664884604513645,
+    -0.026669984683394432,
+    0.11958283185958862,
+    -0.016351280733942986,
+    -0.006297373212873936,
+    -0.000758675392717123,
+    -0.0007988766301423311,
+    0.00027231493731960654,
+    -0.001939551904797554
+   ],
+   "python": {
+    "delay_probability": 0.7122,
+    "predicted_delay_days": 11,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 25.0,
+      "contribution": 0.6295,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.9282,
+      "contribution": -0.4295,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 1.0,
+      "contribution": -0.217,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1196,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.0267,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001004",
+    "amount": "864770.44",
+    "tax_amount": "242135.72",
+    "department": "Procurement",
+    "invoice_date": "2026-02-16",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-01-17",
+     "paid_at": "2026-02-15T23:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    13.670220519784925,
+    0.0,
+    16.0,
+    0.279999996299596,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7456111907958984,
+   "reg": 18.689090728759766,
+   "shap": [
+    0.17223843932151794,
+    0.1251167356967926,
+    -0.004220860078930855,
+    0.043081268668174744,
+    -0.44353944063186646,
+    0.25269997119903564,
+    0.0670275017619133,
+    0.002899153158068657,
+    -0.003085872856900096,
+    3.959640162065625e-05,
+    -0.0030496357940137386,
+    0.005430462770164013,
+    0.0007969879661686718
+   ],
+   "python": {
+    "delay_probability": 0.7456,
+    "predicted_delay_days": 19,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.4435,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.2527,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.1722,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.6702,
+      "contribution": 0.1251,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.067,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001005",
+    "amount": "466142.41",
+    "tax_amount": "0.00",
+    "department": "Logistics",
+    "invoice_date": "2026-02-08",
+    "po_id": null,
+    "direction": "payable"
+   },
+   "paid_history": [],
+   "features": [
+    0.7,
+    13.052248612544572,
+    0.0,
+    8.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7575833797454834,
+   "reg": 14.574483871459961,
+   "shap": [
+    -0.029099315404891968,
+    0.20373328030109406,
+    -0.004333455581218004,
+    -0.056536830961704254,
+    0.008759748190641403,
+    0.22527067363262177,
+    -0.09287512302398682,
+    0.005260254256427288,
+    0.014949468895792961,
+    0.0007525205728597939,
+    -0.0035155671648681164,
+    -0.0011273837881162763,
+    0.008331939578056335
+   ],
+   "python": {
+    "delay_probability": 0.7576,
+    "predicted_delay_days": 15,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.2253,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.0522,
+      "contribution": 0.2037,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 0.0,
+      "contribution": -0.0929,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 8.0,
+      "contribution": -0.0565,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.7,
+      "contribution": -0.0291,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001006",
+    "amount": "55909.31",
+    "tax_amount": "2795.47",
+    "department": "Facilities",
+    "invoice_date": "2026-11-20",
+    "po_id": "00000000-0000-4000-8000-000000009006",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-08-05",
+     "paid_at": "2026-09-05T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-20",
+     "paid_at": "2026-01-20T18:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-24",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-01-28",
+     "paid_at": "2026-01-24T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-01",
+     "paid_at": "2025-12-27T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-22",
+     "paid_at": "2026-05-15T12:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-29",
+     "paid_at": "2026-08-21T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-23",
+     "paid_at": "2026-01-22T10:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-13",
+     "paid_at": "2026-02-05T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-20",
+     "paid_at": "2026-10-12T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-10",
+     "paid_at": "2026-07-10T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-04",
+     "paid_at": "2026-05-18T16:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.7272727272727273,
+    10.93150407863061,
+    0.0,
+    20.0,
+    0.05000008048748947,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6251103281974792,
+   "reg": 12.385393142700195,
+   "shap": [
+    -0.07297201454639435,
+    -0.30625051259994507,
+    -0.001313751214183867,
+    -0.09046007692813873,
+    0.04100355505943298,
+    -0.11473588645458221,
+    0.2007753998041153,
+    0.0013801420573145151,
+    -0.00011832272866740823,
+    -0.010883528739213943,
+    -0.0012948099756613374,
+    0.0024550834205001593,
+    0.0038056978955864906
+   ],
+   "python": {
+    "delay_probability": 0.6251,
+    "predicted_delay_days": 12,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 10.9315,
+      "contribution": -0.3063,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.2008,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1147,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 20.0,
+      "contribution": -0.0905,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.7273,
+      "contribution": -0.073,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001007",
+    "amount": "1434.76",
+    "tax_amount": "0.00",
+    "department": "HR",
+    "invoice_date": "2026-06-24",
+    "po_id": "00000000-0000-4000-8000-000000009007",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-07-07",
+     "paid_at": "2026-06-28T12:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-26",
+     "paid_at": "2026-02-16T01:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-04",
+     "paid_at": "2026-06-30T05:15:00.000Z"
+    }
+   ],
+   "features": [
+    1.0,
+    7.269449604721021,
+    0.0,
+    24.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6247588396072388,
+   "reg": 7.439886093139648,
+   "shap": [
+    -0.08713176846504211,
+    -0.4434089660644531,
+    0.018133897334337234,
+    -0.20915694534778595,
+    0.22896136343479156,
+    -0.05320850387215614,
+    0.18793512880802155,
+    0.002121275756508112,
+    -0.0018754933262243867,
+    0.002373748691752553,
+    -0.007599142380058765,
+    -0.0071761514991521835,
+    0.019922634586691856
+   ],
+   "python": {
+    "delay_probability": 0.6248,
+    "predicted_delay_days": 7,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 7.2694,
+      "contribution": -0.4434,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.229,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 24.0,
+      "contribution": -0.2092,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1879,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 1.0,
+      "contribution": -0.0871,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001008",
+    "amount": "57339.26",
+    "tax_amount": "6880.71",
+    "department": "HR",
+    "invoice_date": "2026-11-14",
+    "po_id": "00000000-0000-4000-8000-000000009008",
+    "direction": "receivable"
+   },
+   "paid_history": [],
+   "features": [
+    0.7,
+    10.956758273783551,
+    0.0,
+    14.0,
+    0.11999997907193082,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6120333075523376,
+   "reg": 12.000596046447754,
+   "shap": [
+    0.0006874174578115344,
+    -0.2982003688812256,
+    -0.0010371009120717645,
+    -0.1577083319425583,
+    0.008290973491966724,
+    -0.11217373609542847,
+    0.18767474591732025,
+    0.0013801420573145151,
+    -0.00011832272866740823,
+    0.002373748691752553,
+    -0.00334347877651453,
+    0.0024550834205001593,
+    -0.03431931138038635
+   ],
+   "python": {
+    "delay_probability": 0.612,
+    "predicted_delay_days": 12,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 10.9568,
+      "contribution": -0.2982,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1877,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 14.0,
+      "contribution": -0.1577,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1122,
+      "direction": "decreases"
+     },
+     {
+      "feature": "dept_HR",
+      "label": "Department (HR)",
+      "value": 1.0,
+      "contribution": -0.0343,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001009",
+    "amount": "61417.32",
+    "tax_amount": null,
+    "department": "Facilities",
+    "invoice_date": "2026-02-12",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-02-13",
+     "paid_at": "2026-02-04T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-07",
+     "paid_at": "2026-03-12T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-21",
+     "paid_at": "2026-09-20T05:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-01",
+     "paid_at": "2026-05-10T14:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-20",
+     "paid_at": "2026-07-24T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-22",
+     "paid_at": "2026-01-12T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-02",
+     "paid_at": "2026-03-31T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-31",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-03-18",
+     "paid_at": "2026-03-24T18:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-06",
+     "paid_at": "2026-07-09T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-04",
+     "paid_at": "2026-08-02T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-13",
+     "paid_at": "2026-02-05T19:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.45454545454545453,
+    11.025463440966863,
+    0.0,
+    12.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7682093977928162,
+   "reg": 20.14701271057129,
+   "shap": [
+    0.35650956630706787,
+    -0.02959178388118744,
+    -0.0015891456278041005,
+    -0.07915028929710388,
+    -0.32334715127944946,
+    0.35399582982063293,
+    0.04081447795033455,
+    0.019463688135147095,
+    0.009761195629835129,
+    -0.001891284715384245,
+    -0.0035610697232186794,
+    -0.001277418457902968,
+    -0.0018140168394893408
+   ],
+   "python": {
+    "delay_probability": 0.7682,
+    "predicted_delay_days": 20,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.4545,
+      "contribution": 0.3565,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.354,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.3233,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 12.0,
+      "contribution": -0.0792,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.0408,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001010",
+    "amount": "64059.50",
+    "tax_amount": "3202.98",
+    "department": "",
+    "invoice_date": "2026-10-26",
+    "po_id": "00000000-0000-4000-8000-000000009010",
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-09-05",
+     "paid_at": "2026-09-22T21:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    11.06758322831533,
+    0.0,
+    26.0,
+    0.05000007805243563,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8936253786087036,
+   "reg": 22.96253776550293,
+   "shap": [
+    0.550702691078186,
+    0.02613798715174198,
+    0.011971615254878998,
+    0.7866977453231812,
+    0.005979829467833042,
+    -0.10893332213163376,
+    -0.03555755689740181,
+    0.01353292353451252,
+    0.007115203887224197,
+    8.087290916591883e-05,
+    -0.0036706526298075914,
+    0.012705499306321144,
+    0.0016520335339009762
+   ],
+   "python": {
+    "delay_probability": 0.8936,
+    "predicted_delay_days": 23,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 26.0,
+      "contribution": 0.7867,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.5507,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1089,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 0.0,
+      "contribution": -0.0356,
+      "direction": "decreases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 11.0676,
+      "contribution": 0.0261,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001011",
+    "amount": "13348.90",
+    "tax_amount": "3737.69",
+    "department": "Logistics",
+    "invoice_date": "2026-07-21",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-13",
+     "paid_at": "2026-03-12T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-28",
+     "paid_at": "2026-02-18T13:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-24",
+     "paid_at": "2026-08-15T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-22",
+     "paid_at": "2026-03-01T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-02",
+     "paid_at": "2026-03-13T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-26",
+     "paid_at": "2026-06-20T18:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.6666666666666666,
+    9.499264173163636,
+    0.0,
+    21.0,
+    0.2799998501749208,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.679033637046814,
+   "reg": 13.676817893981934,
+   "shap": [
+    0.04188092052936554,
+    -0.5417737364768982,
+    0.01860739476978779,
+    -0.14231035113334656,
+    0.10703900456428528,
+    0.24243557453155518,
+    0.124733567237854,
+    0.003974923398345709,
+    0.003420016262680292,
+    0.0024916587863117456,
+    -0.00020249898079782724,
+    0.03616146743297577,
+    -0.007029149681329727
+   ],
+   "python": {
+    "delay_probability": 0.679,
+    "predicted_delay_days": 14,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 9.4993,
+      "contribution": -0.5418,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.2424,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 21.0,
+      "contribution": -0.1423,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1247,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": 0.107,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001012",
+    "amount": "66116.71",
+    "tax_amount": "0.00",
+    "department": "Procurement",
+    "invoice_date": "2026-01-22",
+    "po_id": "00000000-0000-4000-8000-000000009012",
+    "direction": "receivable"
+   },
+   "paid_history": [],
+   "features": [
+    0.7,
+    11.0991919173364,
+    0.0,
+    22.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7147468328475952,
+   "reg": 12.835737228393555,
+   "shap": [
+    0.05186794325709343,
+    0.037475891411304474,
+    0.00024777743965387344,
+    -0.18664953112602234,
+    0.07693387567996979,
+    -0.10465288162231445,
+    0.1874684989452362,
+    -0.009368354454636574,
+    0.0020821616053581238,
+    0.00034159512142650783,
+    -0.003239209298044443,
+    0.002081518527120352,
+    0.00405621062964201
+   ],
+   "python": {
+    "delay_probability": 0.7147,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1875,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 22.0,
+      "contribution": -0.1866,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1047,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.0769,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.7,
+      "contribution": 0.0519,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001013",
+    "amount": "409434.21",
+    "tax_amount": "20471.71",
+    "department": "Sales",
+    "invoice_date": "2026-05-19",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-01-29",
+     "paid_at": "2026-01-25T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-09",
+     "paid_at": "2026-04-08T13:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-28",
+     "paid_at": "2026-06-25T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-25",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-08-29",
+     "paid_at": "2026-08-19T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-16",
+     "paid_at": "2026-09-06T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-14",
+     "paid_at": "2026-04-21T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-14",
+     "paid_at": "2026-01-06T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-28",
+     "paid_at": "2026-02-22T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-17",
+     "paid_at": "2026-10-16T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-07",
+     "paid_at": "2026-01-07T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-28",
+     "paid_at": "2026-01-20T03:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.9090909090909091,
+    12.92253395241936,
+    0.0,
+    19.0,
+    0.049999998778802575,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7672632336616516,
+   "reg": 18.83200454711914,
+   "shap": [
+    -0.3018139600753784,
+    0.27154234051704407,
+    -0.01707805134356022,
+    -0.08057083189487457,
+    0.11821114271879196,
+    0.13847413659095764,
+    0.19091172516345978,
+    0.012579033151268959,
+    -0.0011792998993769288,
+    -0.00026985412114299834,
+    -0.0014668982475996017,
+    0.0016861623153090477,
+    0.001990318764001131
+   ],
+   "python": {
+    "delay_probability": 0.7673,
+    "predicted_delay_days": 19,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.9091,
+      "contribution": -0.3018,
+      "direction": "decreases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 12.9225,
+      "contribution": 0.2715,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1909,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1385,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": 0.1182,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001014",
+    "amount": "29089.07",
+    "tax_amount": "0.00",
+    "department": "HR",
+    "invoice_date": "2026-08-18",
+    "po_id": "00000000-0000-4000-8000-000000009014",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-16",
+     "paid_at": "2026-04-16T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-16",
+     "paid_at": "2026-08-31T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-21",
+     "paid_at": "2026-03-07T09:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    10.27815215781155,
+    0.0,
+    18.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.694474458694458,
+   "reg": 16.904794692993164,
+   "shap": [
+    0.6079070568084717,
+    -0.2694897949695587,
+    4.767533391714096e-05,
+    -0.07326392829418182,
+    -0.2531117796897888,
+    -0.1154477670788765,
+    0.0668112114071846,
+    0.0038975884672254324,
+    -0.0021162477787584066,
+    0.0016411792021244764,
+    -0.0036706526298075914,
+    -0.004918845370411873,
+    0.0029309671372175217
+   ],
+   "python": {
+    "delay_probability": 0.6945,
+    "predicted_delay_days": 17,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.6079,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 10.2782,
+      "contribution": -0.2695,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.2531,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1154,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 18.0,
+      "contribution": -0.0733,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001015",
+    "amount": "660310.77",
+    "tax_amount": "33015.54",
+    "department": "HR",
+    "invoice_date": "2026-03-25",
+    "po_id": "00000000-0000-4000-8000-000000009015",
+    "direction": "payable"
+   },
+   "paid_history": [],
+   "features": [
+    0.7,
+    13.400467381254751,
+    0.0,
+    25.0,
+    0.05000000227165763,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8714500665664673,
+   "reg": 19.199739456176758,
+   "shap": [
+    0.04947557672858238,
+    0.2988361120223999,
+    -0.008580408059060574,
+    0.6887500286102295,
+    0.16627362370491028,
+    -0.022209208458662033,
+    -0.07519751042127609,
+    0.005360267590731382,
+    0.003238244215026498,
+    -0.00463524553924799,
+    -0.0034363213926553726,
+    0.025077449157834053,
+    -0.0690167099237442
+   ],
+   "python": {
+    "delay_probability": 0.8715,
+    "predicted_delay_days": 19,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 25.0,
+      "contribution": 0.6888,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.4005,
+      "contribution": 0.2988,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": 0.1663,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 0.0,
+      "contribution": -0.0752,
+      "direction": "decreases"
+     },
+     {
+      "feature": "dept_HR",
+      "label": "Department (HR)",
+      "value": 1.0,
+      "contribution": -0.069,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001016",
+    "amount": "22410.24",
+    "tax_amount": "6274.87",
+    "department": "",
+    "invoice_date": "2026-10-03",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-05-10",
+     "paid_at": "2026-05-28T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-01",
+     "paid_at": "2026-01-21T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-20",
+     "paid_at": "2026-08-31T10:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    10.017317897705064,
+    0.0,
+    3.0,
+    0.28000012494288323,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6448489427566528,
+   "reg": 12.654727935791016,
+   "shap": [
+    0.23806263506412506,
+    -0.4464051127433777,
+    0.017398037016391754,
+    -0.07207813113927841,
+    -0.3886006474494934,
+    0.3419625163078308,
+    0.02479582652449608,
+    0.019666122272610664,
+    -0.0014281680341809988,
+    0.009294360876083374,
+    -0.002523573348298669,
+    -0.0028717569075524807,
+    -0.0007046386017464101
+   ],
+   "python": {
+    "delay_probability": 0.6448,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 10.0173,
+      "contribution": -0.4464,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.3886,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.342,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.2381,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 3.0,
+      "contribution": -0.0721,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001017",
+    "amount": "588697.54",
+    "tax_amount": "29434.88",
+    "department": "Procurement",
+    "invoice_date": "2026-08-15",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-22",
+     "paid_at": "2026-03-16T14:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-02",
+     "paid_at": "2026-08-28T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-12",
+     "paid_at": "2026-07-17T14:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.6666666666666666,
+    13.28566951497251,
+    0.0,
+    15.0,
+    0.050000005095995476,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7981694936752319,
+   "reg": 18.452377319335938,
+   "shap": [
+    0.01120153721421957,
+    0.26449131965637207,
+    -0.008753933012485504,
+    -0.04642331600189209,
+    0.05098874121904373,
+    0.10057850182056427,
+    0.15059271454811096,
+    -0.012798300012946129,
+    0.000234737410210073,
+    -0.00026985412114299834,
+    -0.0034112976863980293,
+    0.00022397814609576017,
+    0.008331939578056335
+   ],
+   "python": {
+    "delay_probability": 0.7982,
+    "predicted_delay_days": 18,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.2857,
+      "contribution": 0.2645,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1506,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1006,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": 0.051,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 15.0,
+      "contribution": -0.0464,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001018",
+    "amount": "744802.71",
+    "tax_amount": null,
+    "department": "",
+    "invoice_date": "2026-05-08",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-22",
+     "paid_at": "2026-04-12T05:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-12",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-10-19",
+     "paid_at": "2026-11-06T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-06",
+     "paid_at": "2026-04-13T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-04",
+     "paid_at": "2025-12-25T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-13",
+     "paid_at": "2026-02-13T09:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.4,
+    13.520875986135596,
+    0.0,
+    8.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.739894688129425,
+   "reg": 20.83113670349121,
+   "shap": [
+    0.25971710681915283,
+    0.11413887143135071,
+    -0.016938727349042892,
+    -0.06154748052358627,
+    -0.29459133744239807,
+    0.14586013555526733,
+    0.019942542538046837,
+    0.02071482129395008,
+    -0.0029989297036081553,
+    0.000839938351418823,
+    -0.003653912339359522,
+    0.0013412355910986662,
+    0.002691636560484767
+   ],
+   "python": {
+    "delay_probability": 0.7399,
+    "predicted_delay_days": 21,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.2946,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.4,
+      "contribution": 0.2597,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1459,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.5209,
+      "contribution": 0.1141,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 8.0,
+      "contribution": -0.0615,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001019",
+    "amount": "794.79",
+    "tax_amount": "222.54",
+    "department": "",
+    "invoice_date": "2026-05-30",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-02-01",
+     "paid_at": "2026-01-25T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-12",
+     "paid_at": "2026-08-06T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-21",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-07-01",
+     "paid_at": "2026-06-26T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-03",
+     "paid_at": "2026-02-22T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-14",
+     "paid_at": "2026-09-04T23:15:00.000Z"
+    }
+   ],
+   "features": [
+    1.0,
+    6.679335331942526,
+    0.0,
+    30.0,
+    0.279998490167214,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7455967664718628,
+   "reg": 14.84901237487793,
+   "shap": [
+    -0.3121061623096466,
+    -0.38662102818489075,
+    -0.013022813014686108,
+    0.7690261006355286,
+    -0.059284329414367676,
+    0.07410046458244324,
+    0.1096009761095047,
+    0.02037772163748741,
+    0.002945045940577984,
+    -0.0005067066522315145,
+    0.0001185257569886744,
+    0.01275565568357706,
+    -0.002024576300755143
+   ],
+   "python": {
+    "delay_probability": 0.7456,
+    "predicted_delay_days": 15,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 30.0,
+      "contribution": 0.769,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.6793,
+      "contribution": -0.3866,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 1.0,
+      "contribution": -0.3121,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1096,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.0741,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001020",
+    "amount": "169.81",
+    "tax_amount": "0.00",
+    "department": "Facilities",
+    "invoice_date": "2026-01-12",
+    "po_id": "00000000-0000-4000-8000-000000009020",
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-02-01",
+     "paid_at": "2026-02-08T10:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-20",
+     "paid_at": "2026-06-17T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-02",
+     "paid_at": "2026-10-02T04:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.6666666666666666,
+    5.140551827649969,
+    0.0,
+    12.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.49186229705810547,
+   "reg": 9.446158409118652,
+   "shap": [
+    -0.030927352607250214,
+    -0.5444260239601135,
+    0.0010084600653499365,
+    -0.1696518510580063,
+    0.03868672996759415,
+    -0.07419030368328094,
+    -0.10402597486972809,
+    0.00428485544398427,
+    0.007428315468132496,
+    -0.010883528739213943,
+    -0.0015525744529441,
+    -0.005851251073181629,
+    -0.0023588798940181732
+   ],
+   "python": {
+    "delay_probability": 0.4919,
+    "predicted_delay_days": 9,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 5.1406,
+      "contribution": -0.5444,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 12.0,
+      "contribution": -0.1697,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 0.0,
+      "contribution": -0.104,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.0742,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.0387,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001021",
+    "amount": "285661.78",
+    "tax_amount": "0.00",
+    "department": "Procurement",
+    "invoice_date": "2026-06-01",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-08-25",
+     "paid_at": null
+    }
+   ],
+   "features": [
+    0.7,
+    12.562567303218318,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7004775404930115,
+   "reg": 13.400163650512695,
+   "shap": [
+    0.04984034225344658,
+    -0.0949850007891655,
+    -0.00173541612457484,
+    -0.33214861154556274,
+    0.1033540889620781,
+    0.1395089328289032,
+    0.14074201881885529,
+    -0.018441278487443924,
+    -0.0009193707956001163,
+    0.0025546476244926453,
+    -0.0034112976863980293,
+    -0.0021546590141952038,
+    0.0074629713781178
+   ],
+   "python": {
+    "delay_probability": 0.7005,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 1.0,
+      "contribution": -0.3321,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1407,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1395,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.1034,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 12.5626,
+      "contribution": -0.095,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001022",
+    "amount": "2550.64",
+    "tax_amount": "127.53",
+    "department": "Marketing",
+    "invoice_date": "2026-09-02",
+    "po_id": "00000000-0000-4000-8000-000000009022",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-08-02",
+     "paid_at": "2026-08-22T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-26",
+     "paid_at": "2026-07-27T10:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-18",
+     "paid_at": "2026-10-30T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-22",
+     "paid_at": "2026-05-06T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-19",
+     "paid_at": "2026-06-14T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-22",
+     "paid_at": "2026-11-19T12:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-06",
+     "paid_at": "2026-04-13T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-03",
+     "paid_at": "2026-06-29T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-15",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-10-28",
+     "paid_at": "2026-11-09T10:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-27",
+     "paid_at": "2026-08-18T13:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-22",
+     "paid_at": "2026-03-31T16:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.18181818181818182,
+    7.84449156868324,
+    0.0,
+    2.0,
+    0.04999921588307249,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6388325095176697,
+   "reg": 14.348190307617188,
+   "shap": [
+    0.3281419277191162,
+    -0.4482147693634033,
+    0.002314100507646799,
+    -0.004655918572098017,
+    -0.21676097810268402,
+    -0.06277701258659363,
+    0.0758199393749237,
+    0.023793917149305344,
+    -0.0021162477787584066,
+    0.009238445200026035,
+    0.00812247022986412,
+    0.0007189137977547944,
+    -0.0032298918813467026
+   ],
+   "python": {
+    "delay_probability": 0.6388,
+    "predicted_delay_days": 14,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 7.8445,
+      "contribution": -0.4482,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.1818,
+      "contribution": 0.3281,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": -0.2168,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.0758,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.0628,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001023",
+    "amount": "1565.12",
+    "tax_amount": "187.81",
+    "department": "Logistics",
+    "invoice_date": "2026-01-30",
+    "po_id": "00000000-0000-4000-8000-000000009023",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-08-02",
+     "paid_at": "2026-08-24T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-20",
+     "paid_at": "2026-10-27T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-30",
+     "paid_at": "2026-04-17T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-14",
+     "paid_at": "2026-06-22T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-03",
+     "paid_at": "2026-02-13T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-04",
+     "paid_at": "2026-09-10T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-21",
+     "paid_at": "2026-03-15T14:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-20",
+     "paid_at": "2026-11-29T05:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-17",
+     "paid_at": "2026-07-27T01:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-25",
+     "paid_at": "2026-07-04T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-16",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-09-12",
+     "paid_at": "2026-09-06T04:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.09090909090909091,
+    7.356356501967436,
+    0.0,
+    30.0,
+    0.11999718871396443,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8148592710494995,
+   "reg": 22.98847007751465,
+   "shap": [
+    0.4770869314670563,
+    -0.4471503496170044,
+    0.030761491507291794,
+    0.6917084455490112,
+    -0.1168530136346817,
+    -0.04807873070240021,
+    0.0903540775179863,
+    0.013042901642620564,
+    0.002149204956367612,
+    0.0013350688386708498,
+    -0.0018797483062371612,
+    -0.07041246443986893,
+    -7.004913641139865e-05
+   ],
+   "python": {
+    "delay_probability": 0.8149,
+    "predicted_delay_days": 23,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 30.0,
+      "contribution": 0.6917,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0909,
+      "contribution": 0.4771,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 7.3564,
+      "contribution": -0.4472,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.12,
+      "contribution": -0.1169,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.0904,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001024",
+    "amount": "644.93",
+    "tax_amount": "0.00",
+    "department": "HR",
+    "invoice_date": "2026-04-24",
+    "po_id": "00000000-0000-4000-8000-000000009024",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-10-19",
+     "paid_at": "2026-10-10T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-07",
+     "paid_at": "2026-09-28T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-19",
+     "paid_at": "2026-07-20T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-18",
+     "paid_at": "2026-04-17T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-03",
+     "paid_at": "2026-09-27T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-12",
+     "paid_at": "2026-09-27T05:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-18",
+     "paid_at": "2026-09-12T16:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-11",
+     "paid_at": "2026-08-30T19:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-04",
+     "paid_at": "2026-05-25T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-25",
+     "paid_at": "2026-03-11T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-23",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-08-27",
+     "paid_at": "2026-08-21T10:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.5454545454545454,
+    6.4706911387782,
+    0.0,
+    24.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.5621625781059265,
+   "reg": 12.254911422729492,
+   "shap": [
+    0.1620999276638031,
+    -0.4315197169780731,
+    0.009859471581876278,
+    -0.2532675564289093,
+    -0.15855708718299866,
+    -0.07414644956588745,
+    0.1284027397632599,
+    -0.0008651634561829269,
+    -0.0033816404175013304,
+    0.0018085299525409937,
+    -0.0085757439956069,
+    -0.0005248648230917752,
+    0.018705343827605247
+   ],
+   "python": {
+    "delay_probability": 0.5622,
+    "predicted_delay_days": 12,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.4707,
+      "contribution": -0.4315,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 24.0,
+      "contribution": -0.2533,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.5455,
+      "contribution": 0.1621,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.1586,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1284,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001025",
+    "amount": "38889.65",
+    "tax_amount": "1944.48",
+    "department": "Logistics",
+    "invoice_date": "2026-11-22",
+    "po_id": null,
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-07-09",
+     "paid_at": "2026-07-06T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-07",
+     "paid_at": "2026-03-30T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-26",
+     "paid_at": "2026-10-18T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-20",
+     "paid_at": "2026-03-12T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-15",
+     "paid_at": "2026-11-03T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-20",
+     "paid_at": "2026-03-11T05:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.8333333333333334,
+    10.568509140818296,
+    0.0,
+    22.0,
+    0.04999993571554385,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.6386669278144836,
+   "reg": 9.139391899108887,
+   "shap": [
+    -0.20184160768985748,
+    -0.2719539701938629,
+    0.010937287472188473,
+    -0.2003675103187561,
+    0.13029924035072327,
+    0.2979583144187927,
+    -0.0839119702577591,
+    0.003738409373909235,
+    0.015038680285215378,
+    0.0026257175486534834,
+    -0.0013740556314587593,
+    0.010448150336742401,
+    -0.001919630216434598
+   ],
+   "python": {
+    "delay_probability": 0.6387,
+    "predicted_delay_days": 9,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.298,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 10.5685,
+      "contribution": -0.272,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.8333,
+      "contribution": -0.2018,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 22.0,
+      "contribution": -0.2004,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": 0.1303,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001026",
+    "amount": "66777.61",
+    "tax_amount": "18697.73",
+    "department": "",
+    "invoice_date": "2026-06-02",
+    "po_id": "00000000-0000-4000-8000-000000009026",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-03",
+     "paid_at": "2026-03-26T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-04",
+     "paid_at": "2026-04-24T13:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-28",
+     "paid_at": "2026-11-07T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-09",
+     "paid_at": "2026-02-12T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-04",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-02-16",
+     "paid_at": "2026-02-10T07:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-06",
+     "paid_at": "2026-09-02T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-26",
+     "paid_at": "2026-08-12T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-11",
+     "paid_at": "2026-03-08T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-05",
+     "paid_at": "2026-05-26T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-18",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-02-09",
+     "paid_at": "2026-02-15T15:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.3,
+    11.109138098665865,
+    0.0,
+    2.0,
+    0.27999998801993664,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.537878155708313,
+   "reg": 16.29071807861328,
+   "shap": [
+    0.1477791965007782,
+    -0.03848709166049957,
+    -0.0011762265348806977,
+    -0.12579792737960815,
+    -0.7096113562583923,
+    -0.14999878406524658,
+    0.14413252472877502,
+    0.02913178876042366,
+    0.0005746642709709704,
+    0.0015041633741930127,
+    -0.008620942011475563,
+    0.0029428070411086082,
+    -0.00047471519792452455
+   ],
+   "python": {
+    "delay_probability": 0.5379,
+    "predicted_delay_days": 16,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.7096,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.15,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.3,
+      "contribution": 0.1478,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1441,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 2.0,
+      "contribution": -0.1258,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001027",
+    "amount": "965.96",
+    "tax_amount": null,
+    "department": "Sales",
+    "invoice_date": "2026-10-21",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [],
+   "features": [
+    0.7,
+    6.874157129551201,
+    0.0,
+    21.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5575278997421265,
+   "reg": 12.805854797363281,
+   "shap": [
+    -0.026986658573150635,
+    -0.6591169238090515,
+    0.017537159845232964,
+    -0.20842452347278595,
+    0.010226369835436344,
+    0.1301557719707489,
+    0.11490044742822647,
+    0.0030699139460921288,
+    0.0027865469455718994,
+    0.0026257175486534834,
+    -0.0016318201087415218,
+    -0.011323838494718075,
+    -0.0025888034142553806
+   ],
+   "python": {
+    "delay_probability": 0.5575,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.8742,
+      "contribution": -0.6591,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 21.0,
+      "contribution": -0.2084,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1302,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1149,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.7,
+      "contribution": -0.027,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001028",
+    "amount": "1824.19",
+    "tax_amount": "0.00",
+    "department": "Marketing",
+    "invoice_date": "2026-09-13",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-06-21",
+     "paid_at": "2026-07-14T22:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    7.509439370186606,
+    0.0,
+    13.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6181910634040833,
+   "reg": 12.749919891357422,
+   "shap": [
+    0.47936540842056274,
+    -0.7052575349807739,
+    0.018621936440467834,
+    -0.1196785643696785,
+    -0.2701277434825897,
+    0.17221856117248535,
+    0.035234611481428146,
+    0.013668663799762726,
+    0.0007069881539791822,
+    0.00176105962600559,
+    0.007924884557723999,
+    -0.004237528424710035,
+    -0.008229106664657593
+   ],
+   "python": {
+    "delay_probability": 0.6182,
+    "predicted_delay_days": 13,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 7.5094,
+      "contribution": -0.7053,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.4794,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.2701,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1722,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 13.0,
+      "contribution": -0.1197,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001029",
+    "amount": "886593.89",
+    "tax_amount": "0.00",
+    "department": "Facilities",
+    "invoice_date": "2026-05-05",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-05-20",
+     "paid_at": "2026-05-14T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-08",
+     "paid_at": "2026-01-07T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-27",
+     "paid_at": "2026-11-12T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-29",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-03-04",
+     "paid_at": "2026-02-24T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-29",
+     "paid_at": "2026-02-09T13:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.6,
+    13.695143437685234,
+    0.0,
+    5.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7381366491317749,
+   "reg": 19.007644653320312,
+   "shap": [
+    0.023344550281763077,
+    0.18848782777786255,
+    -0.007344995625317097,
+    -0.04454408213496208,
+    -0.1851087212562561,
+    0.1544637531042099,
+    0.05721345916390419,
+    0.004169572610408068,
+    -0.0036405299324542284,
+    -0.01719055511057377,
+    -0.003653912339359522,
+    0.0017962204292416573,
+    0.00840822421014309
+   ],
+   "python": {
+    "delay_probability": 0.7381,
+    "predicted_delay_days": 19,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.6951,
+      "contribution": 0.1885,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.1851,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1545,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.0572,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 5.0,
+      "contribution": -0.0445,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001030",
+    "amount": "872960.68",
+    "tax_amount": "244428.99",
+    "department": "Sales",
+    "invoice_date": "2026-04-05",
+    "po_id": "00000000-0000-4000-8000-000000009030",
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-09-01",
+     "paid_at": "2026-09-20T02:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    13.679646939242076,
+    0.0,
+    5.0,
+    0.27999999954178917,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5978750586509705,
+   "reg": 15.586917877197266,
+   "shap": [
+    0.27387434244155884,
+    0.2598871886730194,
+    -0.004181329160928726,
+    -0.11011037975549698,
+    -0.7011269927024841,
+    -0.12915785610675812,
+    -0.0895490050315857,
+    0.02149564027786255,
+    0.006063707172870636,
+    0.0007277497788891196,
+    -0.008713784627616405,
+    0.013469335623085499,
+    0.00403464213013649
+   ],
+   "python": {
+    "delay_probability": 0.5979,
+    "predicted_delay_days": 16,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.7011,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.2739,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.6796,
+      "contribution": 0.2599,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.1292,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 5.0,
+      "contribution": -0.1101,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001031",
+    "amount": "427418.83",
+    "tax_amount": "21370.94",
+    "department": "Facilities",
+    "invoice_date": "2026-05-30",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-10-24",
+     "paid_at": "2026-10-21T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-30",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-06-26",
+     "paid_at": "2026-07-24T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-28",
+     "paid_at": "2026-04-18T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-11",
+     "paid_at": "2026-04-12T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-07",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-07-28",
+     "paid_at": "2026-07-23T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-15",
+     "paid_at": "2026-05-20T16:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-29",
+     "paid_at": "2026-08-27T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-28",
+     "paid_at": "2026-02-10T16:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-29",
+     "paid_at": "2026-07-27T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-18",
+     "paid_at": "2026-07-14T12:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.5,
+    12.965522017608855,
+    0.0,
+    30.0,
+    0.04999999649056172,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8414689302444458,
+   "reg": 22.021404266357422,
+   "shap": [
+    0.12169940024614334,
+    0.08241661638021469,
+    -0.03758663684129715,
+    0.5662035942077637,
+    -0.04726000502705574,
+    0.07996132224798203,
+    0.013286803849041462,
+    0.013593997806310654,
+    -0.002261943882331252,
+    0.010026035830378532,
+    -0.003653912339359522,
+    0.009584096260368824,
+    0.003283663187175989
+   ],
+   "python": {
+    "delay_probability": 0.8415,
+    "predicted_delay_days": 22,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 30.0,
+      "contribution": 0.5662,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.5,
+      "contribution": 0.1217,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 12.9655,
+      "contribution": 0.0824,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.08,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.05,
+      "contribution": -0.0473,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001032",
+    "amount": "937.84",
+    "tax_amount": "262.60",
+    "department": "",
+    "invoice_date": "2026-01-22",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-09-20",
+     "paid_at": "2026-10-18T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-20",
+     "paid_at": "2026-01-21T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-29",
+     "paid_at": "2026-09-26T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-10",
+     "paid_at": "2026-09-10T09:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-07",
+     "paid_at": "2026-02-27T11:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-08",
+     "paid_at": "2026-05-19T16:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.3333333333333333,
+    6.844645070653341,
+    0.0,
+    22.0,
+    0.28000511814381984,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7031100988388062,
+   "reg": 11.452214241027832,
+   "shap": [
+    0.488381952047348,
+    -0.4930644631385803,
+    0.017177172005176544,
+    -0.15515796840190887,
+    -0.25150731205940247,
+    0.32785940170288086,
+    0.0688151866197586,
+    0.009739316999912262,
+    -0.0014281680341809988,
+    0.001697094994597137,
+    -0.002523573348298669,
+    -0.0005460147513076663,
+    -0.007196013815701008
+   ],
+   "python": {
+    "delay_probability": 0.7031,
+    "predicted_delay_days": 11,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 6.8446,
+      "contribution": -0.4931,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.3333,
+      "contribution": 0.4884,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.3279,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.28,
+      "contribution": -0.2515,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 22.0,
+      "contribution": -0.1552,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001033",
+    "amount": "134680.43",
+    "tax_amount": "0.00",
+    "department": "Facilities",
+    "invoice_date": "2026-07-01",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-10-23",
+     "paid_at": "2026-10-23T18:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-21",
+     "paid_at": "2026-07-21T17:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-06",
+     "paid_at": "2026-01-28T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-19",
+     "paid_at": "2026-08-17T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-26",
+     "paid_at": "2026-03-17T04:15:00.000Z"
+    },
+    {
+     "due_date": "2026-08-25",
+     "paid_at": "2026-08-18T12:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-30",
+     "paid_at": "2026-03-24T23:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-13",
+     "paid_at": "2026-09-12T04:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-11",
+     "paid_at": "2026-07-14T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-30",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-04-15",
+     "paid_at": "2026-04-15T14:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-15",
+     "paid_at": "2026-04-26T03:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.7272727272727273,
+    11.810667490979261,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.708793044090271,
+   "reg": 13.878774642944336,
+   "shap": [
+    -0.017117854207754135,
+    0.10125662386417389,
+    -0.006846223492175341,
+    -0.338140606880188,
+    0.057597387582063675,
+    0.08774015307426453,
+    0.15135948359966278,
+    0.003202904714271426,
+    -0.0009193707956001163,
+    -0.012367360293865204,
+    -0.0013740556314587593,
+    -0.002124777529388666,
+    0.007357358001172543
+   ],
+   "python": {
+    "delay_probability": 0.7088,
+    "predicted_delay_days": 14,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 1.0,
+      "contribution": -0.3381,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1514,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 11.8107,
+      "contribution": 0.1013,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.0877,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.0576,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001034",
+    "amount": "438626.33",
+    "tax_amount": "0.00",
+    "department": "HR",
+    "invoice_date": "2026-05-05",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-05",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-02-25",
+     "paid_at": "2026-02-21T20:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-30",
+     "paid_at": "2026-04-21T04:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-04",
+     "paid_at": "2026-06-07T06:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-14",
+     "paid_at": "2026-05-23T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-09-19",
+     "paid_at": "2026-09-19T08:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-09",
+     "paid_at": null
+    },
+    {
+     "due_date": "2026-08-08",
+     "paid_at": "2026-08-17T15:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-30",
+     "paid_at": "2026-06-14T03:15:00.000Z"
+    },
+    {
+     "due_date": "2026-05-24",
+     "paid_at": "2026-05-20T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-05",
+     "paid_at": "2026-11-03T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-23",
+     "paid_at": "2026-07-13T23:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.5,
+    12.991405424926123,
+    0.0,
+    5.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.7448593378067017,
+   "reg": 19.51323127746582,
+   "shap": [
+    0.095543771982193,
+    0.1723656803369522,
+    -0.016938727349042892,
+    -0.032619304955005646,
+    -0.2257877141237259,
+    0.19424304366111755,
+    0.035028327256441116,
+    0.005478312261402607,
+    -0.0024691070429980755,
+    0.0031587686389684677,
+    -0.003653912339359522,
+    0.0015656568575650454,
+    -0.014439878053963184
+   ],
+   "python": {
+    "delay_probability": 0.7449,
+    "predicted_delay_days": 20,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.2258,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1942,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 12.9914,
+      "contribution": 0.1724,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.5,
+      "contribution": 0.0955,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.035,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001035",
+    "amount": "762295.00",
+    "tax_amount": "0.00",
+    "department": "Facilities",
+    "invoice_date": "2026-08-20",
+    "po_id": "00000000-0000-4000-8000-000000009035",
+    "direction": "payable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-06-17",
+     "paid_at": "2026-07-21T18:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-21",
+     "paid_at": "2026-10-11T00:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-26",
+     "paid_at": "2026-10-18T19:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.6666666666666666,
+    13.544090210684624,
+    0.0,
+    20.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7704486846923828,
+   "reg": 13.568635940551758,
+   "shap": [
+    0.04422721266746521,
+    0.456024169921875,
+    -0.014012409374117851,
+    -0.09448687732219696,
+    0.07092304527759552,
+    -0.05241668224334717,
+    -0.12306245416402817,
+    0.004948597401380539,
+    0.008057959377765656,
+    0.03047068417072296,
+    -0.0034363213926553726,
+    0.012210696935653687,
+    0.011493310332298279
+   ],
+   "python": {
+    "delay_probability": 0.7704,
+    "predicted_delay_days": 14,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 13.5441,
+      "contribution": 0.456,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 0.0,
+      "contribution": -0.1231,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 20.0,
+      "contribution": -0.0945,
+      "direction": "decreases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.0709,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 1.0,
+      "contribution": -0.0524,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001036",
+    "amount": "319878.74",
+    "tax_amount": null,
+    "department": "HR",
+    "invoice_date": "2026-08-25",
+    "po_id": "00000000-0000-4000-8000-000000009036",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-05-18",
+     "paid_at": "2026-05-18T20:15:00.000Z"
+    }
+   ],
+   "features": [
+    1.0,
+    12.675700391640694,
+    0.0,
+    25.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8767513632774353,
+   "reg": 19.641559600830078,
+   "shap": [
+    -0.11225246638059616,
+    0.18279574811458588,
+    -0.0008138236589729786,
+    0.6593717932701111,
+    0.23418962955474854,
+    -0.02546636015176773,
+    0.1683916300535202,
+    0.013353293761610985,
+    -0.004862554371356964,
+    -0.00463524553924799,
+    -0.0013876525918021798,
+    0.009171225130558014,
+    -0.01574036478996277
+   ],
+   "python": {
+    "delay_probability": 0.8768,
+    "predicted_delay_days": 20,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 25.0,
+      "contribution": 0.6594,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": 0.2342,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 12.6757,
+      "contribution": 0.1828,
+      "direction": "increases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.1684,
+      "direction": "increases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 1.0,
+      "contribution": -0.1123,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001037",
+    "amount": "5074.13",
+    "tax_amount": "0.00",
+    "department": "Facilities",
+    "invoice_date": "2026-03-01",
+    "po_id": "00000000-0000-4000-8000-000000009037",
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-09-02",
+     "paid_at": "2026-09-17T12:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.0,
+    8.532107419345456,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.622379720211029,
+   "reg": 14.348190307617188,
+   "shap": [
+    0.3717518150806427,
+    -0.45794999599456787,
+    0.002314100507646799,
+    -0.08561897277832031,
+    -0.20986665785312653,
+    -0.027889471501111984,
+    0.07506193220615387,
+    0.023671140894293785,
+    -0.0021162477787584066,
+    -0.045211270451545715,
+    -0.0018797483062371612,
+    0.0007189137977547944,
+    -0.0032298918813467026
+   ],
+   "python": {
+    "delay_probability": 0.6224,
+    "predicted_delay_days": 14,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 8.5321,
+      "contribution": -0.4579,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.0,
+      "contribution": 0.3718,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.2099,
+      "direction": "decreases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 1.0,
+      "contribution": -0.0856,
+      "direction": "decreases"
+     },
+     {
+      "feature": "is_receivable",
+      "label": "Receivable (owed to us) vs payable",
+      "value": 1.0,
+      "contribution": 0.0751,
+      "direction": "increases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001038",
+    "amount": "313.03",
+    "tax_amount": "37.56",
+    "department": "Procurement",
+    "invoice_date": "2026-03-25",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-08-03",
+     "paid_at": "2026-08-07T04:15:00.000Z"
+    },
+    {
+     "due_date": "2026-10-06",
+     "paid_at": "2026-10-23T04:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-10",
+     "paid_at": "2026-01-13T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-19",
+     "paid_at": "2026-03-29T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-24",
+     "paid_at": "2026-06-24T16:15:00.000Z"
+    },
+    {
+     "due_date": "2026-06-24",
+     "paid_at": "2026-07-17T23:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.16666666666666666,
+    5.749488522745738,
+    0.0,
+    25.0,
+    0.11998849950483981,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8256497979164124,
+   "reg": 19.88186264038086,
+   "shap": [
+    0.4666632115840912,
+    -0.5745029449462891,
+    0.031270068138837814,
+    0.6843639016151428,
+    -0.051287904381752014,
+    0.14861302077770233,
+    0.030404850840568542,
+    -0.05257987603545189,
+    0.0007069881539791822,
+    0.0014549492625519633,
+    -0.0016658956883475184,
+    0.012058673426508904,
+    -0.0002999724238179624
+   ],
+   "python": {
+    "delay_probability": 0.8256,
+    "predicted_delay_days": 20,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 25.0,
+      "contribution": 0.6844,
+      "direction": "increases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 5.7495,
+      "contribution": -0.5745,
+      "direction": "decreases"
+     },
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.1667,
+      "contribution": 0.4667,
+      "direction": "increases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.1486,
+      "direction": "increases"
+     },
+     {
+      "feature": "dept_Procurement",
+      "label": "Department (Procurement)",
+      "value": 1.0,
+      "contribution": -0.0526,
+      "direction": "decreases"
+     }
+    ]
+   }
+  },
+  {
+   "invoice": {
+    "id": "00000000-0000-4000-8000-000000001039",
+    "amount": "72381.70",
+    "tax_amount": "0.00",
+    "department": "",
+    "invoice_date": "2026-05-04",
+    "po_id": null,
+    "direction": "receivable"
+   },
+   "paid_history": [
+    {
+     "due_date": "2026-03-08",
+     "paid_at": "2026-03-17T22:15:00.000Z"
+    },
+    {
+     "due_date": "2026-07-03",
+     "paid_at": "2026-06-28T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-04-26",
+     "paid_at": "2026-04-24T02:15:00.000Z"
+    },
+    {
+     "due_date": "2026-01-20",
+     "paid_at": "2026-02-19T14:15:00.000Z"
+    },
+    {
+     "due_date": "2026-02-28",
+     "paid_at": "2026-03-30T21:15:00.000Z"
+    },
+    {
+     "due_date": "2026-03-23",
+     "paid_at": "2026-04-21T17:15:00.000Z"
+    }
+   ],
+   "features": [
+    0.3333333333333333,
+    11.189722599544398,
+    0.0,
+    4.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7771474719047546,
+   "reg": 18.826587677001953,
+   "shap": [
+    0.5559678077697754,
+    -0.08198971301317215,
+    0.0005021041724830866,
+    -0.09005449712276459,
+    -0.32625287771224976,
+    0.29166164994239807,
+    0.011857869103550911,
+    0.02880091406404972,
+    0.0033328921999782324,
+    0.0016880084294825792,
+    -0.0035610697232186794,
+    -0.0010008678073063493,
+    -0.001737732207402587
+   ],
+   "python": {
+    "delay_probability": 0.7771,
+    "predicted_delay_days": 19,
+    "model_version": "xgb-20261028-synthetic-3000",
+    "explanation": [
+     {
+      "feature": "vendor_ontime_rate",
+      "label": "Vendor's on-time payment history",
+      "value": 0.3333,
+      "contribution": 0.556,
+      "direction": "increases"
+     },
+     {
+      "feature": "tax_fraction",
+      "label": "Tax as a share of amount",
+      "value": 0.0,
+      "contribution": -0.3263,
+      "direction": "decreases"
+     },
+     {
+      "feature": "po_matched",
+      "label": "Matched to a purchase order",
+      "value": 0.0,
+      "contribution": 0.2917,
+      "direction": "increases"
+     },
+     {
+      "feature": "day_of_month",
+      "label": "Day of month invoiced",
+      "value": 4.0,
+      "contribution": -0.0901,
+      "direction": "decreases"
+     },
+     {
+      "feature": "amount_log",
+      "label": "Invoice amount",
+      "value": 11.1897,
+      "contribution": -0.082,
+      "direction": "decreases"
+     }
+    ]
+   }
+  }
+ ],
+ "vectors": [
+  {
+   "x": [
+    0.729,
+    12.408052694733456,
+    5.0,
+    6.0,
+    0.05,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8035709857940674,
+   "reg": 17.591724395751953,
+   "shap": [
+    -0.034270886331796646,
+    0.1000899150967598,
+    -0.004921874962747097,
+    0.01067524217069149,
+    0.009844355285167694,
+    0.2812262773513794,
+    0.16875997185707092,
+    0.004530241247266531,
+    -0.0009193707956001163,
+    0.0024192645214498043,
+    -0.0014668982475996017,
+    0.005535575095564127,
+    0.007357358001172543
+   ]
+  },
+  {
+   "x": [
+    0.35986273424913207,
+    13.129105273983491,
+    4.0,
+    21.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.802020251750946,
+   "reg": 17.698774337768555,
+   "shap": [
+    0.560276985168457,
+    0.3555409014225006,
+    -7.706787437200546e-05,
+    -0.16012690961360931,
+    -0.18429937958717346,
+    -0.06459135562181473,
+    0.07463542371988297,
+    0.014771496877074242,
+    -0.0051033091731369495,
+    -0.0008226988138630986,
+    -0.003763495245948434,
+    -0.05323021113872528,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.8165066686748607,
+    11.074773,
+    2.0,
+    7.0,
+    0.18,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6912958025932312,
+   "reg": 11.358671188354492,
+   "shap": [
+    -0.14336733520030975,
+    0.09474112838506699,
+    0.0014907036675140262,
+    -0.04887259751558304,
+    0.01901712641119957,
+    -0.11388004571199417,
+    0.18337254226207733,
+    -0.04944997280836105,
+    0.0029746289364993572,
+    0.0012299111112952232,
+    -0.0011905403807759285,
+    0.001014864887110889,
+    -0.0008015122730284929
+   ]
+  },
+  {
+   "x": [
+    0.42490123068700736,
+    10.084006,
+    3.0,
+    14.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.5922400951385498,
+   "reg": 12.570791244506836,
+   "shap": [
+    0.3363223075866699,
+    -0.45961788296699524,
+    -0.005142704583704472,
+    -0.09757634997367859,
+    -0.2678512930870056,
+    -0.12038137018680573,
+    0.09380887448787689,
+    0.005086260847747326,
+    -0.0021162477787584066,
+    0.0016411792021244764,
+    -0.0018797483062371612,
+    0.0326191745698452,
+    -0.0015840933192521334
+   ]
+  },
+  {
+   "x": [
+    0.5891581281792295,
+    11.033776,
+    0.0,
+    15.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7213020324707031,
+   "reg": 17.75684928894043,
+   "shap": [
+    0.07331809401512146,
+    -0.04730924218893051,
+    -0.0008035365026444197,
+    -0.08417302370071411,
+    -0.23153497278690338,
+    0.3456912636756897,
+    0.0431707389652729,
+    0.0019041192717850208,
+    -0.008948961272835732,
+    0.0004816612636204809,
+    -0.0035610697232186794,
+    -0.0010376899736002088,
+    0.0038262871094048023
+   ]
+  },
+  {
+   "x": [
+    0.511323581134361,
+    13.254794999076099,
+    2.0,
+    3.0,
+    0.1629988,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7949294447898865,
+   "reg": 18.849050521850586,
+   "shap": [
+    0.21379375457763672,
+    0.16785962879657745,
+    -0.005750175565481186,
+    -0.013073409907519817,
+    -0.083760105073452,
+    0.2303130328655243,
+    -0.07454998046159744,
+    0.014192009344696999,
+    0.010837244801223278,
+    0.0031587686389684677,
+    0.016735905781388283,
+    0.015011089853942394,
+    0.0002260569599457085
+   ]
+  },
+  {
+   "x": [
+    0.9765350361310114,
+    13.192947311328746,
+    1.0,
+    7.0,
+    0.2257924214702694,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6687753796577454,
+   "reg": 15.672257423400879,
+   "shap": [
+    -0.5897703170776367,
+    0.27874836325645447,
+    -0.020389072597026825,
+    -0.17839884757995605,
+    -0.10444609820842743,
+    0.20609542727470398,
+    0.22675539553165436,
+    0.0221405066549778,
+    0.00034827401395887136,
+    0.000618461926933378,
+    -0.0024659642949700356,
+    0.003413790836930275,
+    9.567016968503594e-05
+   ]
+  },
+  {
+   "x": [
+    0.05420920919284422,
+    12.80253249311099,
+    3.0,
+    16.0,
+    0.17831066,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8737223148345947,
+   "reg": 20.881820678710938,
+   "shap": [
+    0.7316969633102417,
+    0.14144617319107056,
+    0.006220497190952301,
+    -0.036199379712343216,
+    0.04645244777202606,
+    -0.1035919040441513,
+    0.22702659666538239,
+    0.026940764859318733,
+    0.032573651522397995,
+    -0.0008226988138630986,
+    -0.003763495245948434,
+    0.0024362036492675543,
+    0.003958357963711023
+   ]
+  },
+  {
+   "x": [
+    0.6551,
+    13.107797062231596,
+    5.0,
+    29.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7796217203140259,
+   "reg": 19.876609802246094,
+   "shap": [
+    -0.05806766822934151,
+    0.1704370677471161,
+    -0.09317527711391449,
+    0.3204902112483978,
+    0.12109203636646271,
+    0.04583555832505226,
+    0.07718737423419952,
+    0.01132175512611866,
+    0.00044190033804625273,
+    -0.0009114076383411884,
+    -0.0035155671648681164,
+    -0.19650214910507202,
+    0.008923966437578201
+   ]
+  },
+  {
+   "x": [
+    0.6076701149988186,
+    12.285314066653559,
+    1.0,
+    18.0,
+    0.05,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7536572813987732,
+   "reg": 18.5595645904541,
+   "shap": [
+    0.004380485042929649,
+    0.09871918708086014,
+    -0.007144429720938206,
+    -0.04279865697026253,
+    -0.18955722451210022,
+    0.3326772451400757,
+    0.06315182894468307,
+    0.0022686875890940428,
+    -0.0036405299324542284,
+    -0.0021267514675855637,
+    -0.003653912339359522,
+    -0.0013539741048589349,
+    0.007386687211692333
+   ]
+  },
+  {
+   "x": [
+    0.5417987369290767,
+    13.404197682430219,
+    1.0,
+    25.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8633753061294556,
+   "reg": 20.51712989807129,
+   "shap": [
+    0.1940840631723404,
+    0.032015107572078705,
+    0.011283507570624352,
+    0.5487444400787354,
+    0.12753574550151825,
+    0.14037244021892548,
+    -0.021881861612200737,
+    0.005836998578161001,
+    0.006255694665014744,
+    -0.0010233103530481458,
+    -0.003653912339359522,
+    -0.05914656072854996,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.858,
+    13.35287786307358,
+    1.0,
+    5.0,
+    0.18,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5647873878479004,
+   "reg": 9.76965045928955,
+   "shap": [
+    -0.3864864408969879,
+    0.1805645376443863,
+    -0.008344348520040512,
+    -0.07778238505125046,
+    -0.01303224265575409,
+    -0.12830130755901337,
+    -0.17707231640815735,
+    0.007644962519407272,
+    -7.232185453176498e-06,
+    -0.0003012275556102395,
+    -0.0013876525918021798,
+    0.004478174261748791,
+    0.0007365516503341496
+   ]
+  },
+  {
+   "x": [
+    0.39075421086056084,
+    13.116747479713327,
+    1.0,
+    28.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.9015918374061584,
+   "reg": 21.475996017456055,
+   "shap": [
+    0.7122271060943604,
+    0.08581450581550598,
+    -0.01936095952987671,
+    0.5182836651802063,
+    -0.004904966801404953,
+    0.08388537168502808,
+    -0.028327537700533867,
+    0.03186336159706116,
+    -0.0360204242169857,
+    -0.00020254935952834785,
+    -0.003653912339359522,
+    0.012245557270944118,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.19321982799776316,
+    12.525182926039417,
+    0.0,
+    14.0,
+    0.28530414102016116,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.5356221795082092,
+   "reg": 16.92754364013672,
+   "shap": [
+    0.19492027163505554,
+    -0.1163206696510315,
+    -0.0021715285256505013,
+    -0.07194101065397263,
+    -0.6730351448059082,
+    -0.16906194388866425,
+    0.1439782828092575,
+    0.0014590797945857048,
+    -0.0057571567595005035,
+    0.00032301867031492293,
+    -0.008713784627616405,
+    -0.01093587838113308,
+    8.165783947333694e-05
+   ]
+  },
+  {
+   "x": [
+    0.6197982223664622,
+    12.02532129284482,
+    0.0,
+    29.0,
+    0.17761336,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8103106617927551,
+   "reg": 18.23464584350586,
+   "shap": [
+    0.014147582463920116,
+    0.03490997850894928,
+    -0.02104109153151512,
+    0.5450019240379333,
+    -0.0742412805557251,
+    -0.09901180118322372,
+    0.15104980766773224,
+    0.012942904606461525,
+    -0.004729108884930611,
+    -0.0002999583666678518,
+    0.015502607449889183,
+    0.01769949495792389,
+    0.00019333278760313988
+   ]
+  },
+  {
+   "x": [
+    0.9073501652029716,
+    13.167543449223524,
+    5.0,
+    25.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8025549650192261,
+   "reg": 20.270896911621094,
+   "shap": [
+    -0.23765204846858978,
+    0.29021650552749634,
+    -0.12301677465438843,
+    0.47574156522750854,
+    0.17898347973823547,
+    -0.02566235139966011,
+    0.15551026165485382,
+    0.014600529335439205,
+    -0.004862554371356964,
+    -0.00463524553924799,
+    -0.0013876525918021798,
+    -0.17854833602905273,
+    0.003146942239254713
+   ]
+  },
+  {
+   "x": [
+    0.5886,
+    12.830688399450528,
+    1.0,
+    4.0,
+    0.20621452944399524,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8524147272109985,
+   "reg": 17.645292282104492,
+   "shap": [
+    0.21205146610736847,
+    0.21733559668064117,
+    -0.008377640508115292,
+    0.008911758661270142,
+    0.06200568750500679,
+    0.45201557874679565,
+    -0.10235870629549026,
+    0.0016350671648979187,
+    0.007781418040394783,
+    0.0030247103422880173,
+    0.01901986449956894,
+    0.019676072522997856,
+    0.0010401364415884018
+   ]
+  },
+  {
+   "x": [
+    0.5689,
+    13.618641505753372,
+    0.0,
+    20.0,
+    0.18,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8176704049110413,
+   "reg": 17.401508331298828,
+   "shap": [
+    0.19680464267730713,
+    0.35134246945381165,
+    -0.024557683616876602,
+    -0.03675360977649689,
+    -0.05511685833334923,
+    -0.04803059995174408,
+    0.20719273388385773,
+    0.0129938293248415,
+    -0.007639434188604355,
+    0.03223910927772522,
+    -0.003763495245948434,
+    0.012068069539964199,
+    0.003958357963711023
+   ]
+  },
+  {
+   "x": [
+    0.2879641179992065,
+    12.947247026748064,
+    1.0,
+    22.0,
+    0.21348026,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6887867450714111,
+   "reg": 19.17618179321289,
+   "shap": [
+    0.1321868896484375,
+    0.1215190440416336,
+    -0.005919207353144884,
+    -0.1513700634241104,
+    -0.5427902340888977,
+    0.3082242012023926,
+    0.07724307477474213,
+    0.0007257973775267601,
+    -0.003085872856900096,
+    3.959640162065625e-05,
+    -0.0031539052724838257,
+    0.005460344720631838,
+    -0.004531982820481062
+   ]
+  },
+  {
+   "x": [
+    0.32897325414455447,
+    10.969616,
+    4.0,
+    15.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7078631520271301,
+   "reg": 13.45914363861084,
+   "shap": [
+    0.6754975914955139,
+    -0.21112395823001862,
+    -0.006555567029863596,
+    -0.05975921079516411,
+    -0.15182995796203613,
+    -0.15384742617607117,
+    -0.0607319176197052,
+    0.011181938461959362,
+    0.0036399555392563343,
+    0.0003869833308272064,
+    -0.0036706526298075914,
+    -0.01648101769387722,
+    -0.0015840933192521334
+   ]
+  },
+  {
+   "x": [
+    0.4610056157751866,
+    10.853769,
+    2.0,
+    23.0,
+    0.18,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.7572088241577148,
+   "reg": 15.977709770202637,
+   "shap": [
+    0.6517924070358276,
+    -0.15317855775356293,
+    0.0024022322613745928,
+    -0.20878508687019348,
+    -0.08163294196128845,
+    -0.13460411131381989,
+    0.16926239430904388,
+    0.040198326110839844,
+    -0.007008370012044907,
+    0.0015772145707160234,
+    -0.0036706526298075914,
+    0.001759104779921472,
+    -0.0005802217056043446
+   ]
+  },
+  {
+   "x": [
+    0.8448451246992186,
+    11.60042527011291,
+    2.0,
+    11.0,
+    0.16772011,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5688557028770447,
+   "reg": 9.686820030212402,
+   "shap": [
+    -0.18940863013267517,
+    0.09735509753227234,
+    0.0022650030441582203,
+    -0.1104731410741806,
+    -0.04787115380167961,
+    -0.151828795671463,
+    -0.13710835576057434,
+    -0.04611030966043472,
+    -7.259403355419636e-05,
+    0.0008327446412295103,
+    -0.0011905403807759285,
+    0.0017051039030775428,
+    -0.000816070125438273
+   ]
+  },
+  {
+   "x": [
+    0.19146430417200366,
+    10.199093,
+    1.0,
+    9.0,
+    0.2951002953241776,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5610977411270142,
+   "reg": 16.194047927856445,
+   "shap": [
+    0.3332795202732086,
+    -0.17667527496814728,
+    -0.00045203743502497673,
+    -0.1089625358581543,
+    -0.5004282593727112,
+    -0.15600351989269257,
+    0.11268109828233719,
+    -0.10374131798744202,
+    -0.00808444432914257,
+    0.007184164598584175,
+    -0.00797918252646923,
+    -0.004554396960884333,
+    -0.0005509997135959566
+   ]
+  },
+  {
+   "x": [
+    0.21899206491302592,
+    9.266695185526714,
+    5.0,
+    7.0,
+    0.18,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8080599904060364,
+   "reg": 13.668619155883789,
+   "shap": [
+    0.7744748592376709,
+    -0.5994370579719543,
+    -0.01534301321953535,
+    -0.050612419843673706,
+    0.13972151279449463,
+    0.2926378846168518,
+    -0.04942626878619194,
+    0.036903753876686096,
+    0.009977835230529308,
+    0.007304044906049967,
+    -0.0017701652832329273,
+    0.0028329540509730577,
+    0.030283991247415543
+   ]
+  },
+  {
+   "x": [
+    0.3270853508916929,
+    13.189902213915078,
+    0.0,
+    13.0,
+    0.2660727893206163,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6849706172943115,
+   "reg": 18.689090728759766,
+   "shap": [
+    0.13369430601596832,
+    0.13744567334651947,
+    -0.004220860078930855,
+    -0.07833472639322281,
+    -0.44353944063186646,
+    0.25269997119903564,
+    0.0670275017619133,
+    -0.14809973537921906,
+    -0.003085872856900096,
+    3.959640162065625e-05,
+    -0.0030496357940137386,
+    0.005430462770164013,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.38355075914511316,
+    10.657148,
+    5.0,
+    7.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.814264714717865,
+   "reg": 18.897872924804688,
+   "shap": [
+    0.7269226908683777,
+    -0.1615372896194458,
+    -0.0035019773058593273,
+    -0.04703370854258537,
+    -0.31465840339660645,
+    0.32232096791267395,
+    0.04613019526004791,
+    0.03193669766187668,
+    0.009761195629835129,
+    0.00736800953745842,
+    -0.0035610697232186794,
+    -0.00013780615699943155,
+    0.0040482087060809135
+   ]
+  },
+  {
+   "x": [
+    0.26831373001134196,
+    13.021260919499477,
+    2.0,
+    10.0,
+    0.15250918,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8420096635818481,
+   "reg": 16.820072174072266,
+   "shap": [
+    0.5778900384902954,
+    0.42086610198020935,
+    0.001362011069431901,
+    -0.07641252130270004,
+    0.10293161123991013,
+    -0.0835142508149147,
+    -0.033107779920101166,
+    -0.11428152024745941,
+    0.0031253239139914513,
+    -8.632149547338486e-05,
+    -0.003659225767478347,
+    0.012385567650198936,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.8163,
+    12.642550932841814,
+    3.0,
+    2.0,
+    0.18,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7316655516624451,
+   "reg": 14.327326774597168,
+   "shap": [
+    -0.1450166404247284,
+    0.2340460866689682,
+    0.0012795712100341916,
+    -0.02231818065047264,
+    0.006090014241635799,
+    -0.10650558769702911,
+    0.23693300783634186,
+    -0.06023214012384415,
+    -0.003357192035764456,
+    -0.0003012275556102395,
+    -0.001283382996916771,
+    0.003113366197794676,
+    0.0007365516503341496
+   ]
+  },
+  {
+   "x": [
+    0.5886,
+    8.744701655841208,
+    0.0,
+    28.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.752987265586853,
+   "reg": 16.053085327148438,
+   "shap": [
+    0.0008967781323008239,
+    -0.4143517315387726,
+    0.05849960818886757,
+    0.6597243547439575,
+    0.011036988347768784,
+    -0.05998324602842331,
+    0.07514474540948868,
+    0.007641179487109184,
+    0.0008838126086629927,
+    0.001166976522654295,
+    -0.0018797483062371612,
+    -0.08964690566062927,
+    0.005570254288613796
+   ]
+  },
+  {
+   "x": [
+    0.3637209358347363,
+    11.894410953620046,
+    0.0,
+    7.0,
+    0.21348026,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6617769598960876,
+   "reg": 16.725875854492188,
+   "shap": [
+    0.5856492519378662,
+    0.09738612174987793,
+    -0.003272137837484479,
+    -0.09568657726049423,
+    -0.5927949547767639,
+    -0.17309966683387756,
+    -0.08417591452598572,
+    0.040972888469696045,
+    0.006063707172870636,
+    0.0010593959596008062,
+    0.02593076601624489,
+    0.003202937776222825,
+    8.165783947333694e-05
+   ]
+  },
+  {
+   "x": [
+    0.6798588999681909,
+    10.668671571218276,
+    1.0,
+    25.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8462197184562683,
+   "reg": 19.897666931152344,
+   "shap": [
+    0.008466684259474277,
+    -0.2122049480676651,
+    0.012692219577729702,
+    0.6375578045845032,
+    0.12539854645729065,
+    0.16155599057674408,
+    0.07832583039999008,
+    0.004356082994490862,
+    0.011840753257274628,
+    -0.007302840240299702,
+    -0.003422724548727274,
+    0.021022453904151917,
+    0.007062413729727268
+   ]
+  },
+  {
+   "x": [
+    0.0555331270682613,
+    10.138515,
+    0.0,
+    12.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8813005089759827,
+   "reg": 20.17748260498047,
+   "shap": [
+    1.030294418334961,
+    -0.28032442927360535,
+    -0.0010824257042258978,
+    -0.07235439866781235,
+    0.03949052095413208,
+    0.2888440787792206,
+    0.10205092281103134,
+    0.0368824377655983,
+    0.010821981355547905,
+    0.001697094994597137,
+    -0.0017701652832329273,
+    -0.008870994672179222,
+    -0.0007809231174178421
+   ]
+  },
+  {
+   "x": [
+    0.3641099407515682,
+    12.95346920547505,
+    3.0,
+    26.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8954049944877625,
+   "reg": 21.627248764038086,
+   "shap": [
+    0.5722473859786987,
+    0.23958274722099304,
+    -0.0033990347292274237,
+    0.5506289601325989,
+    -0.08906899392604828,
+    -0.03963267058134079,
+    0.047196708619594574,
+    0.024357333779335022,
+    -0.004609363153576851,
+    -0.0011288091773167253,
+    -0.003763495245948434,
+    0.02663106843829155,
+    -0.03176642954349518
+   ]
+  },
+  {
+   "x": [
+    0.7385307634888875,
+    12.916287087582916,
+    1.0,
+    3.0,
+    0.007052697145889552,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.817409098148346,
+   "reg": 17.72430419921875,
+   "shap": [
+    -0.01917343959212303,
+    0.26933178305625916,
+    -0.004610106348991394,
+    -0.016224298626184464,
+    0.028096191585063934,
+    0.2115989774465561,
+    0.16861578822135925,
+    0.003358535934239626,
+    -0.0009193707956001163,
+    0.003556668758392334,
+    0.006581244524568319,
+    -0.01893259398639202,
+    0.007706907112151384
+   ]
+  },
+  {
+   "x": [
+    0.5344,
+    13.683226850870787,
+    5.0,
+    10.0,
+    0.05,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7829422950744629,
+   "reg": 15.504850387573242,
+   "shap": [
+    0.22651126980781555,
+    0.41078564524650574,
+    0.017588332295417786,
+    -0.072047159075737,
+    0.029563462361693382,
+    -0.08168534934520721,
+    -0.0585046224296093,
+    -0.059930458664894104,
+    -0.002012730808928609,
+    -0.003369217272847891,
+    -0.003659225767478347,
+    0.013897208496928215,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.4828,
+    13.588529990394596,
+    4.0,
+    27.0,
+    0.05,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8459630012512207,
+   "reg": 22.276750564575195,
+   "shap": [
+    0.25845247507095337,
+    0.030962059274315834,
+    0.025251086801290512,
+    0.5405709147453308,
+    -0.08987921476364136,
+    0.0669388547539711,
+    0.0041635832749307156,
+    0.0072256699204444885,
+    -0.002791766542941332,
+    -0.0006488339276984334,
+    -0.003653912339359522,
+    0.023191256448626518,
+    -0.016404718160629272
+   ]
+  },
+  {
+   "x": [
+    0.8732,
+    13.48532348475376,
+    1.0,
+    25.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8224266767501831,
+   "reg": 18.966552734375,
+   "shap": [
+    -0.2498474270105362,
+    0.1891164481639862,
+    -0.010834719985723495,
+    0.466438889503479,
+    -0.021766476333141327,
+    0.09354352205991745,
+    0.19179578125476837,
+    0.009828225709497929,
+    0.005788363516330719,
+    -0.0034022782929241657,
+    -0.0014668982475996017,
+    0.0034436555579304695,
+    0.00033276996691711247
+   ]
+  },
+  {
+   "x": [
+    0.8034,
+    13.355288027683278,
+    4.0,
+    31.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.817517876625061,
+   "reg": 21.46760368347168,
+   "shap": [
+    -0.20394733548164368,
+    0.1558661162853241,
+    -0.011719787493348122,
+    0.38840582966804504,
+    0.0942239910364151,
+    0.07562347501516342,
+    0.10435191541910172,
+    0.018297415226697922,
+    -0.0007122076349332929,
+    -0.0009114076383411884,
+    -0.0014668982475996017,
+    0.03470047190785408,
+    -0.01299687847495079
+   ]
+  },
+  {
+   "x": [
+    0.7475,
+    11.809417329884344,
+    4.0,
+    12.0,
+    0.13215740100726248,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7305607199668884,
+   "reg": 13.5184326171875,
+   "shap": [
+    -0.15007328987121582,
+    0.13248653709888458,
+    0.0018505253829061985,
+    -0.07237231731414795,
+    -0.022689830511808395,
+    0.3198999762535095,
+    -0.10647191852331161,
+    0.006684578489512205,
+    0.014949468895792961,
+    0.0005935638910159469,
+    0.0061182985082268715,
+    -0.000693038571625948,
+    0.007281073834747076
+   ]
+  },
+  {
+   "x": [
+    0.6466536065923567,
+    13.56304275108721,
+    3.0,
+    15.0,
+    0.18,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7704792022705078,
+   "reg": 18.29969024658203,
+   "shap": [
+    0.008770784363150597,
+    0.17960569262504578,
+    0.014486134052276611,
+    -0.02105579897761345,
+    -0.0573621466755867,
+    0.15675219893455505,
+    0.12172575294971466,
+    -0.052091337740421295,
+    0.0014353616861626506,
+    -0.00040391276706941426,
+    -0.0034112976863980293,
+    0.0016985308611765504,
+    0.0009638518677093089
+   ]
+  },
+  {
+   "x": [
+    0.16574749596708138,
+    12.08610132791655,
+    5.0,
+    25.0,
+    0.009236669742243653,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.9025274515151978,
+   "reg": 23.117494583129883,
+   "shap": [
+    0.5275468230247498,
+    0.1070537269115448,
+    -0.008310108445584774,
+    0.5648940205574036,
+    -0.12492603808641434,
+    0.21092452108860016,
+    0.04745432361960411,
+    0.008585400879383087,
+    0.02126758173108101,
+    0.00020075333304703236,
+    -0.003653912339359522,
+    0.012347530573606491,
+    0.0023384096566587687
+   ]
+  },
+  {
+   "x": [
+    0.5886,
+    12.565116616906874,
+    0.0,
+    22.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8057186007499695,
+   "reg": 18.75889015197754,
+   "shap": [
+    0.23518048226833344,
+    0.009180002845823765,
+    -0.008396834135055542,
+    -0.1673673391342163,
+    -0.06221389025449753,
+    0.409432053565979,
+    0.1466154307126999,
+    0.010108591988682747,
+    -0.004603106528520584,
+    -0.0003583243815228343,
+    -0.003653912339359522,
+    -0.0014204297913238406,
+    1.8598453607410192e-05
+   ]
+  },
+  {
+   "x": [
+    0.6589917875534733,
+    12.191216016175265,
+    1.0,
+    1.0,
+    0.1840067,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6476331353187561,
+   "reg": 14.19880199432373,
+   "shap": [
+    -0.06116395816206932,
+    0.04002457857131958,
+    -0.007646494545042515,
+    -0.411967933177948,
+    0.07146500051021576,
+    0.16106650233268738,
+    -0.05970010161399841,
+    0.007430792320519686,
+    0.021532582119107246,
+    -0.011244997382164001,
+    -0.0035155671648681164,
+    0.0023706271313130856,
+    9.488296927884221e-05
+   ]
+  },
+  {
+   "x": [
+    0.7599753982053048,
+    12.040829281667841,
+    5.0,
+    14.0,
+    0.21348026,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6249898672103882,
+   "reg": 10.698225975036621,
+   "shap": [
+    0.006139593664556742,
+    0.10173603892326355,
+    0.0048905713483691216,
+    -0.06050673872232437,
+    -0.07197440415620804,
+    -0.14651690423488617,
+    -0.17787131667137146,
+    0.0014976784586906433,
+    -0.014306933619081974,
+    0.0002075364755000919,
+    0.0033986966591328382,
+    0.004184897989034653,
+    -1.9907020032405853e-06
+   ]
+  },
+  {
+   "x": [
+    0.44204069410731406,
+    11.431444,
+    3.0,
+    14.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8638373017311096,
+   "reg": 21.503562927246094,
+   "shap": [
+    0.5600855946540833,
+    0.0637277364730835,
+    0.004920908249914646,
+    -0.056618303060531616,
+    -0.038945071399211884,
+    0.3167005479335785,
+    0.098426952958107,
+    0.02722199261188507,
+    -0.0034128224942833185,
+    0.00044289909419603646,
+    0.016272958368062973,
+    -0.0004142607795074582,
+    -0.0007809231174178421
+   ]
+  },
+  {
+   "x": [
+    0.39382307985849074,
+    10.041672,
+    1.0,
+    14.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5981748700141907,
+   "reg": 10.482643127441406,
+   "shap": [
+    0.4908702075481415,
+    -0.5670953392982483,
+    -0.0009790158364921808,
+    -0.12232375890016556,
+    -0.2637459933757782,
+    -0.07257701456546783,
+    0.0668112114071846,
+    0.005855828523635864,
+    -0.0021162477787584066,
+    0.0016411792021244764,
+    0.00812247022986412,
+    -0.004918845370411873,
+    -0.0015840933192521334
+   ]
+  },
+  {
+   "x": [
+    0.4938,
+    13.159638940922344,
+    2.0,
+    21.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7583465576171875,
+   "reg": 14.784662246704102,
+   "shap": [
+    0.2093447744846344,
+    0.3794291317462921,
+    -0.011129997670650482,
+    -0.21019603312015533,
+    0.013051663525402546,
+    -0.07930856943130493,
+    -0.06303665786981583,
+    0.01112372986972332,
+    0.002879295265302062,
+    -0.004066560883074999,
+    0.016933493316173553,
+    0.012852928601205349,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.47624338422073675,
+    13.571162136727823,
+    3.0,
+    22.0,
+    0.18017422,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8495655655860901,
+   "reg": 20.291370391845703,
+   "shap": [
+    0.5705439448356628,
+    0.10751710087060928,
+    0.031549520790576935,
+    -0.14865610003471375,
+    -0.010784249752759933,
+    0.19175562262535095,
+    0.11872058361768723,
+    0.02483678236603737,
+    -0.0034128224942833185,
+    3.959640162065625e-05,
+    -0.003653912339359522,
+    -0.007961055263876915,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.20304684737699363,
+    13.63018901665383,
+    5.0,
+    22.0,
+    0.29214188225608306,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5727375149726868,
+   "reg": 13.095928192138672,
+   "shap": [
+    0.24941056966781616,
+    0.291469007730484,
+    0.006394517607986927,
+    -0.1853809505701065,
+    -0.6706869006156921,
+    -0.11452649533748627,
+    -0.11872127652168274,
+    -0.0009970222599804401,
+    -0.032270606607198715,
+    -0.0008866634452715516,
+    -0.008713784627616405,
+    0.014074637554585934,
+    0.003958357963711023
+   ]
+  },
+  {
+   "x": [
+    0.5979892810056233,
+    13.411076481468523,
+    3.0,
+    8.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7390565276145935,
+   "reg": 19.007644653320312,
+   "shap": [
+    0.019544951617717743,
+    0.19903437793254852,
+    0.0011714794673025608,
+    -0.07348806411027908,
+    -0.18790161609649658,
+    0.1561756283044815,
+    0.05632737651467323,
+    0.005211151670664549,
+    -0.0036405299324542284,
+    0.000905090942978859,
+    -0.003653912339359522,
+    0.003147222800180316,
+    0.008331939578056335
+   ]
+  },
+  {
+   "x": [
+    0.12508358566329414,
+    11.804004,
+    2.0,
+    16.0,
+    0.1347747180636722,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7882927656173706,
+   "reg": 16.591421127319336,
+   "shap": [
+    0.650290310382843,
+    0.12995104491710663,
+    0.0028174477629363537,
+    -0.07405176758766174,
+    -0.06299638003110886,
+    -0.12495683878660202,
+    -0.05734856426715851,
+    0.004483048338443041,
+    -0.014388449490070343,
+    0.0003869833308272064,
+    -0.0036706526298075914,
+    0.0022674703504890203,
+    0.001976306550204754
+   ]
+  },
+  {
+   "x": [
+    0.3871072607454885,
+    12.494250448632181,
+    1.0,
+    15.0,
+    0.1273983942910564,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "prob": 0.7896831035614014,
+   "reg": 16.185049057006836,
+   "shap": [
+    0.8471907377243042,
+    -0.013379592448472977,
+    -0.0006423441227525473,
+    -0.07153577357530594,
+    -0.10244911909103394,
+    -0.1529572755098343,
+    -0.039373546838760376,
+    0.016678115352988243,
+    0.0031253239139914513,
+    0.0003869833308272064,
+    -0.003763495245948434,
+    -0.009535948745906353,
+    -0.01063321903347969
+   ]
+  },
+  {
+   "x": [
+    0.6074,
+    10.737783560912712,
+    1.0,
+    13.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7692207098007202,
+   "reg": 17.625776290893555,
+   "shap": [
+    0.18435324728488922,
+    -0.25681471824645996,
+    0.0008443377446383238,
+    -0.10309068858623505,
+    -0.03280726820230484,
+    0.38159579038619995,
+    0.14598026871681213,
+    0.011571995913982391,
+    0.0061088064685463905,
+    0.0024916587863117456,
+    -0.0035610697232186794,
+    0.007952176034450531,
+    -0.0006140590994618833
+   ]
+  },
+  {
+   "x": [
+    0.6032672756726195,
+    13.43499611691725,
+    5.0,
+    20.0,
+    0.18,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7108771800994873,
+   "reg": 14.466879844665527,
+   "shap": [
+    0.09208349883556366,
+    0.3137466311454773,
+    0.010990532115101814,
+    -0.023089222609996796,
+    -0.03515556827187538,
+    -0.11516227573156357,
+    -0.14683692157268524,
+    0.011287095956504345,
+    -0.0024631505366414785,
+    -0.0042396532371640205,
+    -0.003763495245948434,
+    -0.06178048625588417,
+    0.004125222098082304
+   ]
+  },
+  {
+   "x": [
+    0.08956754872791672,
+    11.074773,
+    2.0,
+    27.0,
+    0.21327944739847152,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8887828588485718,
+   "reg": 22.99136734008789,
+   "shap": [
+    0.593655526638031,
+    0.07122985273599625,
+    0.013738869689404964,
+    0.4653692841529846,
+    -0.3014238178730011,
+    0.3319939970970154,
+    0.09260787069797516,
+    0.015101149678230286,
+    0.0034531112760305405,
+    -0.0004129085864406079,
+    -0.0030610626563429832,
+    -0.06359251588582993,
+    -0.00019688013708218932
+   ]
+  },
+  {
+   "x": [
+    0.31460635635745693,
+    10.084006,
+    1.0,
+    23.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.772606611251831,
+   "reg": 13.193659782409668,
+   "shap": [
+    0.7296543717384338,
+    -0.4215371012687683,
+    0.009917860850691795,
+    -0.14156875014305115,
+    -0.13500018417835236,
+    0.3647693395614624,
+    -0.02323450706899166,
+    0.013225322589278221,
+    -0.03629796952009201,
+    0.00176105962600559,
+    -0.0017701652832329273,
+    0.0019178212387487292,
+    0.0013458256144076586
+   ]
+  },
+  {
+   "x": [
+    0.6201013666499554,
+    13.136348785495718,
+    2.0,
+    3.0,
+    0.20313506,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.7492738962173462,
+   "reg": 13.856935501098633,
+   "shap": [
+    0.12262444198131561,
+    0.37195664644241333,
+    0.004100420046597719,
+    -0.01830320432782173,
+    0.02614809200167656,
+    -0.12175417691469193,
+    -0.16045689582824707,
+    0.002592096570879221,
+    0.0075525203719735146,
+    -0.0003012275556102395,
+    0.0009670786093920469,
+    0.021038182079792023,
+    -0.021326445043087006
+   ]
+  },
+  {
+   "x": [
+    0.021285222047177532,
+    13.100761166500527,
+    2.0,
+    25.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8555642366409302,
+   "reg": 22.221649169921875,
+   "shap": [
+    0.4013996422290802,
+    0.04937662184238434,
+    0.003783106803894043,
+    0.4988808333873749,
+    -0.1024157777428627,
+    0.050035685300827026,
+    0.005270456429570913,
+    0.00866550114005804,
+    -0.0029989297036081553,
+    0.0035374308936297894,
+    -0.003653912339359522,
+    0.0038569725584238768,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.5156876182865415,
+    13.34969117089939,
+    1.0,
+    18.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.76988685131073,
+   "reg": 18.33086585998535,
+   "shap": [
+    0.06990379840135574,
+    0.39172691106796265,
+    -0.023606140166521072,
+    -0.060883212834596634,
+    -0.15973202884197235,
+    -0.047675490379333496,
+    0.12936323881149292,
+    0.007349231280386448,
+    0.031202159821987152,
+    -0.004105594474822283,
+    -0.003763495245948434,
+    0.012134525924921036,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.47705592359896976,
+    13.332376614552311,
+    0.0,
+    2.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7886444926261902,
+   "reg": 20.670879364013672,
+   "shap": [
+    0.4100721776485443,
+    0.12247853726148605,
+    -0.014721371233463287,
+    -0.04958014562726021,
+    -0.16361954808235168,
+    0.1961585283279419,
+    -0.02429800294339657,
+    0.02314518205821514,
+    0.007741726003587246,
+    0.0017179744318127632,
+    -0.003653912339359522,
+    -0.051340218633413315,
+    0.002767921192571521
+   ]
+  },
+  {
+   "x": [
+    0.9551760796892838,
+    7.777292070828926,
+    2.0,
+    4.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7071563601493835,
+   "reg": 11.209573745727539,
+   "shap": [
+    -0.1793983429670334,
+    -0.2632960081100464,
+    0.010884460993111134,
+    0.1321108341217041,
+    0.15007156133651733,
+    -0.008728116750717163,
+    0.2087288349866867,
+    -0.05380032956600189,
+    0.010637178085744381,
+    0.01938280276954174,
+    -0.0007988766301423311,
+    -0.0006060921004973352,
+    -0.0034804041497409344
+   ]
+  },
+  {
+   "x": [
+    0.4938,
+    13.447506107297619,
+    3.0,
+    16.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8096194267272949,
+   "reg": 19.846223831176758,
+   "shap": [
+    0.20773273706436157,
+    0.16101902723312378,
+    0.035947538912296295,
+    -0.018499519675970078,
+    -0.07747800648212433,
+    0.1387058049440384,
+    0.12350030243396759,
+    0.015581602230668068,
+    -0.0034316827077418566,
+    0.004863565322011709,
+    -0.003653912339359522,
+    0.002549565164372325,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.9819504776956108,
+    13.407492147385675,
+    5.0,
+    2.0,
+    0.17108545,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7209134101867676,
+   "reg": 16.429140090942383,
+   "shap": [
+    -0.48302292823791504,
+    0.3797980546951294,
+    0.01534445770084858,
+    -0.05790020525455475,
+    -0.08526487648487091,
+    0.11763910204172134,
+    0.19243599474430084,
+    0.02230837568640709,
+    -0.001671296893619001,
+    -0.019487809389829636,
+    -0.0014668982475996017,
+    0.01085442304611206,
+    -0.00047526072012260556
+   ]
+  },
+  {
+   "x": [
+    0.729,
+    13.542875653766824,
+    3.0,
+    20.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7981418371200562,
+   "reg": 16.348073959350586,
+   "shap": [
+    -0.03468574956059456,
+    0.3951403498649597,
+    0.009202355518937111,
+    -0.016253679990768433,
+    0.06836321949958801,
+    -0.08362071216106415,
+    0.23147763311862946,
+    0.0038785142824053764,
+    -0.004249660298228264,
+    -0.003993691876530647,
+    -0.0013876525918021798,
+    -0.05725041404366493,
+    0.008195219561457634
+   ]
+  },
+  {
+   "x": [
+    0.49473211167854825,
+    13.038408628834034,
+    5.0,
+    2.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8224911093711853,
+   "reg": 20.517681121826172,
+   "shap": [
+    0.23209649324417114,
+    0.21118593215942383,
+    0.022760676220059395,
+    -0.00856828037649393,
+    -0.06586115807294846,
+    0.16272950172424316,
+    0.11563717573881149,
+    0.01659591868519783,
+    -0.0034316827077418566,
+    -0.0169818252325058,
+    -0.003653912339359522,
+    0.010029480792582035,
+    0.000873272365424782
+   ]
+  },
+  {
+   "x": [
+    0.21979420250398085,
+    13.04574175845503,
+    0.0,
+    25.0,
+    0.05,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8663493990898132,
+   "reg": 22.221649169921875,
+   "shap": [
+    0.4295785427093506,
+    0.08865968137979507,
+    -0.00102637754753232,
+    0.5007705688476562,
+    -0.1024157777428627,
+    0.07612036168575287,
+    0.005270456429570913,
+    0.008214879781007767,
+    -0.0029989297036081553,
+    0.0035374308936297894,
+    -0.003653912339359522,
+    0.003812850220128894,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.4828,
+    13.30862080258671,
+    0.0,
+    17.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7379315495491028,
+   "reg": 19.606412887573242,
+   "shap": [
+    0.08178797364234924,
+    0.1458698958158493,
+    -0.021390702575445175,
+    -0.0434800423681736,
+    -0.21154549717903137,
+    0.17265677452087402,
+    0.053673990070819855,
+    0.005238589830696583,
+    -0.0029989297036081553,
+    -0.0003427234769333154,
+    -0.003653912339359522,
+    -0.003167140996083617,
+    0.002691636560484767
+   ]
+  },
+  {
+   "x": [
+    0.939342216843228,
+    13.468311403946414,
+    0.0,
+    22.0,
+    0.05,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7818006873130798,
+   "reg": 17.7000732421875,
+   "shap": [
+    -0.25556764006614685,
+    0.2621614336967468,
+    -0.011817656457424164,
+    -0.028990376740694046,
+    0.16142521798610687,
+    0.1562659591436386,
+    0.1909150630235672,
+    -0.05894182249903679,
+    -0.0011792998993769288,
+    -0.00026985412114299834,
+    -0.0013626286527141929,
+    0.0016562807140871882,
+    0.001990318764001131
+   ]
+  },
+  {
+   "x": [
+    0.24210479066275536,
+    12.721409283294959,
+    1.0,
+    19.0,
+    0.023905205504314263,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7788755893707275,
+   "reg": 18.714542388916016,
+   "shap": [
+    0.46556636691093445,
+    0.17393527925014496,
+    -0.0030012524221092463,
+    -0.04726850613951683,
+    -0.17512409389019012,
+    -0.1022869199514389,
+    0.0954897552728653,
+    0.0017479625530540943,
+    -0.0051033091731369495,
+    -0.0008226988138630986,
+    -0.003763495245948434,
+    -0.006001574452966452,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.045293669212235765,
+    12.98807221227418,
+    0.0,
+    10.0,
+    0.19476852,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7669042348861694,
+   "reg": 18.881195068359375,
+   "shap": [
+    0.32271385192871094,
+    0.26500359177589417,
+    -0.0027944776229560375,
+    -0.04030647128820419,
+    -0.25714311003685,
+    -0.08407817780971527,
+    0.16075392067432404,
+    0.026132484897971153,
+    -0.0057571567595005035,
+    -0.00015028612688183784,
+    -0.003763495245948434,
+    -0.05356207117438316,
+    0.003958357963711023
+   ]
+  },
+  {
+   "x": [
+    0.015820963903676155,
+    13.251269623353995,
+    4.0,
+    14.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8494279980659485,
+   "reg": 19.185317993164062,
+   "shap": [
+    0.6385542750358582,
+    0.19336986541748047,
+    0.003645879914984107,
+    -0.032028984278440475,
+    -0.11218208819627762,
+    0.18865716457366943,
+    -0.009711534716188908,
+    0.0016779128927737474,
+    0.007741726003587246,
+    0.00010356104758102447,
+    -0.003653912339359522,
+    0.00815172865986824,
+    -0.014109146781265736
+   ]
+  },
+  {
+   "x": [
+    0.8768,
+    12.671114349099438,
+    2.0,
+    17.0,
+    0.16014725912526886,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.670602023601532,
+   "reg": 14.594761848449707,
+   "shap": [
+    -0.4491919279098511,
+    0.2562367916107178,
+    -0.0022630137391388416,
+    -0.11501128226518631,
+    -0.052354954183101654,
+    -0.08387505263090134,
+    0.24919575452804565,
+    0.021656647324562073,
+    0.030822644010186195,
+    -0.003993691876530647,
+    -0.0013876525918021798,
+    0.0011565166059881449,
+    1.305161276832223e-05
+   ]
+  },
+  {
+   "x": [
+    0.9822765820771128,
+    12.453532295126019,
+    2.0,
+    25.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8529165983200073,
+   "reg": 17.461259841918945,
+   "shap": [
+    -0.14384882152080536,
+    0.006186631042510271,
+    0.06719546020030975,
+    0.6296638250350952,
+    0.25237199664115906,
+    -0.04667125642299652,
+    0.16587094962596893,
+    0.014600529335439205,
+    -0.004862554371356964,
+    -0.0002999583666678518,
+    -0.0013876525918021798,
+    -0.04337989166378975,
+    0.002317820442840457
+   ]
+  },
+  {
+   "x": [
+    0.9303530322806027,
+    10.94512634912686,
+    1.0,
+    18.0,
+    0.15333475,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.5827297568321228,
+   "reg": 9.779205322265625,
+   "shap": [
+    -0.32731136679649353,
+    -0.27844879031181335,
+    0.007643790915608406,
+    -0.11998895555734634,
+    0.11192411184310913,
+    -0.07058974355459213,
+    0.15521714091300964,
+    0.008255201391875744,
+    -0.0007312172092497349,
+    -0.010883528739213943,
+    -0.0012948099756613374,
+    0.0021265773102641106,
+    -0.0018346058204770088
+   ]
+  },
+  {
+   "x": [
+    0.3284,
+    12.113698342162321,
+    3.0,
+    4.0,
+    0.1397958448364114,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.850353479385376,
+   "reg": 21.628406524658203,
+   "shap": [
+    0.6285911798477173,
+    0.15213021636009216,
+    -0.0017521956469863653,
+    -0.03545928746461868,
+    -0.25982892513275146,
+    0.28218016028404236,
+    0.05601242929697037,
+    0.03483661264181137,
+    0.02126758173108101,
+    0.0016880084294825792,
+    -0.003653912339359522,
+    -0.0003635588800534606,
+    0.0018226676620543003
+   ]
+  },
+  {
+   "x": [
+    0.053216236368484715,
+    13.092917024373454,
+    0.0,
+    23.0,
+    0.27030005730614765,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6071345806121826,
+   "reg": 16.3644962310791,
+   "shap": [
+    0.12314878404140472,
+    0.26954951882362366,
+    -0.005426847841590643,
+    -0.18203824758529663,
+    -0.6697657108306885,
+    -0.09748613834381104,
+    0.14974729716777802,
+    0.010811232030391693,
+    -0.0057571567595005035,
+    -0.0008866634452715516,
+    -0.008713784627616405,
+    0.012701885774731636,
+    -0.02050635777413845
+   ]
+  },
+  {
+   "x": [
+    0.7672005421407235,
+    10.772712441011628,
+    1.0,
+    8.0,
+    0.18387377,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6121373176574707,
+   "reg": 11.04945182800293,
+   "shap": [
+    -0.1845790147781372,
+    -0.2918234169483185,
+    -0.0009430594509467483,
+    2.4667475372552872e-05,
+    0.06976979225873947,
+    -0.09822915494441986,
+    0.15501679480075836,
+    -0.06002596765756607,
+    -0.004472000990062952,
+    0.01160835288465023,
+    -0.0011905403807759285,
+    0.001877790316939354,
+    -0.0006346482550725341
+   ]
+  },
+  {
+   "x": [
+    0.7285908220460755,
+    13.685893352944237,
+    1.0,
+    8.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.804842472076416,
+   "reg": 16.348073959350586,
+   "shap": [
+    -0.003724699607118964,
+    0.4171711802482605,
+    -0.007619726937264204,
+    -0.10609304904937744,
+    0.07034246623516083,
+    -0.05974620208144188,
+    0.203654944896698,
+    0.0033527712803333998,
+    -0.004249660298228264,
+    0.025069748982787132,
+    -0.0013876525918021798,
+    0.011968344449996948,
+    0.008195219561457634
+   ]
+  },
+  {
+   "x": [
+    0.9608889060305543,
+    11.542387399099267,
+    4.0,
+    14.0,
+    0.05,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7175025343894958,
+   "reg": 15.641204833984375,
+   "shap": [
+    -0.43035104870796204,
+    0.13455739617347717,
+    -0.02550765685737133,
+    -0.08455139398574829,
+    0.09000913053750992,
+    0.17455199360847473,
+    0.1933739185333252,
+    0.010876795276999474,
+    -0.0011792998993769288,
+    0.0005935638910159469,
+    0.0061182985082268715,
+    0.0020690325181931257,
+    0.0016407696530222893
+   ]
+  },
+  {
+   "x": [
+    0.26323377259666614,
+    13.26048704028935,
+    4.0,
+    31.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8573627471923828,
+   "reg": 21.41437339782715,
+   "shap": [
+    0.483896940946579,
+    0.06117890030145645,
+    -0.048493556678295135,
+    0.41139692068099976,
+    0.028986269608139992,
+    0.11325955390930176,
+    0.0351715087890625,
+    -0.06947647035121918,
+    -0.002791766542941332,
+    -0.00020254935952834785,
+    -0.003549642860889435,
+    -0.0790085718035698,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.7208,
+    13.19997230888809,
+    1.0,
+    22.0,
+    0.05,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.6875832676887512,
+   "reg": 11.666057586669922,
+   "shap": [
+    -0.09913540631532669,
+    0.4359804689884186,
+    -0.009028663858771324,
+    -0.24819205701351166,
+    0.09342684596776962,
+    -0.09631376713514328,
+    -0.14019612967967987,
+    -0.025939296931028366,
+    0.003238244215026498,
+    -0.003993691876530647,
+    -0.001283382996916771,
+    0.012180815450847149,
+    0.008195219561457634
+   ]
+  },
+  {
+   "x": [
+    0.48645134413471836,
+    13.302740362680865,
+    4.0,
+    7.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7511632442474365,
+   "reg": 17.91843605041504,
+   "shap": [
+    0.13409370183944702,
+    0.3599933981895447,
+    0.02008545771241188,
+    -0.1388755589723587,
+    -0.18929214775562286,
+    -0.057854894548654556,
+    0.07854008674621582,
+    0.01064256951212883,
+    -0.0051033091731369495,
+    -0.003330183681100607,
+    0.016933493316173553,
+    0.013234224170446396,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.45190527883132847,
+    12.042479831323956,
+    1.0,
+    17.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7171922922134399,
+   "reg": 18.73212432861328,
+   "shap": [
+    0.29823657870292664,
+    0.10932768881320953,
+    -0.008163603022694588,
+    -0.0788603276014328,
+    -0.2794278860092163,
+    -0.11260458827018738,
+    0.10362015664577484,
+    0.00781668908894062,
+    0.030419878661632538,
+    0.0003869833308272064,
+    -0.003763495245948434,
+    0.0017067310400307178,
+    0.001976306550204754
+   ]
+  },
+  {
+   "x": [
+    0.3732213310953896,
+    10.084006,
+    3.0,
+    28.0,
+    0.2169502491286387,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8263176083564758,
+   "reg": 21.52889060974121,
+   "shap": [
+    0.6197443008422852,
+    -0.27165576815605164,
+    0.006468958221375942,
+    0.8090548515319824,
+    -0.3159809410572052,
+    -0.14783838391304016,
+    -0.04855034872889519,
+    0.02755749225616455,
+    0.005510249175131321,
+    0.0007214068900793791,
+    -0.008083452470600605,
+    0.023807808756828308,
+    -0.0009109527454711497
+   ]
+  },
+  {
+   "x": [
+    0.5205966729160991,
+    12.574223,
+    4.0,
+    25.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8840219378471375,
+   "reg": 20.657726287841797,
+   "shap": [
+    0.30278366804122925,
+    0.13537028431892395,
+    -0.03926832601428032,
+    0.52117520570755,
+    0.08575823903083801,
+    0.2975631356239319,
+    -0.02430661767721176,
+    0.00844021886587143,
+    0.01114772167056799,
+    -0.0010233103530481458,
+    -0.003653912339359522,
+    -0.1260942965745926,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.535714772710277,
+    10.906096,
+    4.0,
+    13.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8150357007980347,
+   "reg": 19.20125389099121,
+   "shap": [
+    0.39391016960144043,
+    -0.15883104503154755,
+    0.002285649534314871,
+    -0.07422328740358353,
+    -0.07021322846412659,
+    0.37107232213020325,
+    0.12589611113071442,
+    0.010049760341644287,
+    0.0061088064685463905,
+    0.0019264400471001863,
+    0.016272958368062973,
+    -0.0003106653457507491,
+    -0.0007809231174178421
+   ]
+  },
+  {
+   "x": [
+    0.7370973432261203,
+    13.59299518243933,
+    3.0,
+    25.0,
+    0.2469026734333339,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8621149063110352,
+   "reg": 18.982027053833008,
+   "shap": [
+    0.004318219143897295,
+    0.3985169529914856,
+    0.010667486116290092,
+    0.44679635763168335,
+    -0.055512841790914536,
+    -0.06453752517700195,
+    0.20413245260715485,
+    0.005066195037215948,
+    -0.0032889903523027897,
+    -0.007126116193830967,
+    -0.027234237641096115,
+    0.06019984930753708,
+    0.0010642309207469225
+   ]
+  },
+  {
+   "x": [
+    0.25023486989357124,
+    12.852361190225382,
+    1.0,
+    29.0,
+    0.17547199,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.9045608639717102,
+   "reg": 21.613264083862305,
+   "shap": [
+    0.6223122477531433,
+    0.20906934142112732,
+    -0.02011955715715885,
+    0.4846470057964325,
+    -0.034335050731897354,
+    -0.045287877321243286,
+    0.10737065970897675,
+    0.044513385742902756,
+    -0.007572716102004051,
+    0.010119514539837837,
+    -0.003763495245948434,
+    0.018199078738689423,
+    0.003903169184923172
+   ]
+  },
+  {
+   "x": [
+    0.9941334956611894,
+    12.893878,
+    2.0,
+    23.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7758399844169617,
+   "reg": 14.805543899536133,
+   "shap": [
+    -0.16587786376476288,
+    0.2888137102127075,
+    0.010622008703649044,
+    -0.08740239590406418,
+    0.1674448400735855,
+    -0.0676533579826355,
+    0.24631963670253754,
+    0.014600529335439205,
+    -0.004862554371356964,
+    -0.003993691876530647,
+    -0.0013876525918021798,
+    -0.018013497814536095,
+    0.003070657607167959
+   ]
+  },
+  {
+   "x": [
+    0.41815467245322135,
+    13.15810021814443,
+    2.0,
+    25.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8451909422874451,
+   "reg": 20.675092697143555,
+   "shap": [
+    0.35242268443107605,
+    0.004375780932605267,
+    -0.007302985526621342,
+    0.5582237839698792,
+    -0.14395663142204285,
+    0.06790906935930252,
+    0.007272582035511732,
+    0.015650862827897072,
+    -0.0029989297036081553,
+    -0.00020254935952834785,
+    -0.003653912339359522,
+    0.00612978171557188,
+    -0.016404718160629272
+   ]
+  },
+  {
+   "x": [
+    0.6464581560930361,
+    12.76525436873163,
+    2.0,
+    7.0,
+    0.18,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "prob": 0.7275425791740417,
+   "reg": 14.73244857788086,
+   "shap": [
+    -0.023092789575457573,
+    0.1321234107017517,
+    0.006916848476976156,
+    -0.04106488823890686,
+    -0.013544445857405663,
+    -0.13752347230911255,
+    0.22356770932674408,
+    0.011846168898046017,
+    -0.00220308406278491,
+    -0.0031053759157657623,
+    -0.0034363213926553726,
+    -0.007203556131571531,
+    -0.020995713770389557
+   ]
+  },
+  {
+   "x": [
+    0.1088180342590116,
+    10.566094,
+    4.0,
+    12.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.721856415271759,
+   "reg": 13.855396270751953,
+   "shap": [
+    0.6984220743179321,
+    -0.17836540937423706,
+    -0.002882919507101178,
+    -0.10651249438524246,
+    -0.1410234123468399,
+    -0.13921824097633362,
+    -0.06419532746076584,
+    0.020324479788541794,
+    0.0024956795386970043,
+    0.0016411792021244764,
+    -0.0036706526298075914,
+    0.003836908144876361,
+    0.0029309671372175217
+   ]
+  },
+  {
+   "x": [
+    0.881,
+    13.493432762512509,
+    4.0,
+    13.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.747133195400238,
+   "reg": 15.542618751525879,
+   "shap": [
+    -0.40431344509124756,
+    0.3438405692577362,
+    -0.012221071869134903,
+    -0.09164011478424072,
+    0.12488938868045807,
+    -0.05171654745936394,
+    0.2670435905456543,
+    0.014997519552707672,
+    0.029414048418402672,
+    -0.003993691876530647,
+    -0.0013876525918021798,
+    0.006007495801895857,
+    0.002554915612563491
+   ]
+  },
+  {
+   "x": [
+    0.7102272835769722,
+    12.68217484424808,
+    1.0,
+    22.0,
+    0.05,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7725517749786377,
+   "reg": 15.969377517700195,
+   "shap": [
+    0.08149833977222443,
+    0.22039079666137695,
+    -0.008752013556659222,
+    -0.19444870948791504,
+    0.11165156215429306,
+    -0.0859748125076294,
+    0.2521183490753174,
+    -0.015296119265258312,
+    -0.004249660298228264,
+    -0.003993691876530647,
+    -0.0033320519141852856,
+    0.0017652345122769475,
+    0.011493310332298279
+   ]
+  },
+  {
+   "x": [
+    0.8013,
+    13.50437281019795,
+    2.0,
+    4.0,
+    0.18,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7573358416557312,
+   "reg": 14.333942413330078,
+   "shap": [
+    -0.21860824525356293,
+    0.3086068630218506,
+    0.003942511044442654,
+    0.013447417877614498,
+    -0.023312073200941086,
+    -0.07721973210573196,
+    0.2438923567533493,
+    0.012056112289428711,
+    -0.003357192035764456,
+    -0.0003012275556102395,
+    0.005952994339168072,
+    0.011666690930724144,
+    0.001456553814932704
+   ]
+  },
+  {
+   "x": [
+    0.958787935390051,
+    12.334452632558577,
+    4.0,
+    25.0,
+    0.15585444259994194,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7744890451431274,
+   "reg": 16.005897521972656,
+   "shap": [
+    -0.26922813057899475,
+    0.06151069700717926,
+    -0.13697326183319092,
+    0.5441803932189941,
+    0.2222212702035904,
+    -0.034305695444345474,
+    0.142602801322937,
+    0.01507993508130312,
+    -0.005131949204951525,
+    -0.0002999583666678518,
+    -0.0013876525918021798,
+    -0.1666569858789444,
+    0.002317820442840457
+   ]
+  },
+  {
+   "x": [
+    0.7385829637117373,
+    12.640084912086586,
+    5.0,
+    16.0,
+    0.05,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7740305662155151,
+   "reg": 15.092342376708984,
+   "shap": [
+    -0.048914480954408646,
+    0.24686892330646515,
+    0.012647656723856926,
+    -0.056901805102825165,
+    0.0898190438747406,
+    -0.09402106702327728,
+    0.24155215919017792,
+    -0.02171923592686653,
+    -0.004249660298228264,
+    -0.003993691876530647,
+    -0.001283382996916771,
+    0.003306243335828185,
+    0.008195219561457634
+   ]
+  },
+  {
+   "x": [
+    0.5186,
+    13.53828248773682,
+    5.0,
+    26.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8752272725105286,
+   "reg": 21.07045555114746,
+   "shap": [
+    0.26310908794403076,
+    0.0672767385840416,
+    0.025251086801290512,
+    0.5336858034133911,
+    0.06221653148531914,
+    0.11816110461950302,
+    -0.010168351233005524,
+    0.00872114859521389,
+    0.011354884132742882,
+    -0.0010233103530481458,
+    -0.003653912339359522,
+    0.02955830655992031,
+    -0.016404718160629272
+   ]
+  },
+  {
+   "x": [
+    0.4360067192845207,
+    13.025515863645461,
+    2.0,
+    8.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7329496145248413,
+   "reg": 19.642362594604492,
+   "shap": [
+    0.28279516100883484,
+    0.26603397727012634,
+    -0.00251952325925231,
+    -0.10694141685962677,
+    -0.25027722120285034,
+    -0.08040037006139755,
+    0.06887754797935486,
+    0.02484729513525963,
+    -0.0051033091731369495,
+    -8.632149547338486e-05,
+    -0.003763495245948434,
+    -0.049581512808799744,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.6256,
+    13.616111734386994,
+    0.0,
+    13.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.7929311394691467,
+   "reg": 16.59872817993164,
+   "shap": [
+    0.06377509236335754,
+    0.4283886253833771,
+    -0.014012409374117851,
+    -0.07116305828094482,
+    0.009860478341579437,
+    -0.06160400062799454,
+    0.1894601732492447,
+    0.0033527712803333998,
+    -0.0030955523252487183,
+    -0.003993691876530647,
+    -0.0034363213926553726,
+    0.011968344449996948,
+    -0.06672113388776779
+   ]
+  },
+  {
+   "x": [
+    0.8582204788685587,
+    12.676628,
+    0.0,
+    12.0,
+    0.159192650349192,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7357152700424194,
+   "reg": 14.786660194396973,
+   "shap": [
+    -0.2396208643913269,
+    0.18199403584003448,
+    -0.011981729418039322,
+    -0.07694339752197266,
+    -0.010361876338720322,
+    0.3806845545768738,
+    -0.09193608164787292,
+    0.0073695858009159565,
+    0.014203954488039017,
+    -0.00026985412114299834,
+    -0.0014668982475996017,
+    0.012790773063898087,
+    -0.0005515452357940376
+   ]
+  },
+  {
+   "x": [
+    0.8052,
+    13.66126458879483,
+    2.0,
+    4.0,
+    0.2765878933936379,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7593001127243042,
+   "reg": 15.06421947479248,
+   "shap": [
+    -0.16610652208328247,
+    0.3804786205291748,
+    0.004134190734475851,
+    -0.05235403776168823,
+    -0.10152638703584671,
+    -0.0932660847902298,
+    0.2901778817176819,
+    0.00554606644436717,
+    -0.0032889903523027897,
+    0.008096466772258282,
+    0.0033986966591328382,
+    0.012914507649838924,
+    0.0007365516503341496
+   ]
+  },
+  {
+   "x": [
+    0.39384838299021374,
+    13.696137803518376,
+    3.0,
+    16.0,
+    0.17965995,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8790939450263977,
+   "reg": 21.285999298095703,
+   "shap": [
+    0.7205766439437866,
+    0.14101845026016235,
+    0.008550829254090786,
+    -0.006630454212427139,
+    0.0018937322311103344,
+    0.13895286619663239,
+    0.09035096317529678,
+    0.03194855526089668,
+    -0.0034128224942833185,
+    0.001510143163613975,
+    -0.003653912339359522,
+    0.00207070866599679,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.8491,
+    13.115853714619867,
+    2.0,
+    19.0,
+    0.11090072131067256,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8058108687400818,
+   "reg": 18.80354881286621,
+   "shap": [
+    -0.11086948215961456,
+    0.22417683899402618,
+    0.009790008887648582,
+    -0.0532374270260334,
+    0.051298413425683975,
+    0.24799354374408722,
+    0.18132883310317993,
+    0.003515923395752907,
+    -0.0011792998993769288,
+    -0.00026985412114299834,
+    -0.0014668982475996017,
+    0.010039829649031162,
+    0.001990318764001131
+   ]
+  },
+  {
+   "x": [
+    0.8587171462797185,
+    12.00697477325073,
+    3.0,
+    21.0,
+    0.15415125,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.6483774185180664,
+   "reg": 12.27725601196289,
+   "shap": [
+    -0.21638143062591553,
+    0.10783680528402328,
+    -0.026392031461000443,
+    -0.21711891889572144,
+    0.012130118906497955,
+    -0.11747957766056061,
+    0.2179645150899887,
+    0.004364987835288048,
+    -0.005131949204951525,
+    0.00034159512142650783,
+    -0.0013876525918021798,
+    0.002678652759641409,
+    -0.009415929205715656
+   ]
+  },
+  {
+   "x": [
+    0.02480267843218964,
+    12.654714186786999,
+    3.0,
+    28.0,
+    0.15250918,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.9119439125061035,
+   "reg": 22.472713470458984,
+   "shap": [
+    0.5783510804176331,
+    0.11884208768606186,
+    -0.0011187295895069838,
+    0.5379776954650879,
+    0.06130263954401016,
+    0.2606402337551117,
+    -0.004816434346139431,
+    -0.10076329112052917,
+    0.007948889397084713,
+    -0.00020254935952834785,
+    -0.003549642860889435,
+    0.01980254054069519,
+    0.003283663187175989
+   ]
+  },
+  {
+   "x": [
+    0.4954,
+    13.417953035689502,
+    1.0,
+    30.0,
+    0.05,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8675534129142761,
+   "reg": 21.659574508666992,
+   "shap": [
+    0.11233982443809509,
+    0.22519074380397797,
+    -0.03758471459150314,
+    0.6112453937530518,
+    0.0182891096919775,
+    -0.02058199979364872,
+    0.056397438049316406,
+    0.016602009534835815,
+    -0.004703332204371691,
+    -0.004747147671878338,
+    0.016933493316173553,
+    0.02376612462103367,
+    0.006445033475756645
+   ]
+  },
+  {
+   "x": [
+    0.755,
+    13.073839805409916,
+    2.0,
+    16.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.7996981143951416,
+   "reg": 18.413902282714844,
+   "shap": [
+    -0.02584521286189556,
+    0.3194162845611572,
+    -0.0023419097997248173,
+    -0.032196853309869766,
+    -0.022282281890511513,
+    0.16223867237567902,
+    0.17256611585617065,
+    0.00360309099778533,
+    -0.0009193707956001163,
+    -0.00026985412114299834,
+    -0.0014668982475996017,
+    -4.708558844868094e-05,
+    -0.0479515865445137
+   ]
+  },
+  {
+   "x": [
+    0.024120064140798037,
+    13.143046656291343,
+    2.0,
+    19.0,
+    0.18445379,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8825394511222839,
+   "reg": 22.270061492919922,
+   "shap": [
+    0.6656911969184875,
+    0.07323743402957916,
+    0.000578557257540524,
+    0.0030132087413221598,
+    0.11781761795282364,
+    0.19212272763252258,
+    0.10643855482339859,
+    0.02411678060889244,
+    -0.003085872856900096,
+    3.959640162065625e-05,
+    -0.003653912339359522,
+    -0.02031782828271389,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.2511424650974081,
+    13.650775058720118,
+    1.0,
+    18.0,
+    0.18,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "prob": 0.8821121454238892,
+   "reg": 19.792348861694336,
+   "shap": [
+    0.729276180267334,
+    0.2983136475086212,
+    -0.005836186930537224,
+    -0.021001528948545456,
+    0.0481228232383728,
+    -0.06065109744668007,
+    0.1566799283027649,
+    0.026490140706300735,
+    -0.005825358908623457,
+    -0.0008866634452715516,
+    -0.003763495245948434,
+    0.011655840091407299,
+    -0.019893694669008255
+   ]
+  },
+  {
+   "x": [
+    0.881,
+    11.857262338491745,
+    4.0,
+    11.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.6978434324264526,
+   "reg": 14.512824058532715,
+   "shap": [
+    -0.5750568509101868,
+    0.15491387248039246,
+    -0.0020363666117191315,
+    -0.030096866190433502,
+    0.02805563621222973,
+    0.20209741592407227,
+    0.19537945091724396,
+    0.011305183172225952,
+    2.1324376575648785e-05,
+    0.000950654735788703,
+    -0.0013740556314587593,
+    -0.006761481985449791,
+    -0.00025387899950146675
+   ]
+  },
+  {
+   "x": [
+    0.7368431269478849,
+    11.074773,
+    3.0,
+    5.0,
+    0.28075663143911816,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7949019074440002,
+   "reg": 16.310993194580078,
+   "shap": [
+    0.004943693522363901,
+    0.03661821782588959,
+    0.0008591589285060763,
+    -0.05768965184688568,
+    0.013813498429954052,
+    0.3325026333332062,
+    0.1575312316417694,
+    0.007965581491589546,
+    0.006940024439245462,
+    -0.011244997382164001,
+    -7.508124690502882e-05,
+    0.0033037932589650154,
+    -0.0006433879607357085
+   ]
+  },
+  {
+   "x": [
+    0.932747455617218,
+    13.09930130169534,
+    4.0,
+    30.0,
+    0.18044998,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.8069143295288086,
+   "reg": 17.770856857299805,
+   "shap": [
+    -0.18479996919631958,
+    0.2841643691062927,
+    -0.08790847659111023,
+    0.5598106384277344,
+    0.04233776405453682,
+    -0.03431784361600876,
+    0.19334737956523895,
+    0.022361796349287033,
+    -0.0034761405549943447,
+    -0.007126116193830967,
+    -0.0013876525918021798,
+    -0.2137247622013092,
+    0.0008973669609986246
+   ]
+  },
+  {
+   "x": [
+    0.9960938093894778,
+    12.443551,
+    0.0,
+    23.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.745286762714386,
+   "reg": 13.897178649902344,
+   "shap": [
+    -0.09124621003866196,
+    0.032361261546611786,
+    0.0018960796296596527,
+    -0.087582528591156,
+    0.18137718737125397,
+    -0.08909518271684647,
+    0.25553950667381287,
+    0.013353293761610985,
+    -0.004862554371356964,
+    -0.0003362392308190465,
+    -0.0013876525918021798,
+    0.0014666100032627583,
+    0.0022415360435843468
+   ]
+  },
+  {
+   "x": [
+    0.09192441070321711,
+    12.440953749476977,
+    2.0,
+    25.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.913774311542511,
+   "reg": 21.55509376525879,
+   "shap": [
+    0.6653976440429688,
+    0.06257066875696182,
+    0.006442876532673836,
+    0.5581631064414978,
+    -0.016789546236395836,
+    0.25090309977531433,
+    -0.028198637068271637,
+    0.011105595156550407,
+    -0.035097699612379074,
+    0.00020075333304703236,
+    0.016735905781388283,
+    0.006936598103493452,
+    0.0023384096566587687
+   ]
+  },
+  {
+   "x": [
+    0.7745794197983369,
+    12.983030919872226,
+    2.0,
+    25.0,
+    0.09440312293788002,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.854020357131958,
+   "reg": 21.280176162719727,
+   "shap": [
+    -0.28767961263656616,
+    0.3714274764060974,
+    -0.007306593470275402,
+    0.4822285771369934,
+    0.20707322657108307,
+    -0.036385729908943176,
+    0.1510930061340332,
+    0.004500127863138914,
+    -0.004249660298228264,
+    -0.00463524553924799,
+    0.005952994339168072,
+    0.01577688753604889,
+    0.0087872464209795
+   ]
+  },
+  {
+   "x": [
+    0.44038302673496144,
+    13.252690848465868,
+    4.0,
+    13.0,
+    0.129605594896139,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "prob": 0.7927607893943787,
+   "reg": 19.930072784423828,
+   "shap": [
+    0.3096786141395569,
+    0.38951924443244934,
+    0.02887430414557457,
+    -0.039139583706855774,
+    -0.2513928711414337,
+    -0.06211424246430397,
+    0.10460402816534042,
+    0.02484729513525963,
+    0.030419878661632538,
+    -0.0008226988138630986,
+    -0.003763495245948434,
+    -0.054821260273456573,
+    0.005853007081896067
+   ]
+  },
+  {
+   "x": [
+    0.15035076663466618,
+    12.55369675261509,
+    1.0,
+    2.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.7609890699386597,
+   "reg": 16.185049057006836,
+   "shap": [
+    0.6762895584106445,
+    -0.0691315084695816,
+    -0.0023048706352710724,
+    -0.06718146055936813,
+    -0.07384242117404938,
+    -0.15373244881629944,
+    -0.03593723475933075,
+    0.027055811136960983,
+    0.0031253239139914513,
+    -0.007082829251885414,
+    -0.003763495245948434,
+    0.0026575622614473104,
+    0.002052590949460864
+   ]
+  },
+  {
+   "x": [
+    0.3965432034193769,
+    13.288776127649186,
+    2.0,
+    8.0,
+    0.18,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.8844448328018188,
+   "reg": 21.048913955688477,
+   "shap": [
+    0.747825562953949,
+    0.11257676780223846,
+    0.0029873698949813843,
+    -0.018761618062853813,
+    0.011850656941533089,
+    0.16684158146381378,
+    0.08815401792526245,
+    0.04777459800243378,
+    -0.0034128224942833185,
+    0.00077597372001037,
+    0.016735905781388283,
+    0.0011612378293648362,
+    0.0007969879661686718
+   ]
+  },
+  {
+   "x": [
+    0.34137768849525685,
+    13.3341132103808,
+    3.0,
+    28.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "prob": 0.9067520499229431,
+   "reg": 22.611644744873047,
+   "shap": [
+    0.5302835702896118,
+    0.2574867010116577,
+    0.008188663981854916,
+    0.5859702825546265,
+    -0.07650091499090195,
+    -0.01704523153603077,
+    0.047196708619594574,
+    0.038446225225925446,
+    -0.004609363153576851,
+    0.010119514539837837,
+    -0.003763495245948434,
+    0.03248342499136925,
+    0.006445033475756645
+   ]
+  }
+ ]
+}

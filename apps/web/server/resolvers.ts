@@ -1,341 +1,254 @@
 /**
  * Resolvers for the frontend's GraphQL contract (graphql/schema.graphql),
- * backed by the real Hasura API + genai-service. Field names / enums / computed
- * values are translated here so no component, operation, or codegen output has
- * to change. This is the Hasura-backed sibling of mock/resolvers.ts.
+ * backed by plain SQL on one Postgres (server/db.ts). Every query and write is
+ * scoped to the session's company_id explicitly — there is no row-level
+ * security underneath, so never add a query here without that filter.
+ * Field names / enums / computed values are translated so no component,
+ * operation, or codegen output has to change.
  */
-import { hasura } from "./hasura";
-import { publishNotification } from "./queue";
+import { GraphQLError } from "graphql";
+import { sql } from "./db";
 import { safeImageSrc } from "../lib/pdf/render";
-import { requireRole, myCompanyId } from "./auth";
+import { requireRole, myCompanyId, currentClaims } from "./auth";
 import {
   TODAY, iso, dayDiff, round, num, cleanEmail,
-  mapMlModel, mapMlDriftReport, mapMlRetrainEvent, mapReviewQueueItem, mapDemoRequest,
-  mapVendor, mapCompanySettings, mapCustomer, mapInvoice, INVOICE_SEL, COMPANY_SEL,
+  mapReviewQueueItem, mapDemoRequest,
+  mapVendor, mapCompanySettings, mapCustomer, mapInvoice,
   vendorStats, customerStats,
 } from "./mappers";
-import { buildWhere, buildOrderBy } from "./queryBuilders";
-import * as mlService from "./clients/mlService";
-import * as genaiService from "./clients/genaiService";
-import { toInsert, importInvoicesRows } from "./csvImport";
+import {
+  invoiceFilterSql, invoiceOrderSql, queryInvoices, loadInvoice, loadInvoicesByIds, partiesWithInvoices,
+} from "./queryBuilders";
+import { toInsert, insertInvoice, importInvoicesRows } from "./csvImport";
 import { generateAndSendInvoiceImpl, resendInvoiceImpl } from "./invoiceSend";
-import { attachPredictions } from "./predictions";
+import { attachPredictions, delayPredictionsById } from "./predictions";
+import { sendPaymentReceipt } from "./notifications";
+import * as ml from "./ml";
+import * as ask from "./ask";
 
-/** myCompanyId(), or throw — every mutation below still scopes its own
- * queries by company_id explicitly, on top of Hasura's row-level filter,
- * as defense in depth. */
 function requireCompanyId(): string {
   const id = myCompanyId();
-  if (!id) throw new Error("No company on this session — sign in again.");
+  if (!id) throw new GraphQLError("Sign in to continue.", { extensions: { code: "UNAUTHENTICATED" } });
   return id;
 }
 
-// ---- resolvers ----------------------------------------------------------------
+const actor = () => currentClaims()?.user ?? "unknown";
 
-/** update_vendors / update_customers differ only by table + returned columns. */
-/** update_vendors / update_customers differ only by table, returned columns and
- * mapper — which always travel together, so they live in one record. */
-const PARTY = {
-  vendors: { sel: "id name tax_id payment_terms_days email", map: mapVendor, label: "Vendor" },
-  customers: {
-    sel: "id name tax_id payment_terms_days email credit_limit gstin address state",
-    map: mapCustomer,
-    label: "Customer",
-  },
-} as const;
-
-async function setPartyEmail(table: keyof typeof PARTY, { id, email }: { id: string; email?: string | null }) {
-  requireRole("admin");
-  const { sel, map, label } = PARTY[table];
-  const data = await hasura(
-    `mutation SetEmail($id: uuid!, $companyId: uuid!, $email: String) {
-       update_${table}(where: { id: { _eq: $id }, company_id: { _eq: $companyId } }, _set: { email: $email }) {
-         returning { ${sel} }
-       }
-     }`,
-    { id, email: cleanEmail(email), companyId: requireCompanyId() },
-  );
-  const row = data[`update_${table}`].returning[0];
-  if (!row) throw new Error(`${label} not found`);
-  return map(row);
+/** Score invoices with the duplicate / delay models; never fails the caller. */
+async function score(companyId: string, ids: string[], opts?: { paymentStatusChanged?: boolean }) {
+  for (const id of ids) {
+    try {
+      await ml.scoreInvoice(id, companyId, opts);
+    } catch (err) {
+      console.error("ml scoring failed for invoice", id, err);
+    }
+  }
 }
+
+async function oneInvoice(companyId: string, id: string) {
+  const row = await loadInvoice(companyId, id);
+  if (!row) return null;
+  const [mapped] = await attachPredictions([mapInvoice(row)], companyId);
+  return mapped;
+}
+
+const COMPANY_COLS = sql`
+  name, aliases, signature_data_url, logo_data_url, gstin, pan, address, state,
+  bank_account_name, bank_name, bank_account_number, bank_ifsc, bank_swift, digest_emails`;
+
+async function updateCompany(companyId: string, set: Record<string, unknown>) {
+  const [row] = await sql`UPDATE companies SET ${sql(set as any)} WHERE id = ${companyId} RETURNING ${COMPANY_COLS}`;
+  return mapCompanySettings(row);
+}
+
+const CUSTOMER_COLS = sql`id, name, tax_id, payment_terms_days, email, credit_limit, gstin, address, state`;
+
+/** SUM(amount + tax_amount) over the invoices matching `cond`. */
+const grossWhere = (cond: ReturnType<typeof sql>) =>
+  sql`COALESCE(SUM(amount + COALESCE(tax_amount, 0)) FILTER (WHERE ${cond}), 0)`;
+
+const notFound = (what: string) => new Error(`${what} not found`);
 
 export const resolvers = {
   Query: {
     async dashboardStats(_: unknown, { vendorId }: { vendorId?: string | null }) {
-      const scope = vendorId ? `vendor_id: { _eq: "${vendorId}" }` : "";
-      const s = scope ? `, ${scope}` : "";
+      const companyId = requireCompanyId();
       const today = iso(TODAY);
       const cutoff = iso(new Date(TODAY.getTime() - 30 * 86_400_000));
-      const payScope = vendorId ? `, invoice: { vendor_id: { _eq: "${vendorId}" } }` : "";
-      const d = `direction: { _eq: "payable" }`;
-      const payDir = `, invoice: { direction: { _eq: "payable" } }`;
-      const data = await hasura(`
-        query {
-          pending: invoices_aggregate(where: { ${d}, approval_status: { _eq: "pending" } ${s} }) {
-            aggregate { count sum { amount tax_amount } }
-          }
-          overdue: invoices_aggregate(where: { ${d}, payment_status: { _neq: "paid" }, due_date: { _lt: "${today}" } ${s} }) {
-            aggregate { count sum { amount tax_amount } }
-          }
-          exposure: invoices_aggregate(where: { ${d}, payment_status: { _neq: "paid" } ${s} }) {
-            aggregate { sum { amount tax_amount } }
-          }
-          approvedUnpaid: invoices_aggregate(where: { ${d}, approval_status: { _eq: "approved" }, payment_status: { _neq: "paid" } ${s} }) {
-            aggregate { count sum { amount tax_amount } }
-          }
-          rejected: invoices_aggregate(where: { ${d}, approval_status: { _eq: "rejected" } ${s} }) {
-            aggregate { count }
-          }
-          paidLast30: payments_aggregate(where: { paid_at: { _gte: "${cutoff}" } ${payScope}${payDir} }) {
-            aggregate { count sum { amount_paid } }
-          }
-          # ponytail: in-resolver scan for avg days-to-pay, capped at 500 paid invoices
-          paidInvoices: invoices(where: { ${d}, payment_status: { _eq: "paid" } ${s} }, limit: 500) {
-            invoice_date payments(order_by: { paid_at: asc_nulls_last }, limit: 1) { paid_at }
-          }
-        }
-      `);
-      const sum = (a: any) => num(a?.sum?.amount) + num(a?.sum?.tax_amount);
-      const daysToPay = (data.paidInvoices ?? [])
-        .map((i: any) => {
-          const p = i.payments?.[0]?.paid_at;
-          return p ? dayDiff(p, i.invoice_date) : null;
-        })
-        .filter((n: number | null): n is number => n != null && n >= 0);
+      const vScope = vendorId ? sql`AND vendor_id = ${vendorId}` : sql``;
+      const [s] = await sql`
+        SELECT
+          count(*) FILTER (WHERE approval_status = 'pending')::int AS pending_count,
+          ${grossWhere(sql`approval_status = 'pending'`)} AS pending_amount,
+          count(*) FILTER (WHERE payment_status <> 'paid' AND due_date < ${today})::int AS overdue_count,
+          ${grossWhere(sql`payment_status <> 'paid' AND due_date < ${today}`)} AS overdue_amount,
+          ${grossWhere(sql`payment_status <> 'paid'`)} AS exposure,
+          count(*) FILTER (WHERE approval_status = 'approved' AND payment_status <> 'paid')::int AS approved_unpaid_count,
+          ${grossWhere(sql`approval_status = 'approved' AND payment_status <> 'paid'`)} AS approved_unpaid_amount,
+          count(*) FILTER (WHERE approval_status = 'rejected')::int AS rejected_count
+        FROM invoices WHERE company_id = ${companyId} AND direction = 'payable' ${vScope}`;
+      const [paid] = await sql`
+        SELECT count(*)::int AS n, COALESCE(SUM(p.amount_paid), 0) AS total
+        FROM payments p JOIN invoices i ON i.id = p.invoice_id
+        WHERE i.company_id = ${companyId} AND i.direction = 'payable' AND p.paid_at >= ${cutoff}
+          ${vendorId ? sql`AND i.vendor_id = ${vendorId}` : sql``}`;
+      const [avg] = await sql`
+        SELECT AVG(d)::float AS avg FROM (
+          SELECT (SELECT MIN(p.paid_at)::date FROM payments p WHERE p.invoice_id = i.id) - i.invoice_date AS d
+          FROM invoices i
+          WHERE i.company_id = ${companyId} AND i.direction = 'payable' AND i.payment_status = 'paid'
+            ${vendorId ? sql`AND i.vendor_id = ${vendorId}` : sql``}
+          LIMIT 500) t
+        WHERE d >= 0`;
       return {
-        pendingCount: data.pending.aggregate.count,
-        pendingAmount: round(sum(data.pending.aggregate)),
-        overdueCount: data.overdue.aggregate.count,
-        overdueAmount: round(sum(data.overdue.aggregate)),
-        vendorExposureTotal: round(sum(data.exposure.aggregate)),
-        approvedUnpaidCount: data.approvedUnpaid.aggregate.count,
-        approvedUnpaidAmount: round(sum(data.approvedUnpaid.aggregate)),
-        paidLast30Count: data.paidLast30.aggregate.count,
-        paidLast30Amount: round(num(data.paidLast30.aggregate?.sum?.amount_paid)),
-        rejectedCount: data.rejected.aggregate.count,
-        avgDaysToPay: daysToPay.length
-          ? Math.round((daysToPay.reduce((a: number, b: number) => a + b, 0) / daysToPay.length) * 10) / 10
-          : 0,
+        pendingCount: s.pending_count,
+        pendingAmount: round(num(s.pending_amount)),
+        overdueCount: s.overdue_count,
+        overdueAmount: round(num(s.overdue_amount)),
+        vendorExposureTotal: round(num(s.exposure)),
+        approvedUnpaidCount: s.approved_unpaid_count,
+        approvedUnpaidAmount: round(num(s.approved_unpaid_amount)),
+        paidLast30Count: paid.n,
+        paidLast30Amount: round(num(paid.total)),
+        rejectedCount: s.rejected_count,
+        avgDaysToPay: avg?.avg == null ? 0 : Math.round(avg.avg * 10) / 10,
       };
     },
 
-    async invoices(
-      _: unknown,
-      { filter, sort, page = 1, pageSize = 25 }: any,
-    ) {
-      const where = buildWhere(filter);
-      const orderBy = buildOrderBy(sort);
-      const data = await hasura(
-        `query Invoices($where: invoices_bool_exp!, $orderBy: [invoices_order_by!], $limit: Int!, $offset: Int!) {
-           invoices(where: $where, order_by: $orderBy, limit: $limit, offset: $offset) { ${INVOICE_SEL} }
-           invoices_aggregate(where: $where) { aggregate { count } }
-         }`,
-        { where, orderBy, limit: pageSize, offset: (page - 1) * pageSize },
+    async invoices(_: unknown, { filter, sort, page = 1, pageSize = 25 }: any) {
+      const companyId = requireCompanyId();
+      const size = Math.min(Math.max(1, Number(pageSize) || 25), 500);
+      const { rows: raw, total } = await queryInvoices(
+        invoiceFilterSql(companyId, filter),
+        invoiceOrderSql(sort),
+        size,
+        (Math.max(1, page) - 1) * size,
       );
-      let rows = data.invoices.map(mapInvoice);
-      // amount sort is on base amount server-side; refine by amount+tax here
+      let rows = raw.map(mapInvoice);
+      // amount sort is on base amount in SQL; refine by amount+tax here
       if (sort?.field === "amount") {
         const s = sort.dir === "DESC" ? -1 : 1;
         rows = [...rows].sort((a: any, b: any) => s * (a.amount + a.taxAmount - b.amount - b.taxAmount));
       }
-      rows = await attachPredictions(rows, data.invoices[0]?.company_id);
-      return { rows, total: data.invoices_aggregate.aggregate.count, page, pageSize };
+      rows = await attachPredictions(rows, companyId);
+      return { rows, total, page, pageSize: size };
     },
 
     async invoice(_: unknown, { id }: { id: string }) {
-      const data = await hasura(
-        `query One($id: uuid!) { invoices_by_pk(id: $id) { ${INVOICE_SEL} } }`,
-        { id },
-      );
-      if (!data.invoices_by_pk) return null;
-      const [mapped] = await attachPredictions([mapInvoice(data.invoices_by_pk)], data.invoices_by_pk.company_id);
-      return mapped;
+      return oneInvoice(requireCompanyId(), id);
     },
 
     async invoiceSummary(_: unknown, { id }: { id: string }) {
-      return genaiService.summarizeInvoice(id, requireCompanyId());
+      return ask.summarizeInvoice(id, requireCompanyId());
     },
 
     async vendors() {
-      const data = await hasura(`
-        query {
-          vendors(order_by: { name: asc }) {
-            id name tax_id payment_terms_days email
-            invoices { amount tax_amount payment_status due_date payments { paid_at } }
-          }
-        }
-      `);
-      return data.vendors.map(vendorStats);
+      return (await partiesWithInvoices("vendors", requireCompanyId())).map(vendorStats);
     },
 
     async vendor(_: unknown, { id }: { id: string }) {
-      const data = await hasura(
-        `query V($id: uuid!) {
-           vendors_by_pk(id: $id) {
-             id name tax_id payment_terms_days
-             invoices { amount tax_amount payment_status due_date payments { paid_at } }
-           }
-         }`,
-        { id },
-      );
-      return data.vendors_by_pk ? vendorStats(data.vendors_by_pk) : null;
+      const [v] = await partiesWithInvoices("vendors", requireCompanyId(), id);
+      return v ? vendorStats(v) : null;
     },
 
     async vendorExposure(_: unknown, { vendorId }: { vendorId?: string | null }) {
-      const scope = vendorId ? `(where: { id: { _eq: "${vendorId}" } })` : "";
-      const data = await hasura(`
-        query {
-          vendors${scope} {
-            id name
-            invoices_aggregate(where: { payment_status: { _neq: "paid" } }) {
-              aggregate { sum { amount tax_amount } }
-            }
-          }
-        }
-      `);
-      return data.vendors
-        .map((v: any) => ({
-          vendorId: v.id,
-          vendorName: v.name,
-          outstanding: round(
-            num(v.invoices_aggregate.aggregate.sum?.amount) +
-              num(v.invoices_aggregate.aggregate.sum?.tax_amount),
-          ),
-        }))
+      const companyId = requireCompanyId();
+      const rows = await sql`
+        SELECT v.id, v.name,
+          COALESCE((SELECT SUM(i.amount + COALESCE(i.tax_amount, 0)) FROM invoices i
+                    WHERE i.vendor_id = v.id AND i.company_id = ${companyId} AND i.payment_status <> 'paid'), 0) AS outstanding
+        FROM vendors v WHERE v.company_id = ${companyId} ${vendorId ? sql`AND v.id = ${vendorId}` : sql``}`;
+      return rows
+        .map((v: any) => ({ vendorId: v.id, vendorName: v.name, outstanding: round(num(v.outstanding)) }))
         .sort((a: any, b: any) => b.outstanding - a.outstanding);
     },
 
     async customers() {
-      const data = await hasura(`
-        query {
-          customers(order_by: { name: asc }) {
-            id name tax_id payment_terms_days email credit_limit gstin address state
-            invoices { amount tax_amount payment_status due_date payments { paid_at } }
-          }
-        }
-      `);
-      return data.customers.map(customerStats);
+      return (await partiesWithInvoices("customers", requireCompanyId())).map(customerStats);
     },
 
     async customer(_: unknown, { id }: { id: string }) {
-      const data = await hasura(
-        `query C($id: uuid!) {
-           customers_by_pk(id: $id) {
-             id name tax_id payment_terms_days email credit_limit gstin address state
-             invoices { amount tax_amount payment_status due_date payments { paid_at } }
-           }
-         }`,
-        { id },
-      );
-      return data.customers_by_pk ? customerStats(data.customers_by_pk) : null;
+      const [c] = await partiesWithInvoices("customers", requireCompanyId(), id);
+      return c ? customerStats(c) : null;
     },
 
     async customerExposure(_: unknown, { customerId }: { customerId?: string | null }) {
-      const scope = customerId ? `(where: { id: { _eq: "${customerId}" } })` : "";
-      const data = await hasura(`
-        query {
-          customers${scope} {
-            id name
-            invoices_aggregate(where: { payment_status: { _neq: "paid" } }) {
-              aggregate { sum { amount tax_amount } }
-            }
-          }
-        }
-      `);
-      return data.customers
-        .map((c: any) => ({
-          customerId: c.id,
-          customerName: c.name,
-          outstanding: round(
-            num(c.invoices_aggregate.aggregate.sum?.amount) +
-              num(c.invoices_aggregate.aggregate.sum?.tax_amount),
-          ),
-        }))
+      const companyId = requireCompanyId();
+      const rows = await sql`
+        SELECT c.id, c.name,
+          COALESCE((SELECT SUM(i.amount + COALESCE(i.tax_amount, 0)) FROM invoices i
+                    WHERE i.customer_id = c.id AND i.company_id = ${companyId} AND i.payment_status <> 'paid'), 0) AS outstanding
+        FROM customers c WHERE c.company_id = ${companyId} ${customerId ? sql`AND c.id = ${customerId}` : sql``}`;
+      return rows
+        .map((c: any) => ({ customerId: c.id, customerName: c.name, outstanding: round(num(c.outstanding)) }))
         .sort((a: any, b: any) => b.outstanding - a.outstanding);
     },
 
     async inflowStats(_: unknown, { customerId }: { customerId?: string | null }) {
-      const scope = customerId ? `, customer_id: { _eq: "${customerId}" }` : "";
+      const companyId = requireCompanyId();
       const today = iso(TODAY);
       const cutoff = iso(new Date(TODAY.getTime() - 30 * 86_400_000));
-      const R = `direction: { _eq: "receivable" }`;
-      const data = await hasura(`
-        query {
-          outstanding: invoices_aggregate(where: { ${R}, payment_status: { _neq: "paid" } ${scope} }) {
-            aggregate { count sum { amount tax_amount } }
-          }
-          overdue: invoices_aggregate(where: { ${R}, payment_status: { _neq: "paid" }, due_date: { _lt: "${today}" } ${scope} }) {
-            aggregate { count sum { amount tax_amount } }
-          }
-          draft: invoices_aggregate(where: { ${R}, collection_status: { _eq: "draft" } ${scope} }) { aggregate { count } }
-          disputed: invoices_aggregate(where: { ${R}, collection_status: { _eq: "disputed" } ${scope} }) { aggregate { count } }
-          collected: invoices(where: { ${R}, payment_status: { _eq: "paid" } ${scope} }, limit: 500) {
-            invoice_date due_date amount tax_amount
-            payments(order_by: { paid_at: asc_nulls_last }, limit: 1) { paid_at }
-          }
-        }
-      `);
-      const sum = (a: any) => num(a?.sum?.amount) + num(a?.sum?.tax_amount);
-      type Collected = { toCollect: number; gross: number; recent: boolean };
-      const collected: Collected[] = ((data.collected ?? []) as any[])
-        .map((i: any): Collected | null => {
-          const p = i.payments?.[0]?.paid_at;
-          return p
-            ? { toCollect: dayDiff(p, i.invoice_date), gross: num(i.amount) + num(i.tax_amount), recent: p >= cutoff }
-            : null;
-        })
-        .filter((x): x is Collected => x != null);
-      const daysToCollect = collected.map((c) => c.toCollect).filter((n: number) => n >= 0);
-      const settledLast30 = collected.filter((c) => c.recent);
+      const cScope = customerId ? sql`AND customer_id = ${customerId}` : sql``;
+      const [s] = await sql`
+        SELECT
+          count(*) FILTER (WHERE payment_status <> 'paid')::int AS outstanding_count,
+          ${grossWhere(sql`payment_status <> 'paid'`)} AS outstanding_amount,
+          count(*) FILTER (WHERE payment_status <> 'paid' AND due_date < ${today})::int AS overdue_count,
+          ${grossWhere(sql`payment_status <> 'paid' AND due_date < ${today}`)} AS overdue_amount,
+          count(*) FILTER (WHERE collection_status = 'draft')::int AS draft_count,
+          count(*) FILTER (WHERE collection_status = 'disputed')::int AS disputed_count
+        FROM invoices WHERE company_id = ${companyId} AND direction = 'receivable' ${cScope}`;
+      const collected = await sql`
+        SELECT i.invoice_date, i.amount, i.tax_amount,
+               (SELECT MIN(p.paid_at) FROM payments p WHERE p.invoice_id = i.id) AS paid_at
+        FROM invoices i
+        WHERE i.company_id = ${companyId} AND i.direction = 'receivable' AND i.payment_status = 'paid'
+          ${customerId ? sql`AND i.customer_id = ${customerId}` : sql``}
+        LIMIT 500`;
+      const settled = collected
+        .filter((i: any) => i.paid_at)
+        .map((i: any) => ({
+          toCollect: dayDiff(i.paid_at, i.invoice_date),
+          gross: num(i.amount) + num(i.tax_amount),
+          recent: i.paid_at >= cutoff,
+        }));
+      const daysToCollect = settled.map((c) => c.toCollect).filter((n) => n >= 0);
+      const recent = settled.filter((c) => c.recent);
       const avg = (xs: number[]) =>
         xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null;
       return {
-        outstandingCount: data.outstanding.aggregate.count,
-        outstandingAmount: round(sum(data.outstanding.aggregate)),
-        overdueCount: data.overdue.aggregate.count,
-        overdueAmount: round(sum(data.overdue.aggregate)),
-        draftCount: data.draft.aggregate.count,
-        disputedCount: data.disputed.aggregate.count,
-        settledLast30Count: settledLast30.length,
-        settledLast30Amount: round(settledLast30.reduce((s, c) => s + c.gross, 0)),
+        outstandingCount: s.outstanding_count,
+        outstandingAmount: round(num(s.outstanding_amount)),
+        overdueCount: s.overdue_count,
+        overdueAmount: round(num(s.overdue_amount)),
+        draftCount: s.draft_count,
+        disputedCount: s.disputed_count,
+        settledLast30Count: recent.length,
+        settledLast30Amount: round(recent.reduce((t, c) => t + c.gross, 0)),
         avgDaysToCollect: avg(daysToCollect),
-        dso: avg(daysToCollect), // ponytail: mean days-to-collect as DSO proxy
+        dso: avg(daysToCollect), // mean days-to-collect as DSO proxy
       };
     },
 
     async cashForecast() {
       // Predicted cash-move date = due_date + predicted_delay_days (0 if no model row).
-      // delayPrediction is no longer a Hasura relationship (moved to ml-service's
-      // own private ml_db) — fetch invoices, then batch-fetch predictions by id.
-      const data = await hasura(`
-        query {
-          invoices(where: { payment_status: { _neq: "paid" } }, limit: 2000) {
-            id company_id direction due_date amount tax_amount
-          }
-        }
-      `);
-      const rows = data.invoices as any[];
-      const companyId = rows[0]?.company_id;
-      const delays = await mlService.getDelayPredictions(companyId, rows.map((r) => r.id));
-      const buckets = [
-        { label: "0–7 days", max: 7 },
-        { label: "8–14 days", max: 14 },
-        { label: "15–30 days", max: 30 },
-        { label: "30+ days", max: Infinity },
-      ].map((b) => ({ label: b.label, inflow: 0, outflow: 0, net: 0 }));
+      const companyId = requireCompanyId();
+      const rows = await sql`
+        SELECT id, direction, due_date, amount, tax_amount FROM invoices
+        WHERE company_id = ${companyId} AND payment_status <> 'paid' LIMIT 2000`;
+      const delays = await delayPredictionsById(companyId, rows.map((r: any) => r.id));
+      const buckets = ["0–7 days", "8–14 days", "15–30 days", "30+ days"].map((label) => ({
+        label, inflow: 0, outflow: 0, net: 0,
+      }));
       const edges = [7, 14, 30, Infinity];
-      for (const row of rows) {
-        const gross = num(row.amount) + num(row.tax_amount);
+      for (const row of rows as any[]) {
+        const g = num(row.amount) + num(row.tax_amount);
         const delay = num(delays[row.id]?.predicted_delay_days);
-        const days = dayDiff(
-          iso(new Date(new Date(row.due_date).getTime() + delay * 86_400_000)),
-          iso(TODAY),
-        );
+        const days = dayDiff(iso(new Date(new Date(row.due_date).getTime() + delay * 86_400_000)), iso(TODAY));
         const idx = edges.findIndex((e) => days <= e);
         const b = buckets[idx < 0 ? buckets.length - 1 : idx];
-        if (row.direction === "receivable") b.inflow += gross;
-        else b.outflow += gross;
+        if (row.direction === "receivable") b.inflow += g;
+        else b.outflow += g;
       }
       let netTotal = 0;
       for (const b of buckets) {
@@ -348,83 +261,61 @@ export const resolvers = {
     },
 
     async ask(_: unknown, { prompt }: { prompt: string }) {
-      // /query (not /summarize) — the hybrid router: exact totals/filters go
-      // through a normal DB query same as before, but a genuinely semantic
-      // question ("invoices that mention a penalty clause") also searches
-      // invoice_embeddings (pgvector) for meaning-based matches, not just
-      // keyword filters. Falls back to a DB-only answer if embeddings are
-      // unavailable (see genai-service's _safe_semantic).
-      let summary = "The assistant service is unavailable right now.";
+      const companyId = requireCompanyId();
+      let text = "The assistant is unavailable right now.";
       let ids: string[] = [];
       try {
-        const j = await genaiService.askAssistant(prompt, requireCompanyId());
-        summary = j.answer ?? summary;
-        ids = j.invoice_ids ?? [];
-      } catch {
-        return { text: summary, invoices: [] };
+        const r = await ask.askAssistant(prompt, companyId);
+        text = r.answer ?? text;
+        ids = r.invoice_ids ?? [];
+      } catch (err) {
+        console.error("ask failed", err);
+        return { text, invoices: [] };
       }
-      let invoices: any[] = [];
-      if (ids.length) {
-        const data = await hasura(
-          `query Refs($ids: [uuid!]!) { invoices(where: { id: { _in: $ids } }) { ${INVOICE_SEL} } }`,
-          { ids },
-        );
-        invoices = await attachPredictions(data.invoices.map(mapInvoice), data.invoices[0]?.company_id);
-      }
-      return { text: summary, invoices };
+      const invoices = ids.length
+        ? await attachPredictions((await loadInvoicesByIds(companyId, ids)).map(mapInvoice), companyId)
+        : [];
+      return { text, invoices };
     },
 
     async companySettings() {
       requireRole("finance_user", "admin");
-      const data = await hasura(
-        `query CompanySettings($id: uuid!) { companies_by_pk(id: $id) { ${COMPANY_SEL} } }`,
-        { id: requireCompanyId() },
-      );
-      return mapCompanySettings(data.companies_by_pk);
+      const [row] = await sql`SELECT ${COMPANY_COLS} FROM companies WHERE id = ${requireCompanyId()}`;
+      return mapCompanySettings(row);
     },
 
     async mlModelStatus() {
       requireRole("admin");
-      const data = await mlService.getModels(requireCompanyId());
-      return { duplicate: mapMlModel(data.duplicate), delay: mapMlModel(data.delay) };
+      return ml.modelStatus();
     },
 
+    // Drift monitoring / retraining ran in the separate ML service; the lite
+    // build ships fixed, pre-trained models instead.
     async mlDriftStatus() {
       requireRole("admin");
-      const data = await mlService.getDrift(requireCompanyId());
-      return [data.duplicate, data.delay].filter(Boolean).map(mapMlDriftReport);
+      return [];
     },
 
-    async mlRetrainHistory(_: unknown, { limit }: { limit?: number | null }) {
+    async mlRetrainHistory() {
       requireRole("admin");
-      const data = await mlService.getRetrainHistory(requireCompanyId(), limit ?? 20);
-      return data.map(mapMlRetrainEvent);
+      return [];
     },
 
     async reviewQueue(_: unknown, { status }: { status?: string | null }) {
       requireRole("finance_user", "admin");
-      const data = await hasura(
-        `query ReviewQueue($status: String) {
-           review_queue(where: { status: { _eq: $status } }, order_by: { created_at: desc }) {
-             id status issues created_at invoice_draft
-           }
-         }`,
-        { status: status ?? "pending" },
-      );
-      return data.review_queue.map(mapReviewQueueItem);
+      const rows = await sql`
+        SELECT id, status, issues, created_at, invoice_draft FROM review_queue
+        WHERE company_id = ${requireCompanyId()} AND status = ${status ?? "pending"}
+        ORDER BY created_at DESC`;
+      return rows.map(mapReviewQueueItem);
     },
 
     async demoRequests(_: unknown, { limit }: { limit?: number | null }) {
       requireRole("super_admin");
-      const data = await hasura(
-        `query DemoRequests($limit: Int!) {
-           demo_requests(order_by: { created_at: desc }, limit: $limit) {
-             id company_name contact_name work_email company_size message created_at
-           }
-         }`,
-        { limit: limit ?? 20 },
-      );
-      return data.demo_requests.map(mapDemoRequest);
+      const rows = await sql`
+        SELECT id, company_name, contact_name, work_email, company_size, message, created_at
+        FROM demo_requests ORDER BY created_at DESC LIMIT ${Math.min(limit ?? 20, 500)}`;
+      return rows.map(mapDemoRequest);
     },
   },
 
@@ -432,70 +323,53 @@ export const resolvers = {
     async approveInvoices(_: unknown, { ids }: { ids: string[] }) {
       requireRole("approver", "admin");
       const companyId = requireCompanyId();
-      const data = await hasura(
-        `mutation Approve($ids: [uuid!]!, $companyId: uuid!, $rows: [approvals_insert_input!]!) {
-           update_invoices(
-             where: { id: { _in: $ids }, company_id: { _eq: $companyId }, approval_status: { _eq: "pending" } }
-             _set: { approval_status: "approved" }
-           ) { returning { ${INVOICE_SEL} } }
-           insert_approvals(objects: $rows) { affected_rows }
-         }`,
-        {
-          ids,
-          companyId,
-          // company_id isn't a field here — the insert permission auto-fills
-          // it from the session, so it's not part of approvals_insert_input.
-          rows: ids.map((id) => ({
-            invoice_id: id, approver: "you", level: 1, status: "approved",
-            acted_at: new Date().toISOString(),
-          })),
-        },
-      );
-      return data.update_invoices.returning.map(mapInvoice);
+      if (!ids?.length) return [];
+      const who = actor();
+      const updated = await sql.begin(async (tx: any) => {
+        const rows = await tx`
+          UPDATE invoices SET approval_status = 'approved'
+          WHERE company_id = ${companyId} AND id IN ${tx(ids)} AND approval_status = 'pending'
+          RETURNING id`;
+        const changed = rows.map((r: any) => r.id as string);
+        if (changed.length) {
+          await tx`INSERT INTO approvals ${tx(
+            changed.map((id: string) => ({
+              invoice_id: id, approver: who, level: 1, status: "approved",
+              acted_at: new Date().toISOString(), company_id: companyId,
+            })),
+          )}`;
+        }
+        return changed;
+      });
+      return (await loadInvoicesByIds(companyId, updated)).map(mapInvoice);
     },
 
-    async setApproval(
-      _: unknown,
-      { id, status, note }: { id: string; status: string; note?: string | null },
-    ) {
+    async setApproval(_: unknown, { id, status }: { id: string; status: string; note?: string | null }) {
       requireRole("approver", "admin");
       const s = status.toLowerCase();
+      if (!["pending", "approved", "rejected"].includes(s)) throw new Error(`Unknown approval status: ${status}`);
       const companyId = requireCompanyId();
-      const data = await hasura(
-        `mutation SetApproval($id: uuid!, $companyId: uuid!, $row: [approvals_insert_input!]!, $status: String!) {
-           update_invoices(where: { id: { _eq: $id }, company_id: { _eq: $companyId } }, _set: { approval_status: $status }) {
-             returning { ${INVOICE_SEL} }
-           }
-           insert_approvals(objects: $row) { affected_rows }
-         }`,
-        {
-          id, status: s, companyId,
-          row: [{ invoice_id: id, approver: "you", level: 1, status: s, acted_at: new Date().toISOString(), }],
-        },
-      );
-      void note;
-      return mapInvoice(data.update_invoices.returning[0]);
+      const who = actor();
+      const ok = await sql.begin(async (tx: any) => {
+        const rows = await tx`
+          UPDATE invoices SET approval_status = ${s} WHERE id = ${id} AND company_id = ${companyId} RETURNING id`;
+        if (!rows.length) return false;
+        await tx`INSERT INTO approvals ${tx({
+          invoice_id: id, approver: who, level: 1, status: s,
+          acted_at: new Date().toISOString(), company_id: companyId,
+        })}`;
+        return true;
+      });
+      if (!ok) throw notFound("Invoice");
+      return mapInvoice(await loadInvoice(companyId, id));
     },
 
-    async reviewDuplicate(
-      _: unknown,
-      { invoiceId, status }: { invoiceId: string; status: string },
-    ) {
+    async reviewDuplicate(_: unknown, { invoiceId, status }: { invoiceId: string; status: string }) {
       requireRole("finance_user", "approver", "admin");
       const companyId = requireCompanyId();
-      // duplicate_flags moved to ml-service's own private ml_db — reviewing
-      // a flag is now an ml-service call, not a Hasura mutation.
-      await mlService.reviewDuplicateFlag(companyId, invoiceId, status);
-      const data = await hasura(
-        `query One($id: uuid!) { invoices_by_pk(id: $id) { ${INVOICE_SEL} } }`,
-        { id: invoiceId },
-      );
-      if (data.invoices_by_pk?.company_id && data.invoices_by_pk.company_id !== companyId) {
-        throw new Error("Invoice not found");
-      }
-      if (!data.invoices_by_pk) return null;
-      const [mapped] = await attachPredictions([mapInvoice(data.invoices_by_pk)], companyId);
-      return mapped;
+      if (!(await loadInvoice(companyId, invoiceId))) throw notFound("Invoice");
+      await ml.reviewDuplicateFlag(companyId, invoiceId, status);
+      return oneInvoice(companyId, invoiceId);
     },
 
     async recordPayment(
@@ -505,102 +379,82 @@ export const resolvers = {
       requireRole("finance_user", "admin");
       const companyId = requireCompanyId();
       // A payable can only be paid once approval has cleared. A receivable has no
-      // approval step — recording a receipt is always allowed. Enforced here too,
-      // not just in the UI — this is a money write.
-      const gate = await hasura<{
-        invoices_by_pk: {
-          approval_status: string;
-          direction: string;
-          company_id: string;
-          invoice_number: string;
-          customer: { name: string; email: string | null } | null;
-        } | null;
-      }>(
-        `query PayGate($id: uuid!) {
-           invoices_by_pk(id: $id) { approval_status direction company_id invoice_number customer { name email } }
-         }`,
-        { id: invoiceId },
-      );
-      if (gate.invoices_by_pk?.company_id !== companyId) throw new Error("Invoice not found");
-      const isReceivable = gate.invoices_by_pk?.direction === "receivable";
-      const approval = gate.invoices_by_pk?.approval_status;
-      if (!isReceivable && approval !== "approved") {
+      // approval step — recording a receipt is always allowed.
+      const [inv] = await sql`
+        SELECT i.approval_status, i.direction, i.invoice_number, c.name AS customer_name, c.email AS customer_email
+        FROM invoices i LEFT JOIN customers c ON c.id = i.customer_id
+        WHERE i.id = ${invoiceId} AND i.company_id = ${companyId}`;
+      if (!inv) throw notFound("Invoice");
+      const isReceivable = inv.direction === "receivable";
+      if (!isReceivable && inv.approval_status !== "approved") {
         throw new Error(
-          approval === "rejected"
+          inv.approval_status === "rejected"
             ? "This invoice was rejected and can't be paid."
             : "This invoice isn't approved yet — it can't be paid until approval completes.",
         );
       }
-      const extra = isReceivable ? `, collection_status: "settled"` : "";
-      const data = await hasura(
-        `mutation Pay($p: payments_insert_input!, $id: uuid!, $companyId: uuid!) {
-           insert_payments_one(object: $p) { id paid_at amount_paid }
-           update_invoices(where: { id: { _eq: $id }, company_id: { _eq: $companyId } }, _set: { payment_status: "paid"${extra} }) { affected_rows }
-         }`,
-        {
-          // company_id isn't a field here — finance_user/company_admin's
-          // insert permission auto-fills it from the session (X-Hasura-Company-Id),
-          // so it's not part of their payments_insert_input type at all.
-          p: { invoice_id: invoiceId, paid_at: paidAt, amount_paid: amountPaid },
-          id: invoiceId,
-          companyId,
-        },
-      );
-      const p = data.insert_payments_one;
+      const amount = Number(amountPaid);
+      if (!Number.isFinite(amount) || amount <= 0) throw new Error("Enter a payment amount above zero");
+      const p = await sql.begin(async (tx: any) => {
+        const [row] = await tx`
+          INSERT INTO payments ${tx({ invoice_id: invoiceId, paid_at: paidAt, amount_paid: amount, company_id: companyId })}
+          RETURNING id, paid_at, amount_paid`;
+        await tx`
+          UPDATE invoices SET payment_status = 'paid'
+            ${isReceivable ? tx`, collection_status = 'settled'` : tx``}
+          WHERE id = ${invoiceId} AND company_id = ${companyId}`;
+        return row;
+      });
+      await score(companyId, [invoiceId], { paymentStatusChanged: true });
 
-      // Best-effort receipt confirmation — never blocks or fails the payment
-      // itself if the email can't be sent.
-      const customer = gate.invoices_by_pk?.customer;
-      if (isReceivable && customer?.email) {
-        void publishNotification({
-          type: "payment-received",
-          payload: {
-            customer_email: customer.email,
-            customer_name: customer.name,
-            invoice_number: gate.invoices_by_pk?.invoice_number ?? "",
-            amount: amountPaid,
-            paid_at: paidAt,
-          },
-        });
+      if (isReceivable && inv.customer_email) {
+        // Best-effort receipt — never fails the payment itself.
+        await sendPaymentReceipt({
+          customerEmail: inv.customer_email,
+          customerName: inv.customer_name,
+          invoiceNumber: inv.invoice_number,
+          amount,
+          paidAt,
+        }).catch(() => false);
       }
-
       return { id: p.id, paidAt: p.paid_at, amountPaid: num(p.amount_paid) };
     },
 
     async createInvoice(_: unknown, { input }: { input: any }) {
       requireRole("finance_user"); // invoice entry is finance_user's job, not admin's
       const companyId = requireCompanyId();
-      // company_id isn't a field on the insert object — finance_user's insert
-      // permission auto-fills it from the session, so it's not part of
-      // invoices_insert_input for this role at all.
       const o: any = toInsert(input);
-      const partyCol = o.direction === "receivable" ? "customer_id" : "vendor_id";
-      const partyId = o.direction === "receivable" ? o.customer_id : o.vendor_id;
-      const dup = await hasura(
-        `query Dup($p: uuid!, $n: String!, $companyId: uuid!) {
-           invoices(where: { ${partyCol}: { _eq: $p }, invoice_number: { _eq: $n }, company_id: { _eq: $companyId } }, limit: 1) {
-             invoice_number
-           }
-         }`,
-        { p: partyId, n: o.invoice_number, companyId },
-      );
-      if (dup.invoices.length > 0) {
+      const isReceivable = o.direction === "receivable";
+      const partyId = isReceivable ? o.customer_id : o.vendor_id;
+      const [party] = isReceivable
+        ? await sql`SELECT id FROM customers WHERE id = ${partyId} AND company_id = ${companyId}`
+        : await sql`SELECT id FROM vendors WHERE id = ${partyId} AND company_id = ${companyId}`;
+      if (!party) throw notFound(isReceivable ? "Customer" : "Vendor");
+      if (o.po_id) {
+        const [po] = await sql`SELECT id FROM purchase_orders WHERE id = ${o.po_id} AND company_id = ${companyId}`;
+        if (!po) throw notFound("Purchase order");
+      }
+      const [dup] = await sql`
+        SELECT 1 FROM invoices
+        WHERE company_id = ${companyId} AND invoice_number = ${o.invoice_number}
+          AND ${isReceivable ? sql`customer_id` : sql`vendor_id`} = ${partyId}
+        LIMIT 1`;
+      if (dup) {
         throw new Error(
-          `Invoice "${o.invoice_number}" already exists for this ${
-            o.direction === "receivable" ? "customer" : "vendor"
-          } — duplicate not added.`,
+          `Invoice "${o.invoice_number}" already exists for this ${isReceivable ? "customer" : "vendor"} — duplicate not added.`,
         );
       }
-      const data = await hasura(
-        `mutation Create($o: invoices_insert_input!) { insert_invoices_one(object: $o) { ${INVOICE_SEL} } }`,
-        { o },
-      );
-      return mapInvoice(data.insert_invoices_one);
+      const id = await insertInvoice(companyId, { ...o, created_by: actor() });
+      await score(companyId, [id]);
+      return mapInvoice(await loadInvoice(companyId, id));
     },
 
     async generateAndSendInvoice(_: unknown, { input }: { input: any }) {
       requireRole("finance_user", "admin");
-      return generateAndSendInvoiceImpl(requireCompanyId(), input);
+      const companyId = requireCompanyId();
+      const row = await generateAndSendInvoiceImpl(companyId, input);
+      if (row) await score(companyId, [row.id]);
+      return mapInvoice(row);
     },
 
     async resendInvoice(_: unknown, { id }: { id: string }) {
@@ -610,136 +464,111 @@ export const resolvers = {
 
     async deleteInvoice(_: unknown, { id }: { id: string }) {
       requireRole("finance_user", "admin");
-      const data = await hasura(
-        `mutation DeleteInvoice($id: uuid!, $companyId: uuid!) {
-           delete_invoices(where: { id: { _eq: $id }, company_id: { _eq: $companyId } }) {
-             returning { id }
-           }
-         }`,
-        { id, companyId: requireCompanyId() },
-      );
-      if (!data.delete_invoices.returning.length) throw new Error("Invoice not found");
+      const companyId = requireCompanyId();
+      const deleted = await sql.begin(async (tx: any) => {
+        const [inv] = await tx`SELECT id FROM invoices WHERE id = ${id} AND company_id = ${companyId} FOR UPDATE`;
+        if (!inv) return false;
+        // Child rows first (their FKs don't cascade); flags that point AT this
+        // invoice as the "matched" one go too.
+        await tx`DELETE FROM duplicate_flags WHERE company_id = ${companyId} AND (invoice_id = ${id} OR matched_invoice_id = ${id})`;
+        await tx`DELETE FROM delay_predictions WHERE company_id = ${companyId} AND invoice_id = ${id}`;
+        await tx`DELETE FROM approvals WHERE company_id = ${companyId} AND invoice_id = ${id}`;
+        await tx`DELETE FROM payments WHERE company_id = ${companyId} AND invoice_id = ${id}`;
+        await tx`DELETE FROM invoice_line_items WHERE company_id = ${companyId} AND invoice_id = ${id}`;
+        await tx`DELETE FROM invoices WHERE id = ${id} AND company_id = ${companyId}`;
+        return true;
+      });
+      if (!deleted) throw notFound("Invoice");
       return true;
     },
 
     async createVendor(
       _: unknown,
       { name, taxId, paymentTermsDays, email }: {
-        name: string;
-        taxId?: string | null;
-        paymentTermsDays?: number | null;
-        email?: string | null;
+        name: string; taxId?: string | null; paymentTermsDays?: number | null; email?: string | null;
       },
     ) {
       requireRole("finance_user", "admin");
-      requireCompanyId(); // no-session guard — the insert itself needs no company_id field, see below
+      const companyId = requireCompanyId();
       const clean = String(name ?? "").trim();
       if (!clean) throw new Error("Vendor name is required");
-      const data = await hasura(
-        // company_id isn't a field here — the insert permission auto-fills
-        // it from the session.
-        `mutation AddVendor($o: vendors_insert_input!) {
-           insert_vendors_one(object: $o) { id name tax_id payment_terms_days email }
-         }`,
-        {
-          o: {
-            name: clean,
-            tax_id: (taxId ?? "").trim() || null,
-            payment_terms_days: paymentTermsDays ?? 30,
-            email: cleanEmail(email),
-          },
-        },
-      );
-      return mapVendor(data.insert_vendors_one);
+      const [row] = await sql`
+        INSERT INTO vendors ${sql({
+          company_id: companyId,
+          name: clean,
+          tax_id: (taxId ?? "").trim() || null,
+          payment_terms_days: paymentTermsDays ?? 30,
+          email: cleanEmail(email),
+        })}
+        RETURNING id, name, tax_id, payment_terms_days, email`;
+      return mapVendor(row);
     },
 
-    updateVendorEmail: (_: unknown, a: { id: string; email?: string | null }) =>
-      setPartyEmail("vendors", a),
+    async updateVendorEmail(_: unknown, { id, email }: { id: string; email?: string | null }) {
+      requireRole("admin");
+      const [row] = await sql`
+        UPDATE vendors SET email = ${cleanEmail(email)} WHERE id = ${id} AND company_id = ${requireCompanyId()}
+        RETURNING id, name, tax_id, payment_terms_days, email`;
+      if (!row) throw notFound("Vendor");
+      return mapVendor(row);
+    },
 
     async createCustomer(
       _: unknown,
       { name, taxId, email, paymentTermsDays, creditLimit }: {
-        name: string;
-        taxId?: string | null;
-        email?: string | null;
-        paymentTermsDays?: number | null;
-        creditLimit?: number | null;
+        name: string; taxId?: string | null; email?: string | null;
+        paymentTermsDays?: number | null; creditLimit?: number | null;
       },
     ) {
       requireRole("finance_user", "admin");
-      requireCompanyId(); // no-session guard — the insert itself needs no company_id field, see below
+      const companyId = requireCompanyId();
       const clean = String(name ?? "").trim();
       if (!clean) throw new Error("Customer name is required");
-      const data = await hasura(
-        // company_id isn't a field here — the insert permission auto-fills
-        // it from the session.
-        `mutation AddCustomer($o: customers_insert_input!) {
-           insert_customers_one(object: $o) {
-             id name tax_id payment_terms_days email credit_limit
-           }
-         }`,
-        {
-          o: {
-            name: clean,
-            tax_id: (taxId ?? "").trim() || null,
-            payment_terms_days: paymentTermsDays ?? 30,
-            email: cleanEmail(email),
-            credit_limit: creditLimit == null ? null : Number(creditLimit),
-          },
-        },
-      );
-      return mapCustomer(data.insert_customers_one);
+      const [row] = await sql`
+        INSERT INTO customers ${sql({
+          company_id: companyId,
+          name: clean,
+          tax_id: (taxId ?? "").trim() || null,
+          payment_terms_days: paymentTermsDays ?? 30,
+          email: cleanEmail(email),
+          credit_limit: creditLimit == null ? null : Number(creditLimit),
+        })}
+        RETURNING ${CUSTOMER_COLS}`;
+      return mapCustomer(row);
     },
 
-    updateCustomerEmail: (_: unknown, a: { id: string; email?: string | null }) =>
-      setPartyEmail("customers", a),
+    async updateCustomerEmail(_: unknown, { id, email }: { id: string; email?: string | null }) {
+      requireRole("admin");
+      const [row] = await sql`
+        UPDATE customers SET email = ${cleanEmail(email)} WHERE id = ${id} AND company_id = ${requireCompanyId()}
+        RETURNING ${CUSTOMER_COLS}`;
+      if (!row) throw notFound("Customer");
+      return mapCustomer(row);
+    },
 
     async updateCustomerTaxDetails(
       _: unknown,
       { id, gstin, address, state }: { id: string; gstin?: string | null; address?: string | null; state?: string | null },
     ) {
       requireRole("finance_user", "admin");
-      const data = await hasura(
-        `mutation SetCustomerTax($id: uuid!, $companyId: uuid!, $gstin: String, $address: String, $state: String) {
-           update_customers(
-             where: { id: { _eq: $id }, company_id: { _eq: $companyId } }
-             _set: { gstin: $gstin, address: $address, state: $state }
-           ) {
-             returning { id name tax_id payment_terms_days email credit_limit gstin address state }
-           }
-         }`,
-        {
-          id,
-          gstin: gstin?.trim() || null,
-          address: address?.trim() || null,
-          state: state?.trim() || null,
-          companyId: requireCompanyId(),
-        },
-      );
-      if (!data.update_customers.returning.length) throw new Error("Customer not found");
-      return mapCustomer(data.update_customers.returning[0]);
+      const [row] = await sql`
+        UPDATE customers SET gstin = ${gstin?.trim() || null}, address = ${address?.trim() || null}, state = ${state?.trim() || null}
+        WHERE id = ${id} AND company_id = ${requireCompanyId()}
+        RETURNING ${CUSTOMER_COLS}`;
+      if (!row) throw notFound("Customer");
+      return mapCustomer(row);
     },
 
-    async setCollectionStatus(
-      _: unknown,
-      { id, status }: { id: string; status: string },
-    ) {
+    async setCollectionStatus(_: unknown, { id, status }: { id: string; status: string }) {
       requireRole("finance_user", "admin");
+      const companyId = requireCompanyId();
       const s = String(status).toLowerCase();
-      if (!["draft", "sent", "disputed", "settled"].includes(s))
-        throw new Error(`Unknown collection status: ${status}`);
-      const data = await hasura(
-        `mutation SetColl($id: uuid!, $companyId: uuid!, $s: String!) {
-           update_invoices(
-             where: { id: { _eq: $id }, company_id: { _eq: $companyId }, direction: { _eq: "receivable" } }
-             _set: { collection_status: $s }
-           ) { returning { ${INVOICE_SEL} } }
-         }`,
-        { id, s, companyId: requireCompanyId() },
-      );
-      const row = data.update_invoices.returning[0];
-      if (!row) throw new Error("Receivable not found");
-      return mapInvoice(row);
+      if (!["draft", "sent", "disputed", "settled"].includes(s)) throw new Error(`Unknown collection status: ${status}`);
+      const [row] = await sql`
+        UPDATE invoices SET collection_status = ${s}
+        WHERE id = ${id} AND company_id = ${companyId} AND direction = 'receivable' RETURNING id`;
+      if (!row) throw notFound("Receivable");
+      return mapInvoice(await loadInvoice(companyId, id));
     },
 
     async updateCompanySettings(
@@ -748,158 +577,87 @@ export const resolvers = {
     ) {
       requireRole("admin");
       const clean = String(name ?? "").trim();
-      const cleanAliases = (aliases ?? []).map((a) => String(a).trim()).filter(Boolean);
-      const set: Record<string, unknown> = { name: clean, aliases: cleanAliases };
+      if (!clean) throw new Error("Company name is required");
+      const set: Record<string, unknown> = {
+        name: clean,
+        aliases: (aliases ?? []).map((a) => String(a).trim()).filter(Boolean),
+      };
       if (digestEmails) {
         const emails = digestEmails.map((e) => String(e).trim().toLowerCase()).filter(Boolean);
         const bad = emails.find((e) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
         if (bad) throw new Error(`"${bad}" is not a valid email address`);
         set.digest_emails = emails;
       }
-      const data = await hasura(
-        `mutation SetCompany($id: uuid!, $set: companies_set_input!) {
-           update_companies_by_pk(pk_columns: { id: $id }, _set: $set) {
-             ${COMPANY_SEL}
-           }
-         }`,
-        { id: requireCompanyId(), set },
-      );
-      return mapCompanySettings(data.update_companies_by_pk);
+      return updateCompany(requireCompanyId(), set);
     },
 
     async saveCompanySignature(_: unknown, { dataUrl }: { dataUrl: string }) {
       requireRole("finance_user", "admin");
-      if (!safeImageSrc(dataUrl)) {
-        throw new Error("Signature must be an image data URL under 2MB");
-      }
-      const data = await hasura(
-        `mutation SetSignature($id: uuid!, $url: String!) {
-           update_companies_by_pk(pk_columns: { id: $id }, _set: { signature_data_url: $url }) {
-             ${COMPANY_SEL}
-           }
-         }`,
-        { id: requireCompanyId(), url: dataUrl },
-      );
-      return mapCompanySettings(data.update_companies_by_pk);
+      if (!safeImageSrc(dataUrl)) throw new Error("Signature must be an image data URL under 2MB");
+      return updateCompany(requireCompanyId(), { signature_data_url: dataUrl });
     },
 
     async saveCompanyLogo(_: unknown, { dataUrl }: { dataUrl: string }) {
       requireRole("finance_user", "admin");
-      if (!safeImageSrc(dataUrl)) {
-        throw new Error("Logo must be an image data URL under 2MB");
-      }
-      const data = await hasura(
-        `mutation SetLogo($id: uuid!, $url: String!) {
-           update_companies_by_pk(pk_columns: { id: $id }, _set: { logo_data_url: $url }) {
-             ${COMPANY_SEL}
-           }
-         }`,
-        { id: requireCompanyId(), url: dataUrl },
-      );
-      return mapCompanySettings(data.update_companies_by_pk);
+      if (!safeImageSrc(dataUrl)) throw new Error("Logo must be an image data URL under 2MB");
+      return updateCompany(requireCompanyId(), { logo_data_url: dataUrl });
     },
 
     async updateCompanyTaxDetails(
       _: unknown,
       args: {
-        gstin?: string | null;
-        pan?: string | null;
-        address?: string | null;
-        state?: string | null;
-        bankAccountName?: string | null;
-        bankName?: string | null;
-        bankAccountNumber?: string | null;
-        bankIfsc?: string | null;
-        bankSwift?: string | null;
+        gstin?: string | null; pan?: string | null; address?: string | null; state?: string | null;
+        bankAccountName?: string | null; bankName?: string | null; bankAccountNumber?: string | null;
+        bankIfsc?: string | null; bankSwift?: string | null;
       },
     ) {
       requireRole("finance_user", "admin");
       const clean = (v?: string | null) => (v?.trim() ? v.trim() : null);
-      const data = await hasura(
-        `mutation SetCompanyTax(
-           $id: uuid!, $gstin: String, $pan: String, $address: String, $state: String,
-           $bankAccountName: String, $bankName: String, $bankAccountNumber: String, $bankIfsc: String, $bankSwift: String
-         ) {
-           update_companies_by_pk(
-             pk_columns: { id: $id }
-             _set: {
-               gstin: $gstin, pan: $pan, address: $address, state: $state,
-               bank_account_name: $bankAccountName, bank_name: $bankName,
-               bank_account_number: $bankAccountNumber, bank_ifsc: $bankIfsc, bank_swift: $bankSwift
-             }
-           ) { ${COMPANY_SEL} }
-         }`,
-        {
-          id: requireCompanyId(),
-          gstin: clean(args.gstin),
-          pan: clean(args.pan),
-          address: clean(args.address),
-          state: clean(args.state),
-          bankAccountName: clean(args.bankAccountName),
-          bankName: clean(args.bankName),
-          bankAccountNumber: clean(args.bankAccountNumber),
-          bankIfsc: clean(args.bankIfsc),
-          bankSwift: clean(args.bankSwift),
-        },
-      );
-      return mapCompanySettings(data.update_companies_by_pk);
+      return updateCompany(requireCompanyId(), {
+        gstin: clean(args.gstin),
+        pan: clean(args.pan),
+        address: clean(args.address),
+        state: clean(args.state),
+        bank_account_name: clean(args.bankAccountName),
+        bank_name: clean(args.bankName),
+        bank_account_number: clean(args.bankAccountNumber),
+        bank_ifsc: clean(args.bankIfsc),
+        bank_swift: clean(args.bankSwift),
+      });
     },
 
     async setReviewQueueStatus(_: unknown, { id, status }: { id: string; status: string }) {
       requireRole("finance_user", "admin");
-      // review_queue's update_permission for finance_user only grants the
-      // `status` column — Hasura's own perms are enough, no admin secret.
-      const data = await hasura(
-        `mutation SetReviewQueueStatus($id: uuid!, $status: String!) {
-           update_review_queue_by_pk(pk_columns: { id: $id }, _set: { status: $status }) {
-             id status issues created_at invoice_draft
-           }
-         }`,
-        { id, status },
-      );
-      return mapReviewQueueItem(data.update_review_queue_by_pk);
+      const [row] = await sql`
+        UPDATE review_queue SET status = ${String(status)}
+        WHERE id = ${id} AND company_id = ${requireCompanyId()}
+        RETURNING id, status, issues, created_at, invoice_draft`;
+      if (!row) throw notFound("Review item");
+      return mapReviewQueueItem(row);
     },
 
     async triggerDriftCheck() {
       requireRole("admin");
-      const data = await mlService.checkDrift(requireCompanyId());
-      return [data.duplicate, data.delay].filter(Boolean).map(mapMlDriftReport);
+      throw new Error("Drift checks aren't available in this edition — the models are fixed and pre-trained.");
     },
 
-    async triggerModelRetrain(_: unknown, { modelName }: { modelName: string }) {
+    async triggerModelRetrain() {
       requireRole("admin");
-      const companyId = requireCompanyId();
-      const result = await mlService.retrain(companyId, modelName);
-      const [latest] = await mlService.getRetrainHistory(companyId, 1);
-      return latest
-        ? mapMlRetrainEvent(latest)
-        : {
-            id: result.event_id ?? "unknown",
-            modelName,
-            triggeredBy: "manual",
-            startedAt: new Date().toISOString(),
-            finishedAt: new Date().toISOString(),
-            status: result.status,
-            oldVersion: null,
-            newVersion: result.version ?? null,
-            oldMetrics: null,
-            newMetrics: null,
-            error: result.detail ?? null,
-          };
+      throw new Error("Retraining isn't available in this edition — the models are fixed and pre-trained.");
     },
 
     async deleteDemoRequest(_: unknown, { id }: { id: string }) {
       requireRole("super_admin");
-      const data = await hasura(
-        `mutation DeleteDemoRequest($id: uuid!) { delete_demo_requests_by_pk(id: $id) { id } }`,
-        { id },
-      );
-      return Boolean(data.delete_demo_requests_by_pk);
+      const rows = await sql`DELETE FROM demo_requests WHERE id = ${id} RETURNING id`;
+      return rows.length > 0;
     },
 
     async importInvoices(_: unknown, { rows }: { rows: any[] }) {
       requireRole("finance_user"); // invoice import is finance_user's job, not admin's
-      return importInvoicesRows(requireCompanyId(), rows);
+      const companyId = requireCompanyId();
+      const { ids, ...result } = await importInvoicesRows(companyId, rows ?? []);
+      await score(companyId, ids);
+      return result;
     },
   },
 };

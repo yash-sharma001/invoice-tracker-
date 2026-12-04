@@ -10,8 +10,6 @@ import { Button } from "@/components/ui/Button";
 import { Callout } from "@/components/ui/Callout";
 import { Field, TextInput } from "@/components/ui/Field";
 import { ModelStatusPanel } from "@/components/admin/ModelStatusPanel";
-import { ModelDriftPanel } from "@/components/admin/ModelDriftPanel";
-import { RetrainHistoryPanel } from "@/components/admin/RetrainHistoryPanel";
 import { SignaturePad } from "@/components/settings/SignaturePad";
 import { LogoUpload } from "@/components/settings/LogoUpload";
 import { useRole } from "@/lib/role";
@@ -224,17 +222,6 @@ export default function SettingsPage() {
               ML models
             </div>
             <ModelStatusPanel />
-          </div>
-
-          <div className="mt-6">
-            <div className="mb-1.5 text-2xs font-medium uppercase tracking-wide text-ink-muted">
-              Model drift
-            </div>
-            <ModelDriftPanel />
-          </div>
-
-          <div className="mt-6">
-            <RetrainHistoryPanel />
           </div>
         </>
       )}

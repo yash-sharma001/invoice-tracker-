@@ -1,36 +1,47 @@
-import { cookies } from "next/headers";
-import { SESSION_COOKIE } from "@/server/auth";
-import { verifyHS256 } from "@/server/jwt";
+import {
+  platformOverview, platformCompanies, listUsers, setCompanyStatus, deleteUser, transferAdmin, AccountError,
+} from "@/server/accounts";
+import { readClaims, fail } from "@/server/session";
 
-/**
- * BFF: proxies /api/platform/* to auth-service's /platform/* (super_admin only).
- * auth-service re-checks the role itself; this gate just keeps the cookie
- * server-side and rejects everyone else early.
- */
-const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:8095";
-const JWT_SECRET = process.env.HASURA_GRAPHQL_JWT_SECRET ?? "";
-
+/** Super-admin platform API (was auth-service /platform/*). */
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
-const fail = (status: number, message: string) => Response.json({ error: message }, { status });
-
-async function proxy(req: Request, props: { params: Promise<{ path: string[] }> }) {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return fail(401, "Sign in as super admin.");
-  const claims = verifyHS256(token, JWT_SECRET);
-  if (!claims) return fail(401, "Your session has expired — sign in again.");
+async function handle(req: Request, props: { params: Promise<{ path: string[] }> }) {
+  const claims = await readClaims();
+  if (!claims) return fail(401, "Sign in as super admin.");
   if (claims.role !== "super_admin") return fail(403, "Needs role: super_admin");
-
   const { path } = await props.params;
-  const hasBody = req.method !== "GET" && req.method !== "DELETE";
-  const res = await fetch(`${AUTH_URL}/platform/${path.map(encodeURIComponent).join("/")}`, {
-    method: req.method,
-    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-    body: hasBody ? await req.text() : undefined,
-    cache: "no-store",
-  });
-  const body = await res.json().catch(() => ({}));
-  return Response.json(body, { status: res.status });
+  const [a, id, b, user] = path;
+  const m = req.method;
+  try {
+    if (m === "GET" && a === "overview" && !id) return Response.json(await platformOverview());
+    if (a !== "companies") return fail(404, "Not found");
+    if (m === "GET" && !id) return Response.json({ companies: await platformCompanies() });
+    if (m === "GET" && b === "users" && !user) return Response.json({ users: await listUsers(id) });
+    if (m === "PATCH" && id && !b) {
+      const { status } = await req.json().catch(() => ({}));
+      await setCompanyStatus(id, String(status));
+      return Response.json({ ok: true });
+    }
+    if (m === "DELETE" && id && !b) {
+      await setCompanyStatus(id, "deleted"); // soft delete
+      return Response.json({ ok: true });
+    }
+    if (m === "DELETE" && b === "users" && user) {
+      await deleteUser(id, user);
+      return Response.json({ ok: true });
+    }
+    if (m === "POST" && b === "transfer-admin") {
+      const { username } = await req.json().catch(() => ({}));
+      await transferAdmin(id, String(username));
+      return Response.json({ ok: true });
+    }
+    return fail(404, "Not found");
+  } catch (e) {
+    if (e instanceof AccountError) return fail(400, e.message);
+    throw e;
+  }
 }
 
-export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };
+export { handle as GET, handle as POST, handle as PATCH, handle as DELETE };

@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { useRole } from "@/lib/role";
 import { Button } from "@/components/ui/Button";
 import { Callout } from "@/components/ui/Callout";
 import { AuthShell } from "@/components/auth/AuthShell";
 
 export default function LoginPage() {
-  const { ready, session, landingPath } = useRole();
+  const { ready, session, landingPath, login } = useRole();
   const router = useRouter();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -24,36 +25,60 @@ export default function LoginPage() {
   async function submit() {
     setBusy(true);
     setError(null);
-    try {
-      // Redirects to Keycloak's own hosted login page — this app never sees
-      // the password. Coming back, our signIn callback (see ../../../auth.ts)
-      // sets the session cookie the rest of the app already expects.
-      await signIn("keycloak", { callbackUrl: "/" });
-    } catch {
-      setBusy(false);
-      setError("Can't reach the identity provider — is the stack up?");
-    }
+    const res = await login(username, password);
+    setBusy(false);
+    if (!res.ok) setError(res.error);
   }
+
+  const inputCls =
+    "h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-[15px] text-ink outline-none transition-colors focus:border-accent";
 
   return (
     <AuthShell>
       <h1 className="font-display text-[28px] font-bold leading-tight text-ink">Welcome back</h1>
       <p className="mb-8 mt-2 text-[15px] text-ink-muted">Sign in to see today&apos;s flagged invoices.</p>
 
-      {error && (
-        <Callout tone="bad" className="mb-4 text-xs">
-          {error}
-        </Callout>
-      )}
-      <Button
-        type="button"
-        variant="primary"
-        className="h-11 w-full justify-center rounded-lg text-[15px]"
-        disabled={busy}
-        onClick={submit}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+        className="space-y-4"
       >
-        {busy ? "Redirecting…" : "Log in"}
-      </Button>
+        <label className="block">
+          <span className="mb-1.5 block text-[13px] font-medium text-ink-muted">Username</span>
+          <input
+            className={inputCls}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            autoComplete="username"
+            autoFocus
+          />
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[13px] font-medium text-ink-muted">Password</span>
+          <input
+            className={inputCls}
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+          />
+        </label>
+        {error && (
+          <Callout tone="bad" className="text-xs">
+            {error}
+          </Callout>
+        )}
+        <Button
+          type="submit"
+          variant="primary"
+          className="h-11 w-full justify-center rounded-lg text-[15px]"
+          disabled={busy || !username || !password}
+        >
+          {busy ? "Signing in…" : "Log in"}
+        </Button>
+      </form>
 
       <div className="mt-7 text-[14.5px] text-ink-muted">
         New to Qlens?{" "}

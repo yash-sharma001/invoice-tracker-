@@ -1,31 +1,17 @@
-import { cookies } from "next/headers";
-import { SESSION_COOKIE } from "@/server/auth";
+import { createInvite, AccountError } from "@/server/accounts";
+import { requireAdminSession, fail, publicOrigin } from "@/server/session";
 
-/**
- * Proxies POST /invites to auth-service, forwarding the session cookie as
- * the Bearer token — auth-service checks role=admin itself and scopes the
- * invite to the caller's own company_id from that token.
- */
-const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:8095";
+export const runtime = "nodejs";
 
+/** Admin invites a teammate by email (link is emailed and also returned). */
 export async function POST(req: Request) {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return Response.json({ error: "Sign in as admin to invite teammates." }, { status: 401 });
-
-  const { email, role } = await req.json();
-
-  let res: Response;
+  const gate = await requireAdminSession();
+  if ("error" in gate) return gate.error;
+  const { email, role } = await req.json().catch(() => ({}));
   try {
-    res = await fetch(`${AUTH_URL}/invites`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ email, role }),
-    });
-  } catch {
-    return Response.json({ error: "Can't reach the auth service" }, { status: 503 });
+    return Response.json(await createInvite(gate.claims.companyId, gate.claims.user, email, role, publicOrigin(req)));
+  } catch (e) {
+    if (e instanceof AccountError) return fail(400, e.message);
+    throw e;
   }
-
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) return Response.json({ error: body.detail ?? "Could not create the invite" }, { status: res.status });
-  return Response.json(body);
 }

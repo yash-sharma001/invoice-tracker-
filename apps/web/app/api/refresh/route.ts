@@ -1,38 +1,21 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "@/server/auth";
+import { lookupUser } from "@/server/accounts";
+import { readClaims, withSession } from "@/server/session";
 
-const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? "http://localhost:8095";
-
+/** Re-issue the session while it's still valid, re-reading role/company so a
+ * deactivated user or suspended company is signed out at the next refresh. */
 export async function POST() {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!token) return NextResponse.json({ session: null }, { status: 401 });
-
-  let res: Response;
-  try {
-    res = await fetch(`${AUTH_URL}/refresh`, {
-      method: "POST",
-      headers: { authorization: `Bearer ${token}` },
-    });
-  } catch {
-    return NextResponse.json({ session: null }, { status: 503 });
+  const claims = await readClaims();
+  const user = claims ? await lookupUser(claims.user) : null;
+  if (!user) {
+    const res = NextResponse.json({ session: null }, { status: 401 });
+    res.cookies.delete(SESSION_COOKIE);
+    return res;
   }
-
-  if (!res.ok) {
-    const response = NextResponse.json({ session: null }, { status: 401 });
-    response.cookies.delete(SESSION_COOKIE);
-    return response;
-  }
-
-  const data = await res.json();
-  const exp = Date.now() + data.expires_in * 1000;
-  const response = NextResponse.json({ session: { role: data.role, exp } });
-  response.cookies.set(SESSION_COOKIE, data.access_token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: data.expires_in,
-  });
-  return response;
+  const res = withSession({}, user);
+  const body = await res.clone().json();
+  const out = NextResponse.json({ session: { role: body.role, exp: body.exp } });
+  for (const c of res.cookies.getAll()) out.cookies.set(c);
+  return out;
 }

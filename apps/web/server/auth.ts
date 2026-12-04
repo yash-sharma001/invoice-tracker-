@@ -12,26 +12,17 @@ export const requestContext = new AsyncLocalStorage<{ claims: Claims | null }>()
 export const currentClaims = (): Claims | null =>
   requestContext.getStore()?.claims ?? null;
 
-/**
- * Gate a resolver on role. If the request carried a (verified) token, its role
- * must be in `roles`. No token -> permissive (demo / offline mode) — the route
- * handler already rejects *invalid* tokens outright.
- */
-/**
- * The signed-in caller's company_id. Hasura's own permissions now filter
- * every table by this already (via the session JWT's x-hasura-company-id),
- * but resolvers in server/resolvers.ts also pass it explicitly in their
- * where/insert clauses as defense in depth.
- * No session (demo/offline mode) -> null, and callers fall back to the
- * pre-multi-tenant behavior of not filtering by company.
- */
+/** The signed-in caller's company_id — every SQL query in server/resolvers.ts filters by it. */
 export function myCompanyId(): string | null {
   return currentClaims()?.companyId || null;
 }
 
+/** Gate a resolver on role. No session at all is rejected too. */
 export function requireRole(...roles: string[]): void {
   const claims = currentClaims();
-  if (!claims) return;
+  if (!claims) {
+    throw new GraphQLError("Sign in to continue.", { extensions: { code: "UNAUTHENTICATED" } });
+  }
   if (!roles.includes(claims.role)) {
     logSecurityEvent(
       "forbidden_role",

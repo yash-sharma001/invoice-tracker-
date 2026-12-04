@@ -1,8 +1,8 @@
 /** CSV/bulk invoice import — row validation, in-batch + existing-row dedup,
  * and the shared insert-row shaper `toInsert` (also used by createInvoice in
  * server/resolvers.ts). Takes `companyId` as a plain argument — the caller
- * (a resolver) is responsible for auth/tenant gating before calling in. */
-import { hasura } from "./hasura";
+ * (a resolver) is responsible for auth before calling in. */
+import { sql } from "./db";
 import { validateInvoiceInput } from "../lib/validateInvoice";
 
 export function toInsert(input: any) {
@@ -31,20 +31,26 @@ export function toInsert(input: any) {
   return o;
 }
 
+/** Insert one invoice row (toInsert shape) for this company; returns its id. */
+export async function insertInvoice(companyId: string, o: Record<string, unknown>): Promise<string> {
+  const row = { ...o, company_id: companyId };
+  const [r] = await sql`INSERT INTO invoices ${sql(row as any)} RETURNING id`;
+  return r.id;
+}
+
 export async function importInvoicesRows(
   companyId: string,
   rows: any[],
-): Promise<{ created: number; failed: number; errors: { row: number; message: string }[] }> {
+): Promise<{ created: number; failed: number; errors: { row: number; message: string }[]; ids: string[] }> {
   const vendorIds: Set<string> = new Set(
-    (await hasura(`query { vendors { id } }`)).vendors.map((v: any) => v.id),
+    (await sql`SELECT id FROM vendors WHERE company_id = ${companyId}`).map((v: any) => v.id),
   );
   const existingKeys: Set<string> = new Set(
-    (
-      await hasura(`query { invoices(limit: 10000) { vendor_id invoice_number } }`)
-    ).invoices.map((r: any) => `${r.vendor_id}|${r.invoice_number}`),
+    (await sql`SELECT vendor_id, invoice_number FROM invoices WHERE company_id = ${companyId} AND vendor_id IS NOT NULL`)
+      .map((r: any) => `${r.vendor_id}|${r.invoice_number}`),
   );
   const errors: { row: number; message: string }[] = [];
-  const valid: any[] = [];
+  const valid: Record<string, unknown>[] = [];
   const seen = new Set<string>();
   rows.forEach((input, i) => {
     const problem = validateInvoiceInput(input, vendorIds);
@@ -61,17 +67,16 @@ export async function importInvoicesRows(
       return;
     }
     seen.add(key);
-    // No company_id field — the insert permission auto-fills it from the
-    // session; companyId here is only the caller's no-session guard.
-    valid.push(toInsert(input));
+    valid.push({ ...toInsert(input), company_id: companyId });
   });
-  let created = 0;
+  let ids: string[] = [];
   if (valid.length) {
-    const data = await hasura(
-      `mutation Import($o: [invoices_insert_input!]!) { insert_invoices(objects: $o) { affected_rows } }`,
-      { o: valid },
-    );
-    created = data.insert_invoices.affected_rows;
+    // Same column set on every row (toInsert always sets po_id only when present) —
+    // normalise so the multi-row insert has one shape.
+    const cols = Array.from(new Set(valid.flatMap((o) => Object.keys(o))));
+    const norm = valid.map((o) => Object.fromEntries(cols.map((c) => [c, o[c] ?? null])));
+    const inserted = await sql`INSERT INTO invoices ${sql(norm as any, cols)} RETURNING id`;
+    ids = inserted.map((r: any) => r.id);
   }
-  return { created, failed: errors.length, errors };
+  return { created: ids.length, failed: errors.length, errors, ids };
 }
