@@ -2,7 +2,7 @@
 /**
  * One-time database setup for the lite (Vercel + Neon) deployment.
  *
- *   DATABASE_URL=postgres://... npm run db:setup
+ *   npm run db:setup     (reads DATABASE_URL_UNPOOLED, else DATABASE_URL)
  *
  * 1. Applies db/schema.sql if the database is empty (no `companies` table yet).
  *    Safe to re-run: an already-set-up database is left untouched.
@@ -25,7 +25,10 @@ for (const f of [".env.local", ".env"]) {
   if (existsSync(p) && typeof process.loadEnvFile === "function") process.loadEnvFile(p);
 }
 
-const url = process.env.DATABASE_URL;
+// Schema changes go over the direct (non-pooled) connection when there is one —
+// `neon env pull` writes it as DATABASE_URL_UNPOOLED; the app itself uses the
+// pooled DATABASE_URL.
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
   console.error("DATABASE_URL is not set. Copy your Neon connection string into apps/web/.env.local or export it.");
   process.exit(1);
