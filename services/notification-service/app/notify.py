@@ -68,7 +68,8 @@ def send_direct_email(
         return False
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = os.getenv("EMAIL_FROM", os.getenv("SMTP_USER", "") or "ap-bot@localhost")
+    # `or`, not getenv defaults: a blank EMAIL_FROM= line in .env must still fall back.
+    msg["From"] = os.getenv("EMAIL_FROM") or os.getenv("SMTP_USER") or "ap-bot@localhost"
     msg["To"] = to
     msg.set_content(body)
     if attachment:

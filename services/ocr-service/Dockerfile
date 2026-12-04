@@ -12,7 +12,13 @@ COPY packages/shared-types ./packages/shared-types
 COPY services/ocr-service ./service
 
 # paddlepaddle (CPU), paddleocr, opencv, pymupdf all come from the service's deps.
-RUN pip install --no-cache-dir --default-timeout=180 --retries 5 ./packages/shared-types ./service
+# PyPI has no ARM64 (aarch64) paddlepaddle wheel — on ARM hosts (e.g. Oracle
+# Cloud Ampere) install it first from Paddle's own official index.
+RUN if [ "$(uname -m)" = "aarch64" ]; then \
+      pip install --no-cache-dir --default-timeout=180 --retries 5 "paddlepaddle>=3.3,<3.4" \
+        -i https://www.paddlepaddle.org.cn/packages/stable/cpu/ --extra-index-url https://pypi.org/simple ; \
+    fi \
+ && pip install --no-cache-dir --default-timeout=180 --retries 5 ./packages/shared-types ./service
 
 # Keep paddle's CPU threads modest (peak RSS / noisy-neighbour) and skip the
 # model-hoster connectivity probe.

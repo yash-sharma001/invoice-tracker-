@@ -20,6 +20,9 @@ import { signHS256, type Claims } from "./jwt";
 
 const ENDPOINT = process.env.HASURA_ENDPOINT ?? "http://localhost:8088/v1/graphql";
 const JWT_SECRET = process.env.HASURA_GRAPHQL_JWT_SECRET ?? "";
+// Without a bound, a stalled Hasura leaves /api/graphql hanging until the
+// browser drops the connection ("Failed to fetch"), with nothing in the logs.
+const TIMEOUT_MS = Number(process.env.HASURA_TIMEOUT_MS ?? 15_000);
 
 // Same seed tenant apps/web/app/api/{bulk-upload,ocr}/route.ts fall back to
 // when there's no session — demo mode stays scoped to one company instead of
@@ -71,12 +74,21 @@ export async function hasura<T = any>(
   opts: { claims?: Claims } = {},
 ): Promise<T> {
   assertProductionSecretsConfigured();
-  const res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "content-type": "application/json", ...authHeaders(opts.claims) },
-    body: JSON.stringify({ query, variables }),
-    cache: "no-store",
-  });
+  let res: Response;
+  try {
+    res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...authHeaders(opts.claims) },
+      body: JSON.stringify({ query, variables }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (err) {
+    if (err instanceof Error && err.name === "TimeoutError") {
+      throw new Error(`Hasura did not respond within ${TIMEOUT_MS / 1000}s`);
+    }
+    throw err;
+  }
   const body = await res.json();
   if (body.errors) throw new Error(body.errors[0]?.message ?? "Hasura error");
   return body.data as T;

@@ -211,7 +211,12 @@ def extract_fields_regex(text: str) -> dict:
     tax_amount = (
         round(sum(components), 2)
         if components
-        else after_label(re.compile(r"\b(gst|tax|vat)\b\s*(?:amount|total)?", re.I), _money)
+        # (?!...): the "TAX INVOICE" heading / "GST No" lines are labels for
+        # something else — matching them read the subtotal below as the tax.
+        else after_label(
+            re.compile(r"\b(gst|tax|vat)\b(?!\s*(?:invoice|no\b|number|reg|id\b))\s*(?:amount|total)?", re.I),
+            _money,
+        )
     )
 
     return {

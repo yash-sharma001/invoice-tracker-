@@ -1,0 +1,27 @@
+# Public entry point. {$DOMAIN} comes from infra/.env; Caddy obtains and
+# renews a Let's Encrypt certificate for it automatically (ports 80 + 443
+# must be reachable from the internet). DOMAIN=localhost gives a local
+# self-signed certificate instead, for testing.
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Keycloak: only the app realm's login/token pages and static resources.
+	# The admin console and master realm stay unreachable from the internet.
+	# (Inside the handle: `handle` runs before a top-level `respond`.)
+	handle /auth/* {
+		@kc_blocked path /auth/admin /auth/admin/* /auth/realms/master /auth/realms/master/*
+		respond @kc_blocked 404
+		reverse_proxy keycloak:8080
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

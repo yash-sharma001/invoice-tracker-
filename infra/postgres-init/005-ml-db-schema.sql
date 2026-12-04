@@ -36,6 +36,38 @@ CREATE TABLE ml_retrain_events (
 CREATE INDEX idx_ml_retrain_events_company ON ml_retrain_events (company_id);
 CREATE INDEX idx_ml_retrain_events_model_started ON ml_retrain_events (model_name, started_at DESC);
 
+-- duplicate_flags / delay_predictions, dropped from invoice_tracker by
+-- hasura/migrations/default/1730000000026_drop_dup_delay_from_default. Same
+-- shape as that migration's down.sql, minus the FKs to invoices/companies
+-- (cross-database) — ml-service's app/db.py reads and writes these directly.
+CREATE TABLE duplicate_flags (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  invoice_id         UUID,
+  matched_invoice_id UUID,
+  confidence_score   NUMERIC(5,4),
+  method             TEXT,
+  reviewed_status    TEXT DEFAULT 'unreviewed',
+  created_at         TIMESTAMPTZ DEFAULT now(),
+  explanation        JSONB,
+  reason             TEXT,
+  company_id         UUID NOT NULL
+);
+CREATE INDEX idx_duplicate_flags_company ON duplicate_flags (company_id);
+CREATE INDEX idx_duplicate_flags_invoice_id ON duplicate_flags (invoice_id);
+
+CREATE TABLE delay_predictions (
+  id                   UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  invoice_id           UUID,
+  delay_probability    NUMERIC(5,4),
+  predicted_delay_days INTEGER,
+  model_version        TEXT,
+  created_at           TIMESTAMPTZ DEFAULT now(),
+  explanation          JSONB,
+  company_id           UUID NOT NULL
+);
+CREATE INDEX idx_delay_predictions_company ON delay_predictions (company_id);
+CREATE INDEX idx_delay_predictions_invoice_id ON delay_predictions (invoice_id);
+
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ml_service') THEN
@@ -46,3 +78,4 @@ $$;
 GRANT CONNECT ON DATABASE ml_db TO ml_service;
 GRANT USAGE ON SCHEMA public TO ml_service;
 GRANT SELECT, INSERT, UPDATE ON ml_drift_reports, ml_retrain_events TO ml_service;
+GRANT SELECT, INSERT, UPDATE, DELETE ON duplicate_flags, delay_predictions TO ml_service;

@@ -107,6 +107,15 @@ def run() -> None:
     assert ex3["field_confidences"]["amount"] == 0.0
     assert ex3["amount"] is None
 
+    # "TAX INVOICE" heading must not be read as the tax label (it used to pick
+    # the Subtotal below it as tax_amount, flipping amount and tax).
+    heading = extract_fields_regex(
+        "TAX INVOICE\nGlobex Corp\nGSTIN: 27AAACG1234F1Z5\nInvoice Number: GX-2026-77\n"
+        "Invoice Date: 2026-11-30\nSubtotal: 10,000.00\nGST 18%: 1,800.00\nTotal: 11,800.00\n"
+    )
+    assert heading["tax_amount"] == 1800.0, heading["tax_amount"]
+    assert heading["amount"] == 11800.0, heading["amount"]
+
     print("ocr-service extract: all checks passed")
 
 

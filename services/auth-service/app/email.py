@@ -55,7 +55,8 @@ def send_invite_email(to_email: str, token: str, company_name: str) -> str:
 
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = os.getenv("EMAIL_FROM", os.getenv("SMTP_USER", "invites@localhost"))
+    # `or`, not getenv defaults: a blank EMAIL_FROM= line in .env must still fall back.
+    msg["From"] = os.getenv("EMAIL_FROM") or os.getenv("SMTP_USER") or "invites@localhost"
     msg["To"] = to_email
     msg.set_content(body)
     try:

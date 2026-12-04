@@ -1,0 +1,167 @@
+# Production overlay — layered on top of docker-compose.yml:
+#
+#   docker compose -f infra/docker-compose.yml -f infra/docker-compose.prod.yml up -d --build
+#
+# What it changes vs. the local dev stack:
+#   - Only Caddy is reachable from outside (ports 80/443, automatic HTTPS).
+#     Every other service loses its host port mapping.
+#   - Caddy serves the web app at  ${PUBLIC_URL}/  and Keycloak at
+#     ${PUBLIC_URL}/auth/  (one domain, one certificate). Keycloak's admin
+#     console is NOT exposed.
+#   - Keycloak runs in production mode (`start`), stores its data in Postgres
+#     (dev mode kept it inside the container — users vanished on recreate),
+#     and imports realm-prod.json (no demo users, secrets from env).
+#   - Postgres service roles (auth_service / genai_service / ml_service) get
+#     the generated DB_APP_PASSWORD instead of the hard-coded dev password.
+#   - Hasura console + dev mode off; RabbitMQ gets real credentials.
+#   - ML models live in a named volume (seeded from the image) instead of a
+#     host bind mount that would hide them on a fresh checkout.
+#   - ENV=production / REQUIRE_AUTH=1 come from infra/.env (see
+#     infra/prod/init-env.sh), so every service refuses dev-default secrets.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    ports: !reset []
+    logging: *logging
+
+  # One-shot: keycloak DB + service-role passwords. Idempotent; runs on every
+  # `up` before Hasura (whose migration 14 then finds auth_service already
+  # created and skips its dev-password CREATE ROLE).
+  db-setup:
+    image: pgvector/pgvector:pg16
+    restart: "no"
+    env_file: [.env]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./prod/db-setup.sql:/db-setup.sql:ro
+    command: ["sh", "-c", "psql \"$$PG_DATABASE_URL\" -v ON_ERROR_STOP=1 -v app_pw=\"$$DB_APP_PASSWORD\" -f /db-setup.sql"]
+    logging: *logging
+
+  rabbitmq:
+    ports: !reset []
+    hostname: rabbitmq   # node name (and so its data dir) must survive container recreation
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
+    logging: *logging
+
+  hasura:
+    ports: !reset []
+    depends_on:
+      db-setup:
+        condition: service_completed_successfully
+    environment:
+      HASURA_GRAPHQL_ENABLE_CONSOLE: "false"
+      HASURA_GRAPHQL_DEV_MODE: "false"
+      HASURA_GRAPHQL_ENABLED_LOG_TYPES: startup,http-log,webhook-log
+    logging: *logging
+
+  seed:
+    logging: *logging
+
+  ingestion-service:
+    ports: !reset []
+    logging: *logging
+
+  ml-service:
+    ports: !reset []
+    depends_on:
+      db-setup:
+        condition: service_completed_successfully
+    volumes: !override
+      - mlmodels:/svc/service/models
+    logging: *logging
+
+  genai-service:
+    ports: !reset []
+    depends_on:
+      db-setup:
+        condition: service_completed_successfully
+    logging: *logging
+
+  notification-service:
+    ports: !reset []
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL}
+    logging: *logging
+
+  keycloak:
+    ports: !reset []
+    command: ["start", "--import-realm"]
+    depends_on:
+      db-setup:
+        condition: service_completed_successfully
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${DB_APP_PASSWORD}
+      KC_HOSTNAME: ${PUBLIC_URL}/auth
+      KC_HTTP_RELATIVE_PATH: /auth
+      # keep /health/ready at :9000/health/ready (the base healthcheck)
+      KC_HTTP_MANAGEMENT_RELATIVE_PATH: /
+      KC_PROXY_HEADERS: xforwarded
+      KC_CACHE: local   # single node — skip the clustered (multicast) cache
+    volumes: !override
+      - ./keycloak/realm-prod.json:/opt/keycloak/data/import/realm-prod.json:ro
+    logging: *logging
+
+  auth-service:
+    ports: !reset []
+    depends_on:
+      db-setup:
+        condition: service_completed_successfully
+    environment:
+      KEYCLOAK_URL: http://keycloak:8080/auth
+    logging: *logging
+
+  ocr-service:
+    ports: !reset []
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL}
+    logging: *logging
+
+  web:
+    ports: !reset []
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL}
+      AUTH_URL: ${PUBLIC_URL}
+      AUTH_KEYCLOAK_ISSUER: ${PUBLIC_URL}/auth/realms/invoice-tracker
+      KEYCLOAK_INTERNAL_ISSUER: http://keycloak:8080/auth/realms/invoice-tracker
+    logging: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./prod/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    logging: *logging
+
+volumes:
+  mlmodels:
+  rabbitmqdata:
+  caddy_data:
+  caddy_config:
